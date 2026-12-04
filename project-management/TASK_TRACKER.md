@@ -1,15 +1,26 @@
 # Note AI — Task Tracker
 
+**Project:** AI-Powered Smart Learning and Automated Assessment System
+
 Legend:
 - [x] Completed
 - [ ] Pending
 - [~] In Progress
 
+---
+
 ## Phase 0 — Domain Study and Proposal
 
+- [x] Finalise project name and academic title.
+- [x] Create GitHub repository.
+- [x] Configure Git and clone repository.
+- [x] Create project directory structure.
+- [x] Create project management documentation.
+- [x] Push initial project documentation to GitHub.
 - [ ] Study the selected domain.
 - [ ] Identify the problem and research gap.
 - [ ] Find at least 10 relevant research papers.
+- [ ] Verify research paper details and obtain full texts.
 - [ ] Review and document the research papers.
 - [ ] Prepare the problem statement.
 - [ ] Define project objectives.
@@ -53,6 +64,7 @@ Legend:
 - [ ] Implement answer evaluation.
 - [ ] Integrate frontend, backend, and AI service.
 - [ ] Maintain Git commits and project diary.
+- [ ] Achieve minimum 60% project completion.
 - [ ] Prepare Review 2 demonstration.
 
 ## Phase 3 — Testing and Evaluation
