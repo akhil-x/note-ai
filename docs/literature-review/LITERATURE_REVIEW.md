@@ -1279,3 +1279,335 @@ Ormerod, C., Lottridge, S., Harris, A. E., Patel, M., van Wamelen, P., Kodeswara
 
 
 
+# Paper 7: Are Rubrics All You Need? Towards Rubric-Based Automatic Short Answer Scoring via Guided Rubric-Answer Alignment
+
+## 1. Research Paper Details
+
+- **Title:** Are Rubrics All You Need? Towards Rubric-Based Automatic Short Answer Scoring via Guided Rubric-Answer Alignment
+- **Authors:** Sebastian Gombert, Zhifan Sun, Fabian Zehner, Jannik Lossjew, Tobias Wyrwich, Berrit Katharina Czinczel, David Bednorz, Marcus Kubsch, Daniele Di Mitri, Knut Neumann and Hendrik Drachsler
+- **Year:** 2026
+- **Conference:** Proceedings of the 16th International Learning Analytics and Knowledge Conference (LAK26)
+- **Publisher:** Association for Computing Machinery (ACM)
+- **Pages:** 272–282
+- **DOI:** 10.1145/3785022.3785064
+- **Research Area:** Rubric-Based Assessment, Automatic Short Answer Scoring and Natural Language Processing
+
+## 2. Abstract and Research Overview
+
+This research investigates the use of scoring rubrics as explicit references for automatic short-answer scoring.
+
+In traditional automatic short-answer scoring approaches, rubrics are often not used directly or are treated as supplementary inputs. However, educational assessment relies on rubrics to define the criteria and evidence required for assigning marks.
+
+The authors introduce a task definition called rubric-based Automatic Short Answer Scoring (ASAS). The proposed approach evaluates student answers by explicitly comparing them with the criteria described in the marking rubric.
+
+The paper introduces two transformer-based architectures:
+
+1. GRAASP — Guided Rubric Answer Alignment with Span Pooling.
+2. ToLeGRAA — Token-level Guided Rubric Answer Alignment.
+
+Both architectures use attention mechanisms to identify relationships between student answers and rubric criteria.
+
+The researchers evaluate the proposed architectures using two datasets: ALICE-LP, a German short-answer scoring dataset collected from authentic school contexts, and ASAP-SAS, a widely used dataset collected from American schools.
+
+The results demonstrate that rubric-based answer scoring is a promising approach and can achieve competitive performance compared with several established baseline methods.
+
+## 3. Objectives of the Research
+
+The main objectives of this research are:
+
+1. To introduce a formal task definition for rubric-based automatic short-answer scoring.
+2. To use marking rubrics as explicit references when evaluating student responses.
+3. To develop architectures that align student answers with rubric criteria.
+4. To investigate whether rubric-based models can achieve competitive performance compared with existing scoring methods.
+5. To evaluate the ability of models to generalise to unseen questions.
+6. To investigate whether token-level alignment can provide interpretable information about automated scoring decisions.
+7. To support the development of more transparent and rubric-driven automated assessment systems.
+
+## 4. Existing System and Its Limitations
+
+The authors identify an important limitation in existing automatic short-answer scoring research.
+
+Although rubrics are widely used in educational assessment, they are seldom employed as explicit scoring references in automated scoring systems.
+
+Some existing methods use reference answers or semantic similarity between student responses and expected answers. However, these methods may not directly represent the individual criteria teachers use when assigning marks.
+
+For example, a question may require students to explain three important concepts. A student may provide an answer that is semantically similar to a reference answer but still omit one of the required concepts.
+
+A general similarity score may not clearly explain which rubric criteria were satisfied.
+
+The authors therefore investigate a scoring approach in which student answers are explicitly aligned with the performance-level descriptions in a rubric.
+
+## 5. Proposed Methodology
+
+The proposed methodology is based on Guided Rubric-Answer Alignment.
+
+The central idea is to compare student-answer representations with the representations of individual rubric criteria using attention mechanisms.
+
+The paper introduces two architectures: GRAASP and ToLeGRAA.
+
+### 5.1 Rubric-Based Automatic Short Answer Scoring
+
+The authors define rubric-based ASAS as the task of automatically scoring a student's answer using the criteria descriptions in a provided marking rubric.
+
+The system receives:
+
+- Assessment question
+- Student answer
+- Relevant context, if available
+- Scoring rubric
+- Performance-level descriptions
+
+The model calculates how closely the student answer aligns with the descriptions for each possible performance level.
+
+The performance level with the highest predicted alignment is selected as the score.
+
+The approach is designed to support rubrics with different numbers of performance levels and scoring dimensions.
+
+### 5.2 GRAASP Architecture
+
+GRAASP stands for Guided Rubric Answer Alignment with Span Pooling.
+
+This architecture calculates alignment between the complete student-answer span and individual rubric-criterion spans.
+
+The process includes:
+
+1. The question, student answer, optional context and rubric descriptions are provided to a transformer encoder.
+2. The model generates contextualised token embeddings.
+3. Mean pooling is used to generate representations of the answer and rubric descriptions.
+4. A bilinear attention mechanism calculates alignment scores between the answer and each rubric description.
+5. The rubric description with the highest alignment score is selected.
+6. The corresponding performance level is assigned to the student answer.
+
+GRAASP therefore treats each rubric performance-level description as a possible scoring reference.
+
+### 5.3 ToLeGRAA Architecture
+
+ToLeGRAA stands for Token-level Guided Rubric Answer Alignment.
+
+Unlike GRAASP, which calculates alignment between complete text spans, ToLeGRAA calculates alignment between individual tokens in the student answer and the rubric descriptions.
+
+The process includes:
+
+1. The transformer encoder generates contextualised token embeddings.
+2. Separate linear projections are applied to answer tokens and rubric tokens.
+3. Attention scores are calculated between individual answer and rubric tokens.
+4. Token-level alignment scores are aggregated to calculate an overall score for each rubric performance level.
+5. The highest-scoring rubric level is selected as the predicted answer score.
+
+The authors introduce ToLeGRAA to investigate whether token-level alignment can provide more interpretable information about the relationship between student answers and rubric criteria.
+
+### 5.4 Difference Between GRAASP and ToLeGRAA
+
+| Feature | GRAASP | ToLeGRAA |
+|---|---|---|
+| Alignment level | Text-span level | Token level |
+| Main approach | Span pooling and bilinear attention | Token-level attention |
+| Scoring reference | Rubric performance-level descriptions | Rubric performance-level descriptions |
+| Interpretability | Shows alignment between answer and rubric spans | Provides more detailed token-level alignment maps |
+| Main purpose | Predict rubric-based performance levels | Predict performance levels with finer-grained alignment information |
+
+### 5.5 Training Process
+
+The architectures use transformer encoder models as their underlying language models.
+
+The researchers train the models using labelled student answers and their corresponding rubric performance levels.
+
+Cross-entropy loss is used to train the models to identify the correct rubric level.
+
+During inference, the model selects the performance level with the highest predicted probability.
+
+## 6. Datasets Used in the Research
+
+The study evaluates the proposed architectures using two datasets.
+
+### 6.1 ALICE-LP
+
+ALICE-LP is a German short-answer scoring dataset collected from formative assessments in authentic German school contexts.
+
+The dataset includes student answers, questions and corresponding scoring rubrics.
+
+It also includes unseen-question evaluation data, allowing the researchers to investigate whether the models can generalise to questions not included in training.
+
+The training set contains 78 different questions, while the unseen-question test set contains 40 questions.
+
+### 6.2 ASAP-SAS
+
+ASAP-SAS is a widely used English-language short-answer scoring dataset collected from American schools.
+
+It is used to evaluate whether the proposed architectures can perform competitively on an established short-answer scoring benchmark.
+
+### 6.3 Importance of the Datasets
+
+Using both datasets allows the researchers to investigate the proposed architectures in different language and educational contexts.
+
+The ALICE-LP dataset also provides an opportunity to evaluate generalisation to unseen questions.
+
+## 7. Experimental Evaluation
+
+The researchers investigate three main research questions.
+
+### RQ1: Predictive Performance
+
+Can GRAASP and ToLeGRAA achieve performance comparable to established baseline approaches?
+
+The researchers compare the proposed architectures with:
+
+- Standard transformer classifiers
+- SBERT-based scoring
+- Generative large language models
+- Other established approaches
+
+The evaluation uses:
+
+- Weighted Precision
+- Weighted Recall
+- Weighted F1-score
+- Quadratic Weighted Kappa (QWK)
+
+### RQ2: Generalisation to Unseen Questions
+
+Can rubric-based models perform effectively on questions that were not included in their training data?
+
+The researchers evaluate model performance using unseen-question test data.
+
+This is particularly important because educational systems frequently introduce new assessment questions.
+
+### RQ3: Interpretability of Token-Level Alignment
+
+Can the token-level alignments produced by ToLeGRAA provide meaningful information about how the model relates student answers to rubric criteria?
+
+The researchers examine alignment maps to understand which parts of student answers correspond to particular rubric descriptions.
+
+## 8. Major Findings and Results
+
+The major findings include:
+
+1. Both GRAASP and ToLeGRAA demonstrate competitive predictive performance against established baseline methods.
+2. ToLeGRAA achieves strong results on the unseen-answer evaluation of ALICE-LP.
+3. Rubric-based transformer classifiers also perform competitively, particularly in some unseen-question evaluations.
+4. SBERT-based scoring is significantly outperformed by the other encoder-based architectures in the reported comparisons.
+5. Rubric-conditioned approaches show potential for generalisation to unseen questions.
+6. ToLeGRAA produces token-level alignment maps that can help identify relationships between student-answer content and rubric criteria.
+7. The researchers conclude that rubric-based short-answer scoring is a promising approach for educational assessment.
+
+The study reports that the alignment-based approaches can achieve performance competitive with established classification approaches without relying exclusively on a fixed set of predefined score labels.
+
+## 9. Limitations of the Research
+
+The authors identify several limitations.
+
+### 9.1 Limited Performance-Level Granularity
+
+The two datasets use relatively shallow scoring scales.
+
+ALICE-LP uses performance levels from 0 to 2, while ASAP-SAS uses scales from 0 to 2 or 0 to 3 depending on the question.
+
+Therefore, the study does not establish how the proposed architectures perform with much finer-grained scoring scales.
+
+### 9.2 Holistic Rubrics
+
+Both datasets used in the study contain holistic rubrics.
+
+The researchers could not experimentally evaluate the proposed architectures using analytic rubrics containing multiple independent scoring dimensions.
+
+### 9.3 Limited Interpretability Evaluation
+
+The token-level alignment maps produced by ToLeGRAA are examined qualitatively.
+
+The authors state that further quantitative evaluation of these alignment maps is needed.
+
+### 9.4 Limited Evaluation of Generative LLMs
+
+The study includes generative LLMs as baseline methods but does not provide an extensive evaluation of all possible prompting strategies and models.
+
+### 9.5 Need for Further Research
+
+The authors suggest investigating more detailed rubric structures and alignment approaches at different linguistic levels.
+
+Further work is also needed to explore how rubric-answer alignment can support feedback generation and teacher-facing applications.
+
+## 10. Relevance to the Proposed Project — Note AI
+
+This paper is highly relevant to Note AI because the proposed system includes teacher-defined marking rubrics and automated evaluation of descriptive student answers.
+
+It provides a strong research foundation for making rubrics an explicit part of the automated scoring process.
+
+The following concepts can inform Note AI.
+
+### 10.1 Teacher-Defined Marking Rubrics
+
+Teachers can create marking criteria for each assessment question.
+
+For example, a five-mark question may contain separate criteria for:
+
+- Definition of the concept
+- Explanation of the main principle
+- Identification of important components
+- Relevant example
+- Overall completeness
+
+The system can evaluate student responses against these criteria rather than relying only on similarity with a reference answer.
+
+### 10.2 Criterion-Based Answer Evaluation
+
+Note AI can investigate comparing student answers with individual rubric criteria.
+
+This can help identify which expected concepts are present and which are missing.
+
+### 10.3 Explainable Assessment Feedback
+
+The token-level alignment concept from ToLeGRAA can inspire a feedback interface that highlights relevant parts of student answers and relates them to marking criteria.
+
+### 10.4 Support for Different Performance Levels
+
+The paper demonstrates an approach that considers rubric descriptions for different performance levels.
+
+Note AI can use a similar concept to distinguish between complete, partially correct and insufficient answers.
+
+### 10.5 Teacher Review
+
+The rubric-based approach provides a foundation for presenting predicted marks together with the criteria used to determine them.
+
+Teachers can review the evaluation and adjust marks when necessary.
+
+## 11. Contribution to the Proposed Project
+
+This research provides important ideas for the development of Note AI.
+
+1. It demonstrates how marking rubrics can be used as explicit scoring references.
+2. It introduces guided rubric-answer alignment as an approach to automated answer evaluation.
+3. It provides two architectures for evaluating student responses against rubric criteria.
+4. It highlights the importance of generalisation to unseen questions.
+5. It provides a foundation for more explainable assessment feedback.
+6. It supports the use of criterion-based evaluation rather than relying exclusively on general semantic similarity.
+
+For Note AI, these ideas can be adapted into a rubric-based evaluation module combining semantic comparison, concept coverage and teacher-defined marking criteria.
+
+## 12. Conclusion
+
+The research introduces rubric-based automatic short-answer scoring using guided rubric-answer alignment.
+
+The proposed GRAASP and ToLeGRAA architectures use transformer-based representations and attention mechanisms to compare student answers with rubric performance-level descriptions.
+
+The experiments using ALICE-LP and ASAP-SAS demonstrate competitive performance against several baseline methods.
+
+The paper is particularly important for Note AI because it supports the idea of using teacher-defined marking rubrics as explicit references when evaluating student answers.
+
+It also highlights the importance of explainability, generalisation to unseen questions and further evaluation with more detailed analytic rubrics.
+
+The proposed Note AI system can build on these concepts by combining rubric-based scoring with semantic similarity, keyword coverage and teacher review.
+
+## 13. References
+
+Gombert, S., Sun, Z., Zehner, F., Lossjew, J., Wyrwich, T., Czinczel, B. K., Bednorz, D., Kubsch, M., Di Mitri, D., Neumann, K., & Drachsler, H. (2026). Are rubrics all you need? Towards rubric-based automatic short answer scoring via guided rubric-answer alignment. In *Proceedings of the 16th International Learning Analytics and Knowledge Conference (LAK26)* (pp. 272–282). Association for Computing Machinery.
+
+- Publisher page: https://doi.org/10.1145/3785022.3785064
+- Research publication record: https://www.leibniz-ipn.de/en/research/publications/are-rubrics-all-you-need-towards-rubric-based-automatic-short-answer-scoring-via-guided-rubric-answer-alignment
+- DOI: https://doi.org/10.1145/3785022.3785064
+
+---
+
+**End of Paper 7 Literature Review**
+
+
+
