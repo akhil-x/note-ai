@@ -112,3 +112,282 @@ https://doi.org/10.1038/s41539-025-00320-7
 ---
 
 **End of Paper 1 Literature Review**
+
+
+
+# Paper 2: Automatic Question Generation and Answer Assessment: A Survey
+
+## 2.1 Publication Details
+
+- **Authors:** Bidyut Das, Mukta Majumder, Santanu Phadikar and Arif Ahmed Sekh.
+- **Publication Year:** 2021
+- **Journal:** Research and Practice in Technology Enhanced Learning
+- **Volume:** 16
+- **Article Number:** 5
+- **Publication Date:** 18 March 2021
+- **DOI:** https://doi.org/10.1186/s41039-021-00151-1
+- **Research Area:** Automatic Question Generation and Automated Assessment
+- **Article Type:** Review Paper
+
+## 2.2 Research Objective
+
+The primary objective of this research is to review existing techniques for automatically generating questions and evaluating learner answers using textual and pictorial learning resources.
+
+The authors investigate how automatic question generation and answer assessment can reduce the time and effort required for manual educational assessment.
+
+The study focuses on the following areas:
+
+- Automatic question generation from educational materials.
+- Automatic evaluation of learner answers.
+- Techniques for generating objective and subjective questions.
+- Existing datasets used in question generation and answer assessment.
+- Challenges associated with automated educational assessment.
+
+## 2.3 Research Methodology
+
+The authors conducted a comprehensive literature survey of existing research publications related to automatic question generation and answer evaluation.
+
+The researchers collected relevant publications from academic sources, including:
+
+- ACL
+- IEEE
+- Mendeley
+- Google Scholar
+- Semantic Scholar
+
+The search process used keywords related to automatic question generation, multiple-choice question generation, fill-in-the-blank question generation, visual question generation, subjective answer evaluation, short-answer evaluation and short-answer grading.
+
+A total of 78 research articles were included in the survey.
+
+The authors organised the reviewed research into different categories, including:
+
+1. Objective question generation.
+2. Subjective question generation and evaluation.
+3. Visual question-answer generation.
+4. Existing datasets for question generation and assessment.
+5. Challenges in automatic question generation and answer assessment.
+
+Since this is a survey paper, the authors analyse and compare existing research rather than conducting a single new experimental evaluation.
+
+## 2.4 Question Generation Techniques
+
+The paper divides educational questions into two major categories: objective questions and subjective questions.
+
+### A. Objective Question Generation
+
+Objective questions generally have predefined correct answers and can be evaluated automatically.
+
+Examples include:
+
+- Multiple-choice questions (MCQs).
+- True/false questions.
+- Matching questions.
+- Fill-in-the-blank questions.
+- Cloze questions.
+
+The survey discusses several techniques used in objective question generation:
+
+- Keyword extraction.
+- Sentence selection.
+- Named Entity Recognition (NER).
+- Part-of-Speech (POS) tagging.
+- Syntactic analysis.
+- Semantic similarity.
+- WordNet-based synonym and antonym extraction.
+- Rule-based question generation.
+- Machine-learning-based sentence selection.
+
+The study explains how informative sentences and important keywords can be selected from educational materials to construct meaningful questions and distractors.
+
+### B. Subjective Question Generation
+
+Subjective questions require students to construct answers using their own words and understanding.
+
+Examples include:
+
+- Short-answer questions.
+- Long-answer questions.
+- Descriptive questions.
+- Explanation-based questions.
+
+The authors identify that subjective question generation has received comparatively less research attention than objective question generation.
+
+Generating meaningful descriptive questions and evaluating their answers are more challenging because students may express the same concept using different words and sentence structures.
+
+## 2.5 Answer Assessment Techniques
+
+The survey discusses several approaches used in previous research to evaluate student answers.
+
+The major techniques include:
+
+**1. TF-IDF**
+
+Term Frequency–Inverse Document Frequency represents the importance of words in a document. It can be used to identify important terms and compare student answers with reference answers.
+
+**2. Cosine Similarity**
+
+Cosine similarity measures the similarity between two vector representations. It can be used to compare a student's response with a reference answer.
+
+**3. Latent Semantic Analysis (LSA)**
+
+LSA identifies underlying semantic relationships between words and documents using mathematical techniques such as Singular Value Decomposition.
+
+**4. Probabilistic Latent Semantic Analysis (PLSA)**
+
+PLSA uses a probabilistic approach to identify latent relationships between words and documents.
+
+**5. Latent Dirichlet Allocation (LDA)**
+
+LDA is a topic-modelling technique used to identify underlying topics within text documents.
+
+**6. K-Nearest Neighbours (KNN)**
+
+KNN is a machine-learning classification approach that can classify student answers based on their similarity to previously labelled examples.
+
+**7. BLEU-based evaluation**
+
+BLEU-based techniques compare generated or submitted text against reference text using matching word sequences.
+
+**8. Recurrent Neural Networks (RNN) and Long Short-Term Memory (LSTM)**
+
+These neural-network architectures can process sequential text information and have been investigated in natural language processing and answer-evaluation tasks.
+
+The survey demonstrates that different approaches can be combined to evaluate student answers using lexical, semantic and machine-learning techniques.
+
+## 2.6 Dataset Analysis
+
+The researchers examine existing datasets used in question generation and answer assessment.
+
+Some of the datasets discussed include:
+
+- SQuAD
+- MS MARCO
+- RACE
+- NewsQA
+- TriviaQA
+- NarrativeQA
+- TabMCQ
+- SciQ
+- MCQL
+- LearningQ
+
+The paper explains that datasets designed for question answering are not necessarily suitable for educational question generation.
+
+For example:
+
+- SQuAD and similar datasets primarily contain question-answer pairs for reading comprehension and question-answering tasks.
+- TabMCQ contains multiple-choice questions related to information presented in tables.
+- SciQ contains multiple-choice science questions with supporting passages.
+- MCQL focuses on multiple-choice questions and distractor generation.
+- LearningQ contains document-question pairs covering different learning subjects and cognitive complexity levels.
+
+The authors discuss limitations in the available datasets, particularly their suitability for generating questions and distractors directly from educational source materials.
+
+The paper also highlights the importance of selecting datasets according to the specific educational assessment task.
+
+## 2.7 Major Findings
+
+The survey identifies several important findings:
+
+1. Automatic question generation can reduce the manual effort required to prepare educational assessments.
+2. Objective question generation has received more research attention than subjective question generation.
+3. Automatic evaluation of descriptive answers remains a challenging research problem.
+4. Informative sentence extraction is important for generating meaningful questions.
+5. Generating questions from multiple related sentences or entire paragraphs is more complex than generating questions from individual sentences.
+6. Existing datasets do not adequately support every educational question-generation task.
+7. Different researchers use different scoring methods and evaluation approaches, making comparisons between assessment systems difficult.
+8. Reliable automated evaluation of short and long descriptive answers requires further research.
+
+## 2.8 Limitations and Research Challenges
+
+The authors identify several important challenges in automatic question generation and answer assessment.
+
+### A. Informative Sentence Extraction
+
+Question quality depends on identifying meaningful and informative sentences from educational materials.
+
+If the system selects irrelevant or incomplete sentences, it may generate questions that are ambiguous or unsuitable for assessment.
+
+The authors identify informative sentence extraction as an important area requiring further research.
+
+### B. Question Generation from Multiple Sentences
+
+Generating questions from a single sentence is generally easier than generating questions that require information from multiple sentences or an entire paragraph.
+
+This requires the system to understand relationships between different sentences and identify relevant information across the source material.
+
+### C. Short-Answer and Long-Answer Assessment
+
+Evaluating descriptive answers is more difficult than evaluating objective questions because students may express the same concept in different ways.
+
+The survey identifies the need for more reliable approaches to evaluating short-answer and long-answer responses.
+
+### D. Lack of Standard Assessment Methods
+
+Different researchers use different scoring techniques, datasets and evaluation metrics.
+
+This makes it difficult to compare the performance of different automated assessment systems.
+
+The authors highlight the need for standardised assessment approaches.
+
+### E. Question Generation and Assessment from Video Lectures
+
+The paper also identifies limited research on generating and evaluating questions from video-based educational content compared with text-based educational resources.
+
+## 2.9 Relevance to Note AI
+
+This research is directly relevant to Note AI because the proposed system includes automatic question generation and AI-assisted evaluation of student answers.
+
+The findings provide useful guidance for developing the following features:
+
+- Generate multiple-choice questions from uploaded educational documents.
+- Generate short-answer and descriptive questions.
+- Extract important keywords and informative sentences.
+- Generate questions based on educational content.
+- Compare student responses with reference answers.
+- Use lexical and semantic techniques for answer evaluation.
+- Allow teachers to define reference answers and marking criteria.
+
+The paper also demonstrates that question generation and answer evaluation should be treated as separate technical problems because each requires different techniques and evaluation methods.
+
+## 2.10 Research Contribution to Note AI
+
+Based on the findings of this survey, the proposed Note AI system will consider the following design approaches:
+
+1. Extract and process meaningful information from uploaded educational documents before generating questions.
+2. Support both objective and subjective assessments.
+3. Use reference answers and teacher-defined marking criteria for descriptive-answer evaluation.
+4. Combine lexical and semantic analysis rather than depending on a single similarity technique.
+5. Allow teachers to review generated questions and AI-estimated marks.
+6. Evaluate question quality based on relevance, grammatical correctness and ambiguity.
+7. Maintain separate evaluation procedures for objective and descriptive questions.
+
+These are proposed design considerations for Note AI. They are not experimental results established by the reviewed survey.
+
+## 2.11 Conclusion
+
+The survey demonstrates that automatic question generation and answer assessment are important research areas in intelligent educational systems.
+
+It reviews different NLP and machine-learning approaches for generating objective and subjective questions and evaluating learner responses.
+
+The study also identifies several limitations in existing approaches, including difficulties in generating high-quality questions, evaluating descriptive answers, selecting suitable datasets and establishing standardised assessment methods.
+
+This research provides an important academic foundation for Note AI, particularly for developing document-based question generation and AI-assisted descriptive-answer evaluation.
+
+## Reference
+
+Das, B., Majumder, M., Phadikar, S., & Sekh, A. A. (2021). Automatic question generation and answer assessment: A survey. *Research and Practice in Technology Enhanced Learning, 16*, Article 5.
+
+https://doi.org/10.1186/s41039-021-00151-1
+
+**Official Research Sources:**
+
+- Publisher's Full Paper: https://link.springer.com/article/10.1186/s41039-021-00151-1
+- Original PDF: https://rptel.apsce.net/index.php/RPTEL/article/download/2021-16005/29/62
+
+---
+
+**End of Paper 2 Literature Review**
+
+
+

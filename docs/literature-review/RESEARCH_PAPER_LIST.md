@@ -60,6 +60,12 @@
 
 **Relevance to Note AI:** Directly supports the design of document-based question generation and automated assessment.
 
+**Official Research Sources:**
+
+- [Springer Nature — Full Research Paper](https://link.springer.com/article/10.1186/s41039-021-00151-1)
+- [Download Original PDF](https://rptel.apsce.net/index.php/RPTEL/article/download/2021-16005/29/62)
+- [DOI Link](https://doi.org/10.1186/s41039-021-00151-1)
+
 ### Paper 3
 
 **Title:** Automatic question generation and answer assessment for subjective examination
