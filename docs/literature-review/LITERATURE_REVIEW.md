@@ -719,3 +719,306 @@ Reimers, N., & Gurevych, I. (2019). Sentence-BERT: Sentence Embeddings using Sia
 
 
 
+# Paper 5: GradeAid: A Framework for Automatic Short Answers Grading in Educational Contexts—Design, Implementation and Evaluation
+
+## 1. Research Paper Details
+
+- **Title:** GradeAid: A Framework for Automatic Short Answers Grading in Educational Contexts—Design, Implementation and Evaluation
+- **Authors:** Emiliano del Gobbo, Alfonso Guarino, Barbara Cafarelli and Luca Grilli
+- **Year:** 2023
+- **Journal:** Knowledge and Information Systems
+- **Volume:** 65
+- **Pages:** 4295–4334
+- **DOI:** 10.1007/s10115-023-01892-9
+- **Publisher:** Springer Nature
+- **Research Area:** Natural Language Processing, Learning Analytics and Automated Short-Answer Grading
+
+## 2. Abstract and Research Overview
+
+This research introduces GradeAid, a framework for Automatic Short Answer Grading (ASAG) in educational environments.
+
+The authors identify the difficulty teachers face when manually evaluating large numbers of open-ended student answers. Automated short-answer grading can reduce this workload and provide students with numerical feedback about their performance.
+
+GradeAid combines lexical and semantic features extracted from student answers. Lexical features are obtained using Term Frequency–Inverse Document Frequency (TF-IDF), while semantic features are obtained using a BERT Cross-Encoder model.
+
+The extracted features are combined and processed using machine-learning regression algorithms to estimate student answer scores.
+
+The researchers evaluate the proposed framework using multiple publicly available datasets and introduce an additional Italian-language dataset. Their work also focuses on improving experimental validation and making automated answer-grading research more comparable and reproducible.
+
+## 3. Objectives of the Research
+
+The main objectives of this research are:
+
+1. To develop an automated framework for grading short student answers.
+2. To combine lexical and semantic features for more effective answer evaluation.
+3. To investigate suitable machine-learning regression algorithms for automated scoring.
+4. To evaluate the proposed framework using multiple publicly available datasets.
+5. To improve the experimental validation and benchmarking of automated short-answer grading methods.
+6. To investigate the applicability of automated answer grading to non-English datasets.
+7. To provide a framework that can support instructors and provide numerical feedback to students.
+
+## 4. Existing System and Its Limitations
+
+The authors identify several limitations in previous automatic short-answer grading research.
+
+### 4.1 Limited Public Datasets
+
+Only a limited number of publicly available datasets exist for automated short-answer grading. Many datasets are also relatively small, making extensive experimentation difficult.
+
+### 4.2 Limited Experimental Coverage
+
+Several previous studies evaluated their approaches using only one dataset instead of comparing their performance across multiple available datasets.
+
+### 4.3 Lack of End-User Applications
+
+Many research approaches focus on algorithms and experimental results without providing usable software tools through which teachers and students can interact with automated grading systems.
+
+### 4.4 Weak Experimental Validation
+
+Some previous studies did not sufficiently separate questions during training and testing. Answers to different questions may require different concepts and vocabulary, so mixing them can affect evaluation reliability.
+
+### 4.5 Lack of Standard Evaluation Methods
+
+There is no complete consensus regarding the evaluation metrics, experimental procedures and validation methods that should be used when comparing automated short-answer grading systems.
+
+These limitations motivate the development of GradeAid and its experimental methodology.
+
+## 5. Proposed Methodology
+
+The proposed GradeAid framework combines lexical and semantic representations of student answers.
+
+The main stages are described below.
+
+### 5.1 Dataset Preparation
+
+The researchers collect publicly available datasets used in automated short-answer grading research.
+
+The datasets include:
+
+- ASAP
+- SAG
+- SciEntBank
+- CU-NLP
+
+The researchers also introduce a new Italian-language dataset called STITA.
+
+The datasets contain student responses, reference answers and human-assigned grades.
+
+### 5.2 Question-Based Data Separation
+
+Instead of combining all student answers into a single dataset, GradeAid separates answers according to their corresponding questions.
+
+This is important because answers to different questions may contain different vocabulary and semantic information.
+
+The authors argue that processing each question separately provides a more realistic experimental setting for short-answer grading.
+
+### 5.3 Lexical Feature Extraction Using TF-IDF
+
+GradeAid uses Term Frequency–Inverse Document Frequency (TF-IDF) to extract lexical information from student answers.
+
+TF-IDF represents text based on the importance of words within a document and across a collection of documents.
+
+This approach helps identify important words used by students when answering a particular question.
+
+### 5.4 Semantic Feature Extraction Using BERT
+
+The framework uses a BERT Cross-Encoder to calculate semantic similarity between student answers and reference answers.
+
+Unlike simple word matching, semantic comparison can identify relationships between sentences that express similar meanings using different words.
+
+The resulting similarity score is used as a semantic feature for the grading process.
+
+### 5.5 Feature Combination
+
+The lexical and semantic features are combined to create a richer representation of each student answer.
+
+The combined representation contains information about both the words used in the answer and its semantic relationship with the reference answer.
+
+This combined feature representation is then passed to machine-learning models.
+
+### 5.6 Machine-Learning Regression
+
+The authors investigate several regression algorithms for predicting student answer scores.
+
+The experiments include methods such as:
+
+- Adaptive Boosting
+- Random Forest Regression
+- Support Vector Regression
+- Other regression approaches used in the study
+
+The regression models estimate a numerical score for each student answer based on its extracted features.
+
+### 5.7 Performance Evaluation
+
+The researchers evaluate the system using multiple metrics, including:
+
+- Mean Absolute Error (MAE)
+- Mean Squared Error (MSE)
+- Root Mean Squared Error (RMSE)
+- Normalised Root Mean Squared Error (NRMSE)
+
+The experiments use cross-validation strategies appropriate to the dataset sizes.
+
+The study also compares different feature combinations to investigate the contribution of lexical and semantic information.
+
+## 6. Datasets Used in the Research
+
+The study evaluates GradeAid using four existing datasets and an additional Italian-language dataset.
+
+| Dataset | Language | Number of samples | Subject |
+|---|---|---:|---|
+| ASAP | English | 17,043 | Mixed subjects |
+| SAG | English | 2,558 | Computer Science |
+| SciEntBank | English | 139 | Science |
+| CU-NLP | English | 171 | Computer Science |
+| STITA | Italian | Additional dataset introduced by the authors | Educational assessment |
+
+The original datasets use different grading scales and assessment formats. The researchers therefore apply preprocessing and score transformations to make the experimental results more comparable.
+
+The STITA dataset is used to investigate the framework's performance with non-English answers.
+
+## 7. Experimental Evaluation and Results
+
+The researchers conduct experiments across multiple datasets and compare different feature combinations and regression algorithms.
+
+### 7.1 Validation Strategy
+
+The authors use different cross-validation strategies depending on dataset size.
+
+- For the larger ASAP dataset, they use ten-fold cross-validation.
+- For the smaller SAG, SciEntBank and CU-NLP datasets, they use leave-one-out cross-validation.
+- Answers are separated by question to avoid mixing responses to different questions.
+- The experiments are repeated multiple times to improve the robustness of the evaluation.
+
+### 7.2 Performance Results
+
+The authors report that:
+
+1. Individual regression models can perform better than an ensemble of regressors in their experiments.
+2. Adaptive Boosting, Random Forest and Support Vector Regression are among the best-performing regressors across the evaluated datasets.
+3. GradeAid achieves RMSE values as low as 0.25 for particular dataset-question combinations, using a grading range of 0 to 5.
+4. The framework achieves an RMSE as low as 0.42 on the additional Italian-language STITA dataset.
+5. Combining semantic and lexical features can improve scoring performance, although the improvement is not statistically significant for every dataset.
+
+The results indicate that combining different types of textual information can be useful for automated answer grading.
+
+**Important:** The reported RMSE values are results for particular experimental settings. They should not be interpreted as guaranteed accuracy for a different educational platform or dataset.
+
+## 8. Major Findings and Contributions
+
+The major contributions of the research include:
+
+1. Development of GradeAid, a framework for automated short-answer grading.
+2. Combination of TF-IDF lexical features and BERT-based semantic features.
+3. Evaluation using multiple publicly available short-answer grading datasets.
+4. Introduction of an additional Italian-language dataset.
+5. Use of question-based data separation to improve experimental validation.
+6. Comparison of multiple regression algorithms.
+7. Identification of methodological issues that make automated grading research difficult to compare and reproduce.
+
+The study demonstrates the potential value of combining lexical and semantic information rather than depending on only one representation of student answers.
+
+## 9. Limitations of the Research
+
+The authors identify several limitations and possible future improvements.
+
+### 9.1 Regression Score Boundaries
+
+One limitation is that regression models can predict values outside the permitted grading range.
+
+For example, if the permitted score is between 0 and 5, a regression model could theoretically produce a score below 0 or above 5.
+
+The authors discuss manually limiting the predicted values and investigating alternative approaches such as ordinal regression.
+
+### 9.2 Dataset Limitations
+
+The available datasets differ in size, subject, language and grading scale.
+
+This makes it difficult to establish a single approach that performs equally well across all educational contexts.
+
+### 9.3 Language and Translation Challenges
+
+The study investigates non-English assessment using an Italian dataset. The authors discuss the possible bias introduced by machine translation when translated data is used during experiments.
+
+### 9.4 Interpretability
+
+Automated scores should be understandable to teachers and students.
+
+The authors identify contextual tags and keyword highlighting as possible future improvements to help instructors understand why a particular score was assigned.
+
+### 9.5 Human Oversight
+
+Automated grading should support teachers rather than completely replace their judgement, particularly when evaluating open-ended educational responses.
+
+## 10. Relevance to the Proposed Project — Note AI
+
+This research is highly relevant to Note AI because the project includes an automated assessment module that evaluates descriptive student answers.
+
+GradeAid provides a useful reference architecture for combining different text-analysis techniques.
+
+The following concepts can be considered for implementation in Note AI:
+
+### 10.1 Lexical Analysis
+
+TF-IDF can be used to identify important words and compare the vocabulary in student answers with teacher-provided reference answers.
+
+### 10.2 Semantic Comparison
+
+A BERT-based model or Sentence-BERT can be used to estimate semantic similarity between student answers and reference answers.
+
+### 10.3 Combined Answer Evaluation
+
+Note AI can combine lexical and semantic information instead of relying exclusively on exact keyword matching or semantic similarity.
+
+### 10.4 Numerical Score Prediction
+
+A machine-learning model can estimate marks based on extracted answer features and teacher-provided grading examples.
+
+### 10.5 Performance Evaluation
+
+The evaluation approach used in GradeAid provides a reference for measuring the performance of Note AI using MAE, MSE and RMSE.
+
+### 10.6 Teacher Feedback
+
+The paper's discussion of contextual tags and keyword highlighting can inform a feedback interface that explains which important concepts were identified or missed.
+
+## 11. Contribution to the Proposed Project
+
+This research provides several useful ideas for the design and implementation of Note AI.
+
+1. It supports the use of combined lexical and semantic answer representations.
+2. It provides a reference for developing an automated answer-scoring pipeline.
+3. It demonstrates the importance of evaluating models using multiple datasets.
+4. It highlights the importance of question-based data separation during model training and testing.
+5. It provides useful evaluation metrics for measuring automated grading performance.
+6. It highlights the need for understandable feedback and teacher oversight.
+
+However, Note AI may require additional rubric-based evaluation and concept coverage analysis because the project aims to support both short-answer and descriptive-answer assessment.
+
+## 12. Conclusion
+
+The research introduces GradeAid, a framework for automatic short-answer grading that combines lexical and semantic features using TF-IDF and BERT Cross-Encoder similarity.
+
+The researchers evaluate the framework across multiple datasets and regression models. Their results demonstrate that combining lexical and semantic information can improve automated answer-scoring performance in several experimental settings.
+
+The paper is particularly useful for Note AI because it provides a practical foundation for developing an automated answer evaluation module.
+
+The proposed project can adopt similar techniques while extending the approach with teacher-defined marking rubrics, important concept identification, descriptive-answer evaluation and explainable feedback.
+
+The study also highlights an important principle: automated grading systems should be evaluated carefully across different questions and datasets, and their results should remain subject to teacher review.
+
+## 13. References
+
+del Gobbo, E., Guarino, A., Cafarelli, B., & Grilli, L. (2023). GradeAid: A framework for automatic short answers grading in educational contexts—design, implementation and evaluation. *Knowledge and Information Systems, 65*, 4295–4334.
+
+- Publisher page: https://link.springer.com/article/10.1007/s10115-023-01892-9
+- Full-text article (PubMed Central): https://pmc.ncbi.nlm.nih.gov/articles/PMC10197042/
+- DOI: https://doi.org/10.1007/s10115-023-01892-9
+
+---
+
+**End of Paper 5 Literature Review**
+
+
+
