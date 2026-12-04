@@ -88,6 +88,10 @@
 
 **Relevance to Note AI:** Provides a useful reference for generating descriptive questions and comparing student answers with reference answers.
 
+**Official Research Sources:**
+- [ScienceDirect — Publisher Page](https://www.sciencedirect.com/science/article/pii/S1389041721000826)
+- [DOI Link](https://doi.org/10.1016/j.cogsys.2021.11.002)
+
 ---
 
 ## 3. Semantic Similarity and Automated Short-Answer Grading

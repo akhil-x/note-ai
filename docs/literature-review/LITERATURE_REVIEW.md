@@ -391,3 +391,153 @@ https://doi.org/10.1186/s41039-021-00151-1
 
 
 
+# Paper 3: Automatic Question Generation and Answer Assessment for Subjective Examination
+
+## 3.1 Publication Details
+
+- **Authors:** Bidyut Das, Mukta Majumder, Arif Ahmed Sekh and Santanu Phadikar.
+- **Publication Year:** 2022
+- **Journal:** Cognitive Systems Research
+- **Volume:** 72
+- **Pages:** 14–22
+- **DOI:** https://doi.org/10.1016/j.cogsys.2021.11.002
+- **Research Area:** Subjective Question Generation and Automated Answer Assessment
+
+## 3.2 Research Objective
+
+The primary objective of this research is to develop a computerised system called Question Generation and Answer Assessment (QGAA) for generating subjective examination questions and automatically evaluating students' written responses.
+
+The research addresses two major problems:
+
+1. Preparing subjective examination questions manually requires considerable time and effort.
+2. Automatically evaluating descriptive answers is challenging because students may express the same concepts using different words and sentence structures.
+
+The proposed system aims to reduce teachers' manual assessment workload through automated question generation and answer evaluation.
+
+## 3.3 Research Methodology
+
+The proposed QGAA system consists of two major components.
+
+### A. Subjective Question Generation
+
+The system follows these steps:
+
+1. Takes course curriculum or syllabus content as input.
+2. Extracts important key phrases from the content.
+3. Uses the extracted key phrases to generate subjective questions.
+4. Applies question-generation templates to construct questions.
+
+### B. Automated Answer Assessment
+
+The answer-assessment component follows these steps:
+
+1. Receives a student's written response.
+2. Uses model answers collected from textbooks and subject experts.
+3. Calculates multiple similarity measures between the student's response and reference answers.
+4. Combines the similarity measures using a Multi-Criteria Decision Making (MCDM) approach.
+5. Produces an assessment result.
+
+The research investigates the Weighted Sum Model (WSM) as a method for combining similarity measures and compares it with other MCDM approaches.
+
+## 3.4 Dataset
+
+The researchers used an internally developed dataset called DBSYLLABI.
+
+The dataset was used to investigate the proposed question-generation and answer-assessment framework.
+
+The reported evaluation focuses on short, single-sentence student responses. Therefore, its findings should not automatically be generalised to longer descriptive answers or essays.
+
+## 3.5 Major Findings
+
+The study reports several important findings:
+
+1. Key-phrase extraction from course syllabi can support automatic subjective question generation.
+2. Subjective questions can be generated using predefined templates and extracted key phrases.
+3. Multiple similarity measures can be combined to evaluate student answers.
+4. Multi-Criteria Decision Making provides a framework for combining different answer-similarity measures.
+5. Automated appraisal has the potential to reduce the manual effort required from teachers.
+
+The authors demonstrate the usefulness of combining multiple similarity measures for subjective-answer evaluation.
+
+## 3.6 Limitations and Research Challenges
+
+### A. Single-Sentence Answer Evaluation
+
+The reported system focuses on short, single-sentence responses. Its effectiveness for evaluating long descriptive answers and essays is not established by this experiment.
+
+### B. Dataset Limitations
+
+The evaluation uses the internally developed DBSYLLABI dataset. Results from this dataset alone do not establish performance across different subjects, institutions or educational populations.
+
+### C. Dependence on Reference Answers
+
+The system uses model answers from textbooks and subject experts. Assessment quality therefore depends partly on the accuracy and coverage of those reference answers.
+
+### D. Weight Selection
+
+MCDM-based assessment requires decisions about how different similarity measures should be weighted. The effect of these choices needs to be considered when adapting the approach.
+
+### E. Generalisability
+
+Further evaluation is necessary to establish whether the approach performs reliably across different question types and longer student responses.
+
+## 3.7 Relevance to Note AI
+
+This research is directly relevant to Note AI because the proposed platform includes automatic subjective-question generation and AI-assisted evaluation of descriptive answers.
+
+The study provides useful ideas for:
+
+- Extracting important keywords from educational documents.
+- Generating descriptive questions from study materials.
+- Maintaining reference answers for assessments.
+- Comparing student answers with reference answers.
+- Combining multiple similarity measures.
+- Reducing teachers' manual assessment workload.
+
+The MCDM approach is particularly relevant because Note AI also needs to consider multiple factors when estimating marks for descriptive answers.
+
+## 3.8 Research Contribution to Note AI
+
+Based on this research, the following design considerations can be explored in Note AI:
+
+1. Extract important concepts and keywords from uploaded PDF and DOCX documents.
+2. Generate subjective questions using the extracted concepts.
+3. Allow teachers to create or edit reference answers.
+4. Compare student responses using lexical and semantic similarity.
+5. Explore combining multiple scoring factors into a single estimated mark.
+6. Introduce teacher-defined marking criteria for structured evaluation.
+7. Allow teachers to review and modify AI-generated marks.
+
+Unlike the paper's focus on short, single-sentence responses, Note AI intends to investigate the evaluation of longer descriptive answers.
+
+This is a proposed extension of the research approach and not an experimentally established improvement.
+
+## 3.9 Conclusion
+
+The research presents a Question Generation and Answer Assessment system for subjective examinations.
+
+It combines key-phrase extraction, template-based question generation, multiple answer-similarity measures and a Multi-Criteria Decision Making approach.
+
+The study demonstrates a practical approach to reducing manual effort in subjective assessment.
+
+However, its evaluation scope, particularly its focus on short answers and an internally developed dataset, should be considered when applying the approach to broader educational environments.
+
+This research provides a useful technical foundation for Note AI's descriptive-question generation and AI-assisted answer-evaluation features.
+
+## Reference
+
+Das, B., Majumder, M., Sekh, A. A., & Phadikar, S. (2022). Automatic question generation and answer assessment for subjective examination. *Cognitive Systems Research, 72*, 14–22.
+
+https://doi.org/10.1016/j.cogsys.2021.11.002
+
+**Official Research Sources:**
+
+- ScienceDirect: https://www.sciencedirect.com/science/article/pii/S1389041721000826
+- DOI: https://doi.org/10.1016/j.cogsys.2021.11.002
+
+---
+
+**End of Paper 3 Literature Review**
+
+
+
