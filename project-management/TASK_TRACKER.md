@@ -11,17 +11,25 @@ Legend:
 
 ## Phase 0 — Domain Study and Proposal
 
+### Project Setup
 - [x] Finalise project name and academic title.
 - [x] Create GitHub repository.
 - [x] Configure Git and clone repository.
 - [x] Create project directory structure.
 - [x] Create project management documentation.
 - [x] Push initial project documentation to GitHub.
-- [ ] Study the selected domain.
-- [ ] Identify the problem and research gap.
-- [ ] Find at least 10 relevant research papers.
-- [ ] Verify research paper details and obtain full texts.
-- [ ] Review and document the research papers.
+
+### Domain Study and Literature Review
+- [x] Collect an initial list of 10 research papers.
+- [x] Complete detailed literature review of Paper 1.
+- [x] Complete detailed literature review of Paper 2.
+- [ ] Obtain and analyse the remaining research papers.
+- [ ] Complete detailed literature reviews for Papers 3–10.
+- [ ] Compare research methodologies and findings.
+- [ ] Identify limitations in existing research.
+- [ ] Identify and document the research gap.
+
+### Project Proposal
 - [ ] Prepare the problem statement.
 - [ ] Define project objectives.
 - [ ] Define project scope and limitations.
