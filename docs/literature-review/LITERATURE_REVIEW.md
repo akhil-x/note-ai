@@ -1918,7 +1918,355 @@ Lewis, M., Liu, Y., Goyal, N., Ghazvininejad, M., Mohamed, A., Levy, O., Stoyano
 
 ---
 
-**End of Paper 7 Literature Review**
+**End of Paper 8 Literature Review**
+
+
+
+# Paper 9: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks
+
+## 1. Research Paper Details
+
+- **Title:** Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks
+- **Authors:** Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, Sebastian Riedel and Douwe Kiela
+- **Year:** 2020
+- **Conference:** Advances in Neural Information Processing Systems (NeurIPS 2020)
+- **Volume:** 33
+- **Pages:** 9459–9474
+- **Publisher:** Curran Associates, Inc.
+- **arXiv ID:** 2005.11401
+- **Research Area:** Retrieval-Augmented Generation, Natural Language Processing and Open-Domain Question Answering
+
+## 2. Abstract and Research Overview
+
+This research introduces Retrieval-Augmented Generation (RAG), an approach that combines a pretrained language model with an external information retrieval system.
+
+The authors identify limitations in language models that depend entirely on knowledge stored within their parameters. Although these models can generate fluent responses, they may struggle with knowledge-intensive tasks, updating factual information and providing evidence for their answers.
+
+To address these limitations, the researchers combine two forms of memory:
+
+1. **Parametric memory:** Knowledge stored within a pretrained sequence-to-sequence language model.
+2. **Non-parametric memory:** An external searchable collection of documents represented using dense vector embeddings.
+
+A neural retriever searches the external document collection and retrieves relevant passages. A generator then uses the retrieved information to produce an answer.
+
+The researchers introduce two RAG architectures, RAG-Sequence and RAG-Token, and evaluate them across several knowledge-intensive NLP tasks.
+
+Their experiments demonstrate strong performance on open-domain question answering, fact verification and knowledge-intensive text generation.
+
+## 3. Objectives of the Research
+
+The main objectives of this research are:
+
+1. To introduce a general-purpose retrieval-augmented generation framework.
+2. To combine pretrained language models with external non-parametric knowledge sources.
+3. To improve the performance of language models on knowledge-intensive tasks.
+4. To investigate different methods of conditioning generated responses on retrieved documents.
+5. To improve the factual specificity and diversity of generated text.
+6. To support knowledge updating without retraining the entire language model.
+7. To evaluate retrieval-augmented models across question answering, question generation and fact verification tasks.
+
+## 4. Existing System and Its Limitations
+
+Traditional pretrained language models store a substantial amount of factual knowledge in their parameters.
+
+However, the authors identify several limitations.
+
+### 4.1 Limited Knowledge Updating
+
+A language model's stored knowledge is learned during training.
+
+Updating that knowledge may require additional training or fine-tuning, which can be computationally expensive.
+
+### 4.2 Limited Access to External Information
+
+A model relying only on its internal parameters may not have access to specific documents or newly available information needed to answer a question.
+
+### 4.3 Factual Errors
+
+Language models can generate plausible-sounding responses that contain incorrect information.
+
+This is particularly problematic for knowledge-intensive applications where answers should be grounded in reliable sources.
+
+### 4.4 Limited Provenance
+
+It can be difficult to identify the information sources responsible for a model's generated answer.
+
+The authors therefore investigate combining language generation with an external retrieval mechanism.
+
+## 5. Proposed Methodology
+
+The proposed RAG framework combines a neural retriever and a pretrained sequence-to-sequence generator.
+
+### 5.1 Parametric Memory
+
+The parametric memory is implemented using a pretrained sequence-to-sequence model.
+
+The original research uses BART as the generator.
+
+The generator receives the question and retrieved document passages as context and produces the final response.
+
+### 5.2 Non-Parametric Memory
+
+The non-parametric memory is an external document collection represented using a dense vector index.
+
+In the original research, the document collection consists of Wikipedia passages.
+
+Each passage is represented using vector embeddings, allowing the retriever to find relevant documents based on semantic relationships rather than exact keyword matching alone.
+
+### 5.3 Neural Retriever
+
+The research uses a Dense Passage Retrieval (DPR) approach.
+
+The retriever calculates representations of the input question and candidate passages.
+
+It then retrieves the most relevant passages based on their vector similarity.
+
+The retrieval process identifies a top-K collection of passages that can provide useful context for generating the answer.
+
+### 5.4 Document Retrieval
+
+When a question is submitted, the retrieval component searches the external document index.
+
+The retriever returns passages that are likely to contain information relevant to the question.
+
+These passages are then provided to the generator.
+
+### 5.5 Response Generation
+
+The generator receives the question together with the retrieved passages.
+
+It uses this information to generate an answer.
+
+This approach allows the model to use external evidence instead of depending exclusively on knowledge stored during pretraining.
+
+## 6. RAG Architectures
+
+The authors introduce two different RAG formulations.
+
+### 6.1 RAG-Sequence
+
+RAG-Sequence uses the same retrieved document passage when generating the entire output sequence.
+
+The model considers the possible retrieved passages and estimates how likely each one is to support the complete generated answer.
+
+The final sequence probability marginalises over the retrieved documents.
+
+This means the model can consider multiple candidate passages while generating a complete response.
+
+### 6.2 RAG-Token
+
+RAG-Token allows different retrieved passages to contribute to different generated tokens.
+
+Instead of using one retrieved document as the basis for the complete response, the model can use different passages while generating individual tokens.
+
+This provides greater flexibility when a response requires information from multiple documents.
+
+### 6.3 Comparison
+
+| Feature | RAG-Sequence | RAG-Token |
+|---|---|---|
+| Retrieval conditioning | Same retrieved passage for the complete sequence | Retrieved passages can vary across generated tokens |
+| Generation | Complete output sequence | Token-by-token generation with document marginalisation |
+| Main characteristic | Document-level conditioning | More flexible token-level conditioning |
+| Potential advantage | Maintains a consistent document context | Can combine information from different passages |
+
+Both approaches combine parametric and non-parametric memory.
+
+## 7. Experimental Evaluation
+
+The researchers evaluate RAG across several knowledge-intensive NLP tasks.
+
+### 7.1 Open-Domain Question Answering
+
+The study evaluates the models using:
+
+- Natural Questions
+- WebQuestions
+- CuratedTrec
+- TriviaQA
+
+The experiments investigate whether retrieval-augmented generation can improve the accuracy of answers to questions requiring external knowledge.
+
+### 7.2 Knowledge-Intensive Text Generation
+
+The researchers also evaluate RAG on:
+
+- MS MARCO
+- Jeopardy question generation
+
+These tasks investigate the model's ability to generate responses using retrieved external information.
+
+### 7.3 Fact Verification
+
+The study includes the FEVER dataset.
+
+This task evaluates whether a model can determine whether a claim is supported or contradicted by available evidence.
+
+### 7.4 Evaluation Metrics
+
+The paper uses task-specific evaluation metrics.
+
+These include:
+
+- Exact Match (EM)
+- Accuracy
+- F1-score
+- BLEU
+- Human evaluation of factuality
+
+The exact metric depends on the particular task and dataset.
+
+## 8. Major Findings and Results
+
+The major findings include:
+
+1. RAG achieves state-of-the-art results on three open-domain question-answering datasets in the paper's reported comparisons: Natural Questions, WebQuestions and CuratedTrec.
+2. The models outperform several parametric-only and task-specific retrieval-based baselines on the evaluated question-answering tasks.
+3. RAG performs strongly on TriviaQA compared with approaches using specialised pretraining objectives.
+4. For knowledge-intensive text generation, RAG produces more specific, diverse and factual language than the BART baseline used in the experiments.
+5. The researchers demonstrate that external non-parametric memory can be replaced to update the model's available knowledge.
+6. The approach provides a general framework for combining information retrieval and natural language generation.
+
+The results demonstrate the potential of retrieval-augmented models for applications requiring access to external information.
+
+## 9. Major Contributions
+
+The major contributions of the research include:
+
+1. Introduction of a general-purpose Retrieval-Augmented Generation framework.
+2. Combination of pretrained sequence-to-sequence generation with an external dense document index.
+3. Introduction of RAG-Sequence and RAG-Token architectures.
+4. Integration of neural retrieval and language generation.
+5. Evaluation across multiple knowledge-intensive NLP tasks.
+6. Demonstration of strong performance in open-domain question answering.
+7. Investigation of external memory as a way to update a model's accessible knowledge without retraining its generator.
+
+## 10. Limitations and Considerations
+
+The following limitations and considerations are important when applying this research to Note AI.
+
+### 10.1 Retrieval Quality
+
+The quality of generated answers depends partly on the relevance of the retrieved passages.
+
+If the retriever selects irrelevant or incomplete passages, the generator may produce an incorrect or incomplete answer.
+
+### 10.2 External Knowledge Coverage
+
+The original research uses Wikipedia as its external document collection.
+
+A specialised educational application may require a different knowledge source, such as textbooks, lecture notes, course materials and teacher-provided documents.
+
+### 10.3 Computational Requirements
+
+The original system uses a large document index and neural retrieval infrastructure.
+
+Building and maintaining a similar system for a smaller application still requires document preprocessing, embedding generation, vector indexing and retrieval.
+
+### 10.4 Generated Answer Reliability
+
+Retrieval provides relevant evidence, but it does not guarantee that the generator will always use that evidence correctly.
+
+Generated answers should therefore be checked against retrieved passages.
+
+### 10.5 Source Attribution
+
+Although retrieval provides access to supporting documents, an application must explicitly preserve and display source references if users need to verify the generated answer.
+
+### 10.6 Domain-Specific Evaluation
+
+The original research focuses on general knowledge-intensive NLP tasks.
+
+Its reported results do not automatically establish performance on educational documents, subject-specific questions or student learning outcomes.
+
+## 11. Relevance to the Proposed Project — Note AI
+
+This paper is extremely relevant to Note AI because the proposed system includes document-grounded question answering.
+
+Students should be able to upload educational documents and ask questions based on the content of those documents.
+
+The RAG architecture provides a foundation for implementing this feature.
+
+### 11.1 Educational Document Processing
+
+Note AI can process uploaded PDFs, DOCX files and text documents.
+
+The extracted text can be divided into smaller passages or chunks.
+
+### 11.2 Embedding Generation
+
+Each document chunk can be converted into a vector embedding using a sentence embedding model.
+
+These embeddings represent the semantic information contained in the document passages.
+
+### 11.3 Vector Database
+
+The generated embeddings can be stored in a vector index.
+
+When a student asks a question, the system can search the index to identify relevant passages from the uploaded educational material.
+
+### 11.4 Retrieval-Augmented Answer Generation
+
+The retrieved passages can be provided to a language model together with the student's question.
+
+The model can then generate an answer using the retrieved educational content as context.
+
+### 11.5 Source-Based Answers
+
+Note AI can display the document name, chapter or page number associated with retrieved passages.
+
+This allows students to verify answers against their original study materials.
+
+### 11.6 Reduced Dependence on General Model Knowledge
+
+By retrieving information from uploaded documents, Note AI can focus its answers on the specific content selected by the student or teacher.
+
+This is particularly useful when students are preparing for examinations based on a particular syllabus or textbook.
+
+## 12. Contribution to the Proposed Project
+
+This research provides the theoretical foundation for the document-based question-answering component of Note AI.
+
+Its contributions to the proposed system include:
+
+1. Providing a foundation for combining information retrieval with language generation.
+2. Supporting document-based semantic search.
+3. Providing a reference architecture for retrieval-augmented question answering.
+4. Supporting answers grounded in uploaded educational resources.
+5. Providing a method for updating available knowledge by changing the external document collection.
+6. Highlighting the importance of retrieval quality and evidence-based answer generation.
+7. Supporting the development of source-aware educational assistance.
+
+Note AI can adapt the core RAG architecture using a document-processing pipeline, sentence embeddings, a vector index and a language model.
+
+The implementation does not need to reproduce the original research infrastructure exactly. It can use a lightweight retrieval and generation pipeline suited to the project's available resources.
+
+## 13. Conclusion
+
+The research introduces Retrieval-Augmented Generation, a framework that combines pretrained language models with external non-parametric memory.
+
+The proposed RAG-Sequence and RAG-Token architectures use neural retrieval to identify relevant passages and condition a sequence-to-sequence generator on the retrieved information.
+
+The experiments demonstrate strong results across open-domain question answering, knowledge-intensive generation and fact verification.
+
+For Note AI, this paper provides the central theoretical foundation for implementing document-grounded question answering.
+
+By retrieving relevant passages from uploaded educational documents before generating an answer, Note AI can provide responses that are more closely connected to the student's actual learning materials.
+
+However, retrieval quality, source attribution and generated-answer reliability must be considered during implementation and evaluation.
+
+## 14. References
+
+Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. In *Advances in Neural Information Processing Systems 33* (pp. 9459–9474). Curran Associates, Inc.
+
+- NeurIPS publisher page: https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html
+- Full research paper (PDF): https://proceedings.neurips.cc/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf
+- arXiv full paper: https://arxiv.org/abs/2005.11401
+- DOI: https://doi.org/10.48550/arXiv.2005.11401
+
+---
+
+**End of Paper 9 Literature Review**
 
 
 
