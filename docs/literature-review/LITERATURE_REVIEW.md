@@ -2270,3 +2270,375 @@ Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttle
 
 
 
+# Paper 10: Context-Based Automatic Question Generation for Educational Assessment via Lightweight Transformer Augmentation
+
+## 1. Research Paper Details
+
+- **Title:** Context-based automatic question generation for educational assessment via lightweight transformer augmentation
+- **Authors:** Mohammed Qorich and Rajae El Ouazzani
+- **Year:** 2026
+- **Journal:** Engineering Applications of Artificial Intelligence
+- **Volume:** 177, Part 2
+- **Publication Date:** 1 August 2026
+- **Article Number:** 114953
+- **Publisher:** Elsevier
+- **DOI:** 10.1016/j.engappai.2026.114953
+- **Research Area:** Automatic Question Generation, Natural Language Processing and AI in Education
+
+## 2. Abstract and Research Overview
+
+This research investigates automatic question generation (AQG) for educational assessment, focusing on answer-agnostic or context-only question generation.
+
+In answer-aware question generation, a model receives both a passage and an identified answer span. In answer-agnostic question generation, the model receives only the passage and must identify important information from which a meaningful question can be generated.
+
+The authors identify three challenges in answer-agnostic question generation:
+
+1. Inconsistent evaluation methods across previous research.
+2. The difficulty of improving generation quality through architectural changes rather than simply increasing model size.
+3. The need to balance model performance with computational efficiency in practical educational applications.
+
+To address these challenges, the researchers introduce a hybrid BART-base architecture augmented with a convolutional neural network (CNN).
+
+The proposed model aims to improve local contextual feature extraction while adding only a small computational overhead.
+
+The researchers evaluate the model using SQuAD and investigate zero-shot transfer across several other question-answering datasets.
+
+## 3. Objectives of the Research
+
+The main objectives of this research are:
+
+1. To systematically investigate answer-agnostic automatic question generation.
+2. To establish a unified and reproducible evaluation protocol for question generation.
+3. To compare different pretrained encoder-decoder transformer architectures.
+4. To introduce a lightweight CNN augmentation for BART-base.
+5. To investigate whether targeted architectural modifications can improve contextual representation without significantly increasing model size.
+6. To evaluate model performance across different question-answering datasets.
+7. To investigate cross-domain generalisation without dataset-specific fine-tuning.
+8. To measure computational overhead and inference efficiency for practical deployment.
+
+## 4. Existing System and Its Limitations
+
+The authors discuss several challenges in existing automatic question-generation systems.
+
+### 4.1 Evaluation Inconsistency
+
+Previous question-generation studies frequently use different implementations of BLEU and ROUGE.
+
+Differences in tokenisation, smoothing strategies and sentence-level versus corpus-level calculations make it difficult to compare results across research papers.
+
+### 4.2 Model Scaling
+
+Some approaches attempt to improve question-generation performance by increasing model size or using additional supervision.
+
+However, increasing the number of parameters does not necessarily produce better task-specific performance.
+
+The authors investigate whether a targeted architectural modification can improve the model without requiring a substantial increase in parameters.
+
+### 4.3 Deployment Feasibility
+
+Educational applications may operate with limited computational resources.
+
+Therefore, model size, memory usage and inference latency are important considerations.
+
+The authors argue that deployment-related efficiency should be measured alongside generation quality.
+
+### 4.4 Answer-Agnostic Generation
+
+Answer-agnostic question generation is challenging because the model must identify important information directly from the passage.
+
+Unlike answer-aware generation, it does not receive an explicit answer span to guide question construction.
+
+The model must therefore learn to identify salient information and transform it into a coherent question.
+
+## 5. Proposed Methodology
+
+The research investigates pretrained encoder-decoder transformer models and introduces a hybrid BART-base–CNN architecture.
+
+### 5.1 Answer-Agnostic Question Generation
+
+The task is formulated as context-to-question generation.
+
+The model receives a passage as input and generates a question based on the information contained in that passage.
+
+No explicit answer span is supplied to guide generation.
+
+This makes the approach relevant to educational applications in which questions need to be generated automatically from uploaded learning materials.
+
+### 5.2 Transformer Baseline Models
+
+The researchers compare several pretrained encoder-decoder architectures:
+
+- BART-base
+- BART-large
+- T5-small
+
+These models are evaluated under a consistent experimental protocol.
+
+### 5.3 Proposed BART-base–CNN Architecture
+
+The authors introduce a hybrid model that integrates a one-dimensional convolutional neural network into the encoder of BART-base.
+
+The purpose of the CNN module is to improve local phrase-level feature aggregation.
+
+The architecture combines:
+
+- BART's pretrained contextual representations.
+- CNN-based local feature extraction.
+- The encoder-decoder structure used for question generation.
+
+The proposed modification aims to improve contextual representation while maintaining deployment efficiency.
+
+### 5.4 Lightweight Architectural Augmentation
+
+An important objective is to improve the model without significantly increasing its parameter count.
+
+The authors report that the proposed CNN augmentation introduces only 0.75% additional parameters.
+
+They also report approximately 3% additional inference latency.
+
+This demonstrates the study's focus on balancing model performance with computational requirements.
+
+### 5.5 Controlled Decoding
+
+The researchers use fixed decoding configurations to compare the models under consistent conditions.
+
+This is important because decoding strategies can influence generated question quality and make comparisons unreliable if they are not controlled.
+
+### 5.6 Cross-Dataset Evaluation
+
+Beyond the main SQuAD evaluation, the researchers investigate zero-shot transfer across several datasets.
+
+The purpose is to examine whether the model can maintain useful generation behaviour when evaluated on different question-answering domains without dataset-specific tuning.
+
+## 6. Datasets Used in the Research
+
+The study uses one primary evaluation dataset and four additional datasets for cross-domain evaluation.
+
+### 6.1 Stanford Question Answering Dataset (SQuAD)
+
+SQuAD is used for the main question-generation experiments.
+
+It contains passages and questions associated with reading comprehension tasks.
+
+The researchers evaluate the models using a context-only question-generation setting.
+
+### 6.2 HotpotQA
+
+HotpotQA is a question-answering dataset involving multi-hop reasoning.
+
+It is used to investigate whether the proposed question-generation architecture can transfer to questions requiring information from multiple pieces of context.
+
+### 6.3 MS MARCO
+
+MS MARCO is a large-scale question-answering and machine-reading dataset.
+
+It provides a different question-answering context for evaluating cross-domain generalisation.
+
+### 6.4 SciQ
+
+SciQ is a science question-answering dataset.
+
+Its inclusion allows the researchers to examine question generation in a scientific knowledge domain.
+
+### 6.5 DROP
+
+DROP is a reading-comprehension dataset requiring discrete reasoning over paragraphs.
+
+It includes questions that involve operations such as counting, comparison and numerical reasoning.
+
+### 6.6 Importance of Cross-Dataset Evaluation
+
+Using these datasets allows the researchers to investigate whether the model can generalise beyond the main training and evaluation domain.
+
+The zero-shot experiments are conducted without dataset-specific tuning.
+
+## 7. Experimental Evaluation
+
+The researchers evaluate the proposed model using a unified sentence-level evaluation protocol.
+
+### 7.1 Evaluation Metrics
+
+The main metrics include:
+
+**BLEU-4**
+
+Measures n-gram overlap between generated questions and reference questions, considering sequences up to four words.
+
+**ROUGE-L**
+
+Measures the longest common subsequence between generated and reference text.
+
+**METEOR**
+
+Evaluates text similarity using word alignment and related matching techniques.
+
+The authors use consistent sentence-level evaluation procedures to improve the reproducibility of comparisons.
+
+### 7.2 Computational Evaluation
+
+The researchers also investigate deployment-related performance.
+
+The evaluation considers:
+
+- Number of model parameters.
+- Additional parameter overhead.
+- Peak GPU memory usage.
+- Inference latency.
+
+These measurements help assess whether the proposed architecture is practical under limited computational resources.
+
+### 7.3 Cross-Dataset Evaluation
+
+The proposed model is also evaluated on HotpotQA, MS MARCO, SciQ and DROP.
+
+These experiments investigate whether the architecture can maintain useful question-generation behaviour across different domains and reasoning styles without additional dataset-specific training.
+
+## 8. Major Findings and Results
+
+The major findings reported in the paper include:
+
+1. The proposed BART-base–CNN model improves local contextual feature aggregation.
+2. The CNN augmentation adds only 0.75% additional parameters.
+3. The proposed model introduces approximately 3% additional inference latency.
+4. On SQuAD, the model achieves a BLEU-4 score of 38.56.
+5. The model achieves a ROUGE-L score of 26.05.
+6. The model achieves a METEOR score of 36.65.
+7. The larger BART configuration improves lexical precision but increases computational cost substantially.
+8. The researchers report zero-shot transfer results across HotpotQA, MS MARCO, SciQ and DROP.
+9. The paper highlights that architectural alignment with the context-to-question task can be more important than increasing parameter count alone.
+
+The results suggest that lightweight architectural modifications can improve question-generation performance while keeping additional computational requirements relatively small.
+
+**Important:** These metric values are specific to the paper's experimental setup. They should not be treated as guaranteed performance for another question-generation system.
+
+## 9. Major Contributions
+
+The major contributions of this research include:
+
+1. A unified evaluation protocol for answer-agnostic question generation.
+2. Introduction of a lightweight CNN-augmented BART-base architecture.
+3. Evaluation of different transformer encoder-decoder architectures.
+4. Quantitative analysis of parameter overhead and inference latency.
+5. Zero-shot cross-dataset evaluation across multiple question-answering domains.
+6. Investigation of the relationship between architectural design and generation quality.
+7. Discussion of deployment feasibility for educational applications.
+
+The paper provides a useful reference for developing efficient automatic question-generation systems.
+
+## 10. Limitations and Considerations
+
+The authors discuss important limitations and challenges.
+
+### 10.1 Automatic Metrics Do Not Measure Educational Quality Completely
+
+BLEU, ROUGE and METEOR measure aspects of textual similarity.
+
+They do not directly measure whether a generated question is pedagogically appropriate, educationally useful or suitable for a particular cognitive level.
+
+### 10.2 Answer-Agnostic Generation
+
+The proposed system focuses on context-only question generation.
+
+It does not investigate every possible answer-aware question-generation scenario.
+
+### 10.3 Domain Differences
+
+Although the researchers evaluate cross-dataset generalisation, different datasets contain different question styles, reasoning requirements and language patterns.
+
+Performance may vary across these domains.
+
+### 10.4 Pedagogical Validation
+
+A generated question may be grammatically correct and semantically related to the passage without being a useful assessment question.
+
+Teacher evaluation and educational validation are therefore important.
+
+### 10.5 Further Educational Evaluation
+
+The authors position their architecture as a technical foundation for educational question generation rather than a complete educational assessment framework.
+
+Further research is required to investigate pedagogical appropriateness and cognitive difficulty.
+
+## 11. Relevance to the Proposed Project — Note AI
+
+This research is directly relevant to Note AI because the proposed system includes automatic question generation from uploaded educational documents.
+
+The paper provides a reference for generating questions from textual content without requiring predefined answer spans.
+
+The following concepts can inform Note AI.
+
+### 11.1 Automatic Question Generation from Documents
+
+Note AI can extract text from uploaded PDFs and DOCX files and use the extracted content as input for a question-generation model.
+
+### 11.2 Context-Based Question Generation
+
+The system can generate questions from selected passages or chapters.
+
+This allows teachers and students to create practice questions directly from their study materials.
+
+### 11.3 Lightweight Model Selection
+
+The paper highlights the importance of balancing model performance with computational requirements.
+
+Note AI can consider smaller pretrained models or lightweight architectural configurations where resources are limited.
+
+### 11.4 Cross-Domain Question Generation
+
+The use of multiple datasets highlights the importance of evaluating question-generation performance across different subjects.
+
+Note AI should not assume that a model performing well on general reading passages will automatically perform equally well on technical, scientific or mathematical content.
+
+### 11.5 Question Quality Evaluation
+
+The paper highlights that automatic text-overlap metrics are insufficient for measuring educational quality.
+
+Note AI can incorporate teacher review to evaluate whether generated questions are relevant, clear and suitable for assessment.
+
+### 11.6 Integration with Automated Assessment
+
+Generated questions can be connected with the assessment module.
+
+The system can generate a question, accept a student response, compare it with expected concepts and evaluate the answer using teacher-defined criteria.
+
+## 12. Contribution to the Proposed Project
+
+This research provides useful technical and methodological ideas for Note AI.
+
+1. It provides a reference architecture for answer-agnostic question generation.
+2. It demonstrates how transformer-based models can generate questions from contextual information.
+3. It introduces lightweight CNN augmentation as a way to improve contextual feature extraction.
+4. It highlights the importance of computational efficiency when selecting AI models.
+5. It demonstrates the value of evaluating models across different domains.
+6. It highlights the limitations of automatic text-overlap metrics for educational assessment.
+7. It supports the development of document-based practice-question generation.
+
+Note AI can adapt these ideas by generating questions from uploaded educational content and combining automatic generation with teacher review and answer evaluation.
+
+## 13. Conclusion
+
+The research investigates answer-agnostic automatic question generation and introduces a lightweight BART-base–CNN architecture.
+
+The proposed architecture improves contextual feature aggregation while adding only 0.75% additional parameters and approximately 3% inference latency.
+
+The researchers evaluate the model on SQuAD and investigate zero-shot transfer across HotpotQA, MS MARCO, SciQ and DROP.
+
+The results demonstrate the potential of targeted architectural modifications for improving question-generation performance without substantially increasing computational requirements.
+
+For Note AI, this paper provides a recent reference for developing automatic question generation from uploaded educational materials.
+
+However, generated questions must also be evaluated for educational relevance, clarity and cognitive difficulty. Automatic text similarity metrics alone cannot establish pedagogical quality.
+
+## 14. References
+
+Qorich, M., & El Ouazzani, R. (2026). Context-based automatic question generation for educational assessment via lightweight transformer augmentation. *Engineering Applications of Artificial Intelligence, 177*(Part 2), Article 114953.
+
+- Publisher page: https://www.sciencedirect.com/science/article/pii/S0952197626012352
+- DOI: https://doi.org/10.1016/j.engappai.2026.114953
+
+---
+
+**End of Paper 10 Literature Review**
+
+
+
