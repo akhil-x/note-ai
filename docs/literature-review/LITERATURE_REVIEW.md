@@ -541,3 +541,181 @@ https://doi.org/10.1016/j.cogsys.2021.11.002
 
 
 
+# Paper 4: Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks
+
+## 1. Research Paper Details
+
+- **Title:** Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks
+- **Authors:** Nils Reimers and Iryna Gurevych
+- **Publication Year:** 2019
+- **Conference:** Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)
+- **Publisher:** Association for Computational Linguistics
+- **Pages:** 3982–3992
+- **DOI:** 10.18653/v1/D19-1410
+- **Research Area:** Natural Language Processing (NLP), sentence embeddings, semantic textual similarity
+
+## 2. Abstract and Research Overview
+
+This research introduces Sentence-BERT (SBERT), a modified version of the BERT model designed to generate meaningful numerical representations of sentences, known as sentence embeddings.
+
+Traditional BERT models can compare two sentences by processing them together. However, this approach becomes computationally expensive when a large number of sentence pairs must be compared. For example, comparing every possible pair in a collection of 10,000 sentences requires approximately 50 million inference computations.
+
+To address this limitation, the authors propose a Siamese and triplet network architecture that generates independent sentence embeddings. These embeddings can then be compared using similarity measures such as cosine similarity.
+
+The proposed method makes semantic similarity comparison significantly more efficient while maintaining strong performance on semantic textual similarity and transfer learning tasks.
+
+## 3. Objectives of the Research
+
+The main objectives of this research are:
+
+1. To overcome the computational limitations of traditional BERT models when comparing large numbers of sentences.
+2. To develop a method for generating semantically meaningful sentence embeddings.
+3. To enable efficient sentence similarity comparison using vector representations.
+4. To improve the performance of sentence embeddings on semantic textual similarity tasks.
+5. To support applications such as semantic search, clustering and information retrieval.
+
+## 4. Existing System and Its Limitations
+
+Traditional BERT uses a cross-encoder architecture for sentence-pair comparison. In this approach, two sentences are provided together as input to the model, and the model predicts their relationship or similarity.
+
+Although this approach can achieve strong results, it has a major computational limitation.
+
+For a large collection of sentences, the model must repeatedly process different sentence pairs. This makes large-scale semantic similarity search slow and expensive.
+
+The authors also discuss earlier approaches that generate sentence embeddings by averaging BERT's token representations or using the special CLS token representation. These approaches do not consistently produce high-quality sentence embeddings.
+
+Therefore, an efficient method is required to generate independent sentence representations that preserve semantic information.
+
+## 5. Proposed Methodology
+
+The authors introduce Sentence-BERT (SBERT), which modifies the pretrained BERT architecture using Siamese and triplet network structures.
+
+### 5.1 Sentence Embedding Generation
+
+Each input sentence is independently passed through a BERT-based network. The model produces contextual token representations, which are combined using a pooling operation to generate a fixed-size sentence embedding.
+
+The resulting vector represents the semantic information contained in the sentence.
+
+### 5.2 Siamese Network Architecture
+
+A Siamese network contains two identical neural network branches that share the same model parameters.
+
+In SBERT, two sentences are passed through these branches independently. Each branch generates a sentence embedding.
+
+The resulting embeddings are compared to estimate the semantic relationship between the sentences.
+
+### 5.3 Triplet Network Architecture
+
+The authors also investigate a triplet network structure.
+
+A triplet consists of:
+- Anchor sentence
+- Positive sentence with a similar meaning
+- Negative sentence with a different meaning
+
+The training process encourages the embedding of the anchor sentence to be closer to the positive sentence than to the negative sentence.
+
+This helps the model learn a vector space in which semantically similar sentences are positioned closer together.
+
+### 5.4 Similarity Measurement
+
+After generating sentence embeddings, similarity can be calculated using cosine similarity.
+
+Cosine similarity measures the angle between two vectors and provides an indication of how closely their semantic representations are related.
+
+This allows sentence comparisons to be performed without repeatedly passing every sentence pair through the full BERT model.
+
+## 6. Experimental Evaluation
+
+The authors evaluate SBERT and SRoBERTa using established semantic textual similarity (STS) tasks and transfer learning tasks.
+
+The experiments compare the proposed sentence embedding approach with existing sentence representation methods.
+
+The paper also evaluates the quality of sentence embeddings, the effect of different model configurations and the computational efficiency of similarity comparison.
+
+The results demonstrate that the proposed Siamese and triplet network approach produces more useful sentence embeddings than simply averaging BERT token embeddings or using the CLS-token representation.
+
+## 7. Major Findings and Results
+
+The major findings of the research include:
+
+1. SBERT generates semantically meaningful sentence embeddings that can be compared efficiently.
+2. The proposed architecture performs better than several existing sentence embedding methods on the evaluated tasks.
+3. Cosine similarity can be used to compare independently generated sentence embeddings.
+4. The method substantially reduces the computational cost of large-scale sentence similarity search.
+5. The authors report that finding the most similar pair among 10,000 sentences takes approximately 5 seconds with SBERT, compared with approximately 65 hours using the traditional BERT/RoBERTa pairwise approach in their stated comparison.
+6. The model can support semantic search, clustering and information retrieval applications.
+
+## 8. Limitations and Research Gaps
+
+Although Sentence-BERT improves sentence similarity comparison, some limitations should be considered when applying it to educational assessment.
+
+1. **Similarity is not the same as correctness:** Two answers may have similar meanings but differ in factual accuracy or completeness.
+
+2. **Limited assessment context:** The paper focuses on sentence embeddings and semantic similarity, rather than directly evaluating students' descriptive examination answers.
+
+3. **Keyword and concept coverage:** A similarity score alone may not identify whether a student has included all the important concepts expected in an answer.
+
+4. **Rubric-based evaluation:** The proposed embedding method does not independently provide a complete marking system based on teacher-defined assessment rubrics.
+
+5. **Domain dependence:** Performance in an educational subject may depend on the quality of the selected pretrained model and how well it represents the terminology used in that subject.
+
+These points indicate that sentence similarity should be combined with other assessment techniques when developing an automated answer evaluation system.
+
+## 9. Relevance to the Proposed Project — Note AI
+
+This research is directly relevant to the automated assessment component of Note AI.
+
+The project aims to evaluate descriptive student answers by comparing them with teacher-provided reference answers.
+
+Sentence-BERT provides a possible approach for converting both student answers and reference answers into semantic embeddings.
+
+The generated embeddings can be compared using cosine similarity to estimate how closely the two answers match in meaning.
+
+For example:
+
+- **Reference answer:** Artificial intelligence enables machines to perform tasks that normally require human intelligence.
+- **Student answer:** AI allows computers to carry out activities that generally need human thinking.
+
+Although the wording is different, the two sentences express similar meanings. A semantic embedding model can help identify this relationship more effectively than simple word matching.
+
+In Note AI, this technique can be used as one component of the answer evaluation process. It should be combined with keyword coverage, important concept identification and teacher-defined marking rubrics.
+
+The final assessment score should not depend only on the cosine similarity value.
+
+## 10. Contribution to the Proposed Project
+
+This research provides a technical foundation for implementing semantic answer comparison in Note AI.
+
+The important contributions to the proposed system are:
+
+1. Using pretrained sentence embedding models to represent student and reference answers.
+2. Applying cosine similarity to estimate semantic similarity.
+3. Reducing the need for exact word matching between answers.
+4. Supporting the development of an automated descriptive answer evaluation module.
+5. Providing a foundation for combining semantic similarity with keyword extraction and rubric-based assessment.
+
+## 11. Conclusion
+
+The research introduces Sentence-BERT, an efficient approach for generating meaningful sentence embeddings using Siamese and triplet network architectures.
+
+It addresses the computational limitations of traditional BERT-based sentence-pair comparison and demonstrates strong performance on semantic textual similarity and transfer learning tasks.
+
+For the proposed Note AI system, Sentence-BERT provides a useful foundation for comparing student answers with reference answers, especially when students express the same concepts using different words.
+
+However, semantic similarity alone is insufficient for assigning accurate examination marks. Combining sentence embeddings with keyword coverage, concept identification and rubric-based evaluation can provide a more comprehensive approach to automated descriptive answer assessment.
+
+## 12. References
+
+Reimers, N., & Gurevych, I. (2019). Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. In *Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)* (pp. 3982–3992). Association for Computational Linguistics.
+
+- Official publication: https://aclanthology.org/D19-1410/
+- Full research paper (PDF): https://aclanthology.org/D19-1410.pdf
+- DOI: https://doi.org/10.18653/v1/D19-1410
+
+---
+
+**End of Paper 4 Literature Review**
+
+
+
