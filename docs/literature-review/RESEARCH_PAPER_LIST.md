@@ -30,6 +30,11 @@
 
 **Relevance to Note AI:** Provides research background for AI-supported learning, personalised assistance and educational feedback.
 
+**Official Research Sources:**
+
+- [Publisher's Full Paper — Nature](https://www.nature.com/articles/s41539-025-00320-7)
+- [DOI Link](https://doi.org/10.1038/s41539-025-00320-7)
+
 ---
 
 ## 2. Automatic Question Generation and Assessment
