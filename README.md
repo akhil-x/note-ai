@@ -4,7 +4,7 @@
 
 **Learn smarter. Assess better.**
 
-Note AI is a web-based educational platform designed to help students learn more effectively through AI-powered study assistance and automated assessment. It allows teachers to upload learning materials, generate assessments, evaluate student answers, and monitor academic performance.
+Note AI is a proposed web-based educational platform designed to help students learn more effectively through AI-powered study assistance and automated assessment. The planned system will allow teachers to upload learning materials, generate assessments, evaluate student answers with AI assistance, and monitor academic performance.
 
 ## Project Information
 
@@ -61,6 +61,7 @@ Note AI is a web-based educational platform designed to help students learn more
 - Rubric-based answer evaluation.
 
 ## Technology Stack
+The following technologies are planned for the development of Note AI. Final model and library selections may be refined based on experimental results and implementation feasibility.
 
 | Component | Technologies |
 |---|---|
@@ -93,3 +94,14 @@ Note AI is a web-based educational platform designed to help students learn more
                 |              |               |
              Summary       Question         Answer
              Generation    Generation      Evaluation
+                |              |               |
+                --------------------------------
+                                |
+                                v
+                       Results and Feedback
+                                |
+                                v
+                        React Frontend
+```
+
+The architecture follows a modular approach, separating the frontend, backend, database, and AI processing components. The Node.js backend manages application logic and communication with the Python AI service, while MongoDB Atlas stores application data.

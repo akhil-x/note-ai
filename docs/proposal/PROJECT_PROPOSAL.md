@@ -40,7 +40,7 @@ Therefore, this project proposes the development of Note AI, a web-based platfor
 
 ## 3.1 Aim
 
-To design and develop an AI-powered web application that improves the learning process through automated educational content generation, document-based question answering, and intelligent assessment of descriptive answers.
+To develop an AI-powered web application that supports learning through automated educational content generation and document-based question answering, while assisting teachers in evaluating descriptive answers.
 
 ## 3.2 Objectives
 
@@ -277,7 +277,7 @@ Where:
 - K = Keyword and concept coverage score.
 - R = Rubric alignment score.
 
-The weights are initial experimental values and will require testing and adjustment using teacher-evaluated answers. The formula will not be treated as a validated scoring model before evaluation.
+All component scores will be normalised to a common scale between 0 and 1 before calculating the estimated score. The weights are provisional experimental values and will be tested and adjusted using teacher-evaluated answers. The formula will not be treated as a validated scoring model before evaluation.
 
 ## 8.6 Testing and Evaluation
 

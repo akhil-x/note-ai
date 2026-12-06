@@ -9,8 +9,15 @@ All notable project changes will be recorded here.
 - Initial project directory structure.
 - Project identity and documentation setup.
 
-## [0.2.0] — Planned
-- Phase 0 proposal and research documentation.
+## [0.2.0] — 06 December 2026
+
+### Added
+- Prepared Phase 0 research and literature review documentation.
+- Added the project proposal and supporting documents.
+- Added research comparison and bibliography.
+- Added the Review 0 presentation with speaker notes.
+- Prepared the Phase 0 completion checklist.
+- Completed the initial project documentation review.
 
 ## [0.3.0] — Planned
 - Phase 1 requirements and system design.
