@@ -10,10 +10,11 @@
 
 ## 1.1 Publication Details
 
-- **Authors:** Angélique Létourneau, Marion Deslandes Martineau, Patrick Charland, John Alexander Karran, Jared Boasen, et al.
+- **Authors:** Angélique Létourneau, Marion Deslandes Martineau, Patrick Charland, John Alexander Karran, Jared Boasen, and Pierre Majorique Léger
 - **Publication Year:** 2025
 - **Journal:** npj Science of Learning
 - **Volume:** 10
+- **Issue:** 1
 - **Article Number:** 29
 - **DOI:** https://doi.org/10.1038/s41539-025-00320-7
 - **Research Area:** Artificial Intelligence in Education
@@ -105,7 +106,7 @@ This study is relevant to Note AI because it establishes an academic foundation 
 
 ## Reference
 
-Létourneau, A., Deslandes Martineau, M., Charland, P., Karran, J. A., Boasen, J., et al. (2025). A systematic review of AI-driven intelligent tutoring systems (ITS) in K-12 education. *npj Science of Learning, 10*, Article 29.
+Létourneau, A., Deslandes Martineau, M., Charland, P., Karran, J. A., Boasen, J., & Léger, P. M. (2025). A systematic review of AI-driven intelligent tutoring systems (ITS) in K-12 education. *npj Science of Learning, 10*(1), Article 29.
 
 https://doi.org/10.1038/s41539-025-00320-7
 
@@ -123,6 +124,7 @@ https://doi.org/10.1038/s41539-025-00320-7
 - **Publication Year:** 2021
 - **Journal:** Research and Practice in Technology Enhanced Learning
 - **Volume:** 16
+- **Issue:** 1
 - **Article Number:** 5
 - **Publication Date:** 18 March 2021
 - **DOI:** https://doi.org/10.1186/s41039-021-00151-1
@@ -376,7 +378,7 @@ This research provides an important academic foundation for Note AI, particularl
 
 ## Reference
 
-Das, B., Majumder, M., Phadikar, S., & Sekh, A. A. (2021). Automatic question generation and answer assessment: A survey. *Research and Practice in Technology Enhanced Learning, 16*, Article 5.
+Das, B., Majumder, M., Phadikar, S., & Sekh, A. A. (2021). Automatic question generation and answer assessment: A survey. *Research and Practice in Technology Enhanced Learning, 16*(1), Article 5.
 
 https://doi.org/10.1186/s41039-021-00151-1
 
@@ -728,6 +730,7 @@ Reimers, N., & Gurevych, I. (2019). Sentence-BERT: Sentence Embeddings using Sia
 - **Year:** 2023
 - **Journal:** Knowledge and Information Systems
 - **Volume:** 65
+- **Issue:** 10
 - **Pages:** 4295–4334
 - **DOI:** 10.1007/s10115-023-01892-9
 - **Publisher:** Springer Nature
@@ -838,16 +841,19 @@ This combined feature representation is then passed to machine-learning models.
 
 ### 5.6 Machine-Learning Regression
 
-The authors investigate several regression algorithms for predicting student answer scores.
+The authors investigate five supervised regression algorithms for predicting student answer scores.
 
-The experiments include methods such as:
+The evaluated regression models include:
 
-- Adaptive Boosting
+- Support Vector Regression (SVR)
 - Random Forest Regression
-- Support Vector Regression
-- Other regression approaches used in the study
+- ElasticNet Regression
+- Ridge Regression
+- Adaptive Boosting (AdaBoost) Regression
 
-The regression models estimate a numerical score for each student answer based on its extracted features.
+The models receive the combined lexical and semantic features extracted from student answers and predict numerical grades.
+
+The researchers compare the performance of these models to identify suitable approaches for automatic short-answer grading.
 
 ### 5.7 Performance Evaluation
 
@@ -884,26 +890,30 @@ The researchers conduct experiments across multiple datasets and compare differe
 
 ### 7.1 Validation Strategy
 
-The authors use different cross-validation strategies depending on dataset size.
+The authors use different cross-validation strategies depending on the size of each dataset.
 
-- For the larger ASAP dataset, they use ten-fold cross-validation.
-- For the smaller SAG, SciEntBank and CU-NLP datasets, they use leave-one-out cross-validation.
-- Answers are separated by question to avoid mixing responses to different questions.
-- The experiments are repeated multiple times to improve the robustness of the evaluation.
+- For the larger ASAP dataset, ten-fold cross-validation is used.
+- For the smaller datasets, leave-one-out cross-validation is used.
+- Student answers are separated according to their corresponding questions.
+- TF-IDF is fitted using training data and then applied to validation data to avoid information leakage during feature extraction.
+
+This question-based evaluation approach helps assess the models under more realistic short-answer grading conditions.
 
 ### 7.2 Performance Results
 
-The authors report that:
+The researchers report the following findings:
 
-1. Individual regression models can perform better than an ensemble of regressors in their experiments.
-2. Adaptive Boosting, Random Forest and Support Vector Regression are among the best-performing regressors across the evaluated datasets.
-3. GradeAid achieves RMSE values as low as 0.25 for particular dataset-question combinations, using a grading range of 0 to 5.
-4. The framework achieves an RMSE as low as 0.42 on the additional Italian-language STITA dataset.
-5. Combining semantic and lexical features can improve scoring performance, although the improvement is not statistically significant for every dataset.
+1. Combining lexical and semantic features generally improves grading performance compared with using lexical features alone.
+2. The improvement is statistically significant for the ASAP and Cu-NLP datasets, but not for SAG and SciEntBank.
+3. Individual regression models perform better than ensembles in the reported experiments.
+4. Adaptive Boosting, Random Forest and Support Vector Regression are among the strongest-performing regression models.
+5. The framework achieves RMSE values as low as 0.25 for particular dataset-question combinations, using a grading range of 0 to 5.
+6. In the STITA experiment, the best AdaBoost results show NRMSE values ranging from 0.17 to 0.54 across questions.
+7. The STITA experiment provides additional evidence of the potential use of semantic features in non-English answer assessment.
 
-The results indicate that combining different types of textual information can be useful for automated answer grading.
+The results demonstrate that combining lexical and semantic information can improve automated answer grading, although the level of improvement varies across datasets.
 
-**Important:** The reported RMSE values are results for particular experimental settings. They should not be interpreted as guaranteed accuracy for a different educational platform or dataset.
+**Important:** These results are specific to the datasets, questions, models and experimental conditions used in the study. They should not be interpreted as guaranteed performance for other educational systems.
 
 ## 8. Major Findings and Contributions
 
@@ -933,23 +943,31 @@ The authors discuss manually limiting the predicted values and investigating alt
 
 ### 9.2 Dataset Limitations
 
-The available datasets differ in size, subject, language and grading scale.
+The evaluated datasets differ in size, subject, language and grading scale.
 
-This makes it difficult to establish a single approach that performs equally well across all educational contexts.
+The authors also acknowledge that retaining the original score distributions may not be suitable for every educational assessment environment.
+
+Further evaluation is required across different educational subjects and assessment contexts.
 
 ### 9.3 Language and Translation Challenges
 
-The study investigates non-English assessment using an Italian dataset. The authors discuss the possible bias introduced by machine translation when translated data is used during experiments.
+The non-English evaluation uses the Italian STITA dataset, which is translated into English for the experiments.
+
+The authors identify machine translation as a possible source of bias because translation errors can affect the information contained in student responses.
+
+The study's non-English evaluation is limited and further investigation across different languages and subjects is necessary.
 
 ### 9.4 Interpretability
 
-Automated scores should be understandable to teachers and students.
+Understanding why an automated system assigns a particular mark is important in educational assessment.
 
-The authors identify contextual tags and keyword highlighting as possible future improvements to help instructors understand why a particular score was assigned.
+The authors discuss contextual tags and keyword highlighting as possible future improvements to help instructors understand the system's scoring decisions.
 
 ### 9.5 Human Oversight
 
-Automated grading should support teachers rather than completely replace their judgement, particularly when evaluating open-ended educational responses.
+Automated grading should support teachers rather than completely replace their judgement.
+
+Teacher involvement remains important when reviewing automatically generated scores, particularly for open-ended educational responses.
 
 ## 10. Relevance to the Proposed Project — Note AI
 
@@ -1010,10 +1028,10 @@ The study also highlights an important principle: automated grading systems shou
 
 ## 13. References
 
-del Gobbo, E., Guarino, A., Cafarelli, B., & Grilli, L. (2023). GradeAid: A framework for automatic short answers grading in educational contexts—design, implementation and evaluation. *Knowledge and Information Systems, 65*, 4295–4334.
+del Gobbo, E., Guarino, A., Cafarelli, B., & Grilli, L. (2023). GradeAid: A framework for automatic short answers grading in educational contexts—design, implementation and evaluation. *Knowledge and Information Systems, 65*(10), 4295–4334. https://doi.org/10.1007/s10115-023-01892-9
 
 - Publisher page: https://link.springer.com/article/10.1007/s10115-023-01892-9
-- Full-text article (PubMed Central): https://pmc.ncbi.nlm.nih.gov/articles/PMC10197042/
+- Full-text article: https://pmc.ncbi.nlm.nih.gov/articles/PMC10197042/
 - DOI: https://doi.org/10.1007/s10115-023-01892-9
 
 ---
@@ -1096,43 +1114,85 @@ Human scoring is an important part of the research because the automated scoring
 
 The paper describes the hand-scoring procedures used to establish the scores against which the automated system is evaluated.
 
-### 5.3 Deep Neural Network Ensemble
+### 5.3 Deep Neural Network Models
 
-The scoring engine uses an ensemble of deep neural networks.
+The scoring engine uses four deep neural networks with the same underlying architecture but different word embeddings.
 
-An ensemble combines predictions from multiple models to produce an overall prediction.
+The four embeddings include:
 
-This approach can make use of different learned representations and scoring patterns when evaluating student responses.
+- Google News pretrained embeddings.
+- GloVe embeddings trained using Wikipedia.
+- Item-specific embeddings trained using responses to the 81 assessment items.
+- Student-specific embeddings trained using a larger collection of student responses.
+
+Each neural network uses:
+
+1. Two Convolutional Neural Network (CNN) layers.
+2. A Gated Recurrent Unit (GRU) network.
+3. Fully connected feed-forward layers.
+
+The CNN layers identify useful sequences and patterns in student responses, while the GRU processes the sequence of extracted representations.
+
+The feed-forward layers aggregate the resulting information to predict score categories.
+
+The researchers use different embeddings to improve the system's ability to handle different vocabulary and language patterns across assessment items and grade levels.
 
 ### 5.4 Latent Semantic Analysis
 
-The system also incorporates a Latent Semantic Analysis-based model.
+The fifth model in the scoring engine uses Latent Semantic Analysis (LSA).
 
-LSA is a statistical technique that analyses relationships between terms and documents using a reduced-dimensional representation of a term-document matrix.
+The LSA process includes:
 
-In automated answer scoring, this can help identify semantic relationships between student responses and expected answer content, even when the exact words are different.
+1. Text preprocessing and spelling correction.
+2. Stemming words to their base forms.
+3. Removing infrequent words from the training vocabulary.
+4. Constructing a term-frequency representation.
+5. Applying Singular Value Decomposition (SVD) for dimensionality reduction.
+6. Using Support Vector Classification with a radial basis function kernel to predict score categories.
+
+The LSA model produces probabilities for the available score points.
+
+Although its individual performance is generally lower than that of the neural networks, the researchers include it because its different modelling approach can introduce useful diversity into the ensemble.
 
 ### 5.5 Combined Scoring Engine
 
-The proposed scoring engine combines the neural-network ensemble with the LSA-based model.
+The automated scoring engine consists of five individual models:
 
-The combined approach is designed to score short constructed responses across a large collection of assessment items.
+- Four deep neural networks.
+- One Latent Semantic Analysis model.
 
-The paper presents the engine, its data, scoring procedures and experimental results.
+The outputs from these models are passed to a separate statistical ensemble classifier.
 
-### 5.6 Performance and Group Analysis
+The researchers evaluate four possible ensemble classifiers:
 
-The researchers evaluate the scoring engine's performance across assessment items and provide an overview of results for different student groups.
+- Logistic Regression.
+- Random Forest.
+- Adaptive Forest.
+- Gradient Boosting Classifier.
 
-The group analysis considers:
+The best-performing classifier is selected separately for each assessment item using a resampling procedure.
 
-- Gender
-- Ethnicity
-- English language proficiency
-- Disability status
-- Economically disadvantaged status
+The selected classifier combines the model outputs to produce the final predicted score.
 
-This is important because automated scoring systems should be examined not only for overall performance but also for how their results may differ across student populations.
+The architecture therefore uses multiple scoring models and a separate classifier rather than simply averaging the predictions of the individual models.
+
+### 5.6 Confidence Estimation and Subgroup Analysis
+
+The engine uses Probit Regression to calculate a confidence estimate for each predicted score.
+
+Responses with confidence percentile values below the 15th percentile are flagged for educator review.
+
+The researchers also investigate performance across different student groups, including:
+
+- Gender.
+- Ethnicity.
+- Limited English Proficiency (LEP) status.
+- Economically disadvantaged status.
+- Disability status (SPED).
+
+The subgroup analysis uses matched sampling based on human-assigned scores to reduce the influence of differences in student ability.
+
+This analysis helps identify whether the automated scoring engine produces different scoring patterns across student populations.
 
 ## 6. Assessment and Scoring Approach
 
@@ -1148,135 +1208,336 @@ The use of human-assigned scores provides a basis for evaluating the automated p
 
 ## 7. Experimental Evaluation and Major Results
 
-The researchers evaluate the scoring engine on a large suite of questions from a national assessment programme.
+The researchers evaluate the automated scoring engine using 81 assessment items from a national interim assessment programme.
 
-The main reported findings include:
+The evaluation covers:
+- 49 ELA Brief Writing items.
+- 24 ELA Reading items.
+- 8 Mathematics items.
 
-1. The proposed scoring engine achieves above-human-level performance on a large set of assessment items.
-2. The system evaluates short constructed responses using two-point and three-point holistic rubrics.
-3. The study combines neural-network-based scoring with an LSA-based model.
-4. The researchers examine performance across multiple student demographic and educational groups.
-5. The paper provides an evaluation of the automated engine in the context of a large-scale assessment programme.
+The engine's predictions are compared with human-assigned scores to evaluate its performance.
 
-**Important:** The phrase "above-human-level performance" refers to the authors' reported results on a large set of assessment items. It should not be interpreted as proof that automated scoring is universally better than human teachers or suitable for every subject and assessment context.
+The researchers use three primary evaluation measures:
 
-The exact numerical performance results and evaluation metrics should be extracted from the full article before being used in a quantitative comparison.
+- **Quadratic Weighted Kappa (QWK):** Measures agreement between automated and human-assigned scores while accounting for the degree of disagreement.
+- **Exact Agreement:** Measures the percentage of predictions that exactly match the reference scores.
+- **Absolute Standardized Mean Difference (SMD):** Measures differences between score distributions.
+
+The researchers also investigate performance across different student groups and evaluate the use of confidence estimates to identify responses requiring educator review.
+
+### Main Experimental Findings
+
+The study reports that:
+
+1. The scoring engine performs better than human raters on average for ELA Brief Writing items.
+2. It also performs better than human raters on average for ELA Reading items.
+3. Its performance is similar to human raters for Mathematics items.
+4. A total of 79 out of 81 assessment items meet the authors' performance criteria.
+5. The confidence mechanism helps identify responses that may require additional educator review.
+
+### Confidence-Based Evaluation
+
+The engine calculates a confidence estimate for each predicted score.
+
+Responses below the 15th confidence percentile are flagged for educator review.
+
+The researchers report that responses below this threshold generally show poorer agreement between human and automated scoring. Responses above the threshold tend to demonstrate better scoring agreement.
+
+However, the authors acknowledge that the validation sample was also used to estimate confidence-model weights, which affects the interpretation of this evaluation.
+
+### Fairness and Subgroup Evaluation
+
+The researchers investigate scoring differences across student groups, including:
+
+- Gender.
+- Ethnicity.
+- Limited English Proficiency (LEP).
+- Special Education (SPED) status.
+- Economically disadvantaged status.
+
+The subgroup analysis uses matched samples based on human-assigned scores.
+
+Although the overall engine performance is reasonably aligned with human scoring, some differences emerge in comparisons involving Asian, LEP and SPED students.
+
+The researchers also identify potential bias introduced by the ensemble procedure itself.
+
+These findings demonstrate the importance of examining fairness and scoring consistency across different student populations.
+
+**Important:** The reported performance applies to the specific national interim assessment programme and experimental conditions used in the study. It should not be interpreted as proof that automated scoring is universally better than human assessment or suitable for every educational context.
 
 ## 8. Major Findings and Contributions
 
-The major contributions of the research include:
+The research presents several important findings and contributions to automated short-answer assessment.
 
-1. Development of an automated short-answer scoring engine.
-2. Combination of an ensemble of deep neural networks and an LSA-based model.
-3. Evaluation across a large collection of assessment questions.
-4. Use of holistic scoring rubrics for two-point and three-point assessment items.
-5. Comparison of automated scoring performance with human scoring.
-6. Investigation of performance across different student groups.
-7. Demonstration of the potential of automated scoring for large-scale educational assessment.
+### 8.1 Development of an Ensemble-Based Scoring Engine
 
-The research demonstrates that combining multiple computational approaches can be useful for scoring short constructed responses.
+The researchers develop an automated scoring engine that combines four deep neural network models with a Latent Semantic Analysis (LSA)-based classifier.
+
+The neural network models use different text representations, including:
+
+- Google News embeddings.
+- GloVe embeddings.
+- Item-specific embeddings.
+- Student-specific embeddings.
+
+The outputs from these models are combined using a statistical classification model.
+
+This approach demonstrates how multiple models with different text representations can contribute to an automated scoring system.
+
+### 8.2 Evaluation Using a Large Collection of Assessment Items
+
+The study evaluates the scoring engine across 81 assessment items:
+
+- 49 ELA brief-writing items.
+- 24 ELA reading items.
+- 8 mathematics items.
+
+The assessment responses are evaluated using two-point and three-point holistic scoring rubrics.
+
+The researchers use human-assigned scores as a reference for evaluating automated scoring performance.
+
+The study reports that 79 of the 81 assessment items met the specified performance criteria. This represents the results within the particular assessment programme and evaluation conditions used in the research.
+
+### 8.3 Multiple Evaluation Measures
+
+The researchers use several evaluation measures to examine automated scoring performance:
+
+- **Quadratic Weighted Kappa (QWK):** Measures agreement between scores while accounting for the magnitude of scoring differences.
+- **Exact Agreement:** Measures how frequently two scoring methods assign exactly the same score.
+- **Absolute Standardized Mean Difference (SMD):** Examines differences between score distributions using a standardised measure.
+
+Using multiple evaluation measures provides a broader assessment of scoring performance than relying on a single metric.
+
+### 8.4 Confidence-Based Educator Review
+
+The scoring engine estimates a confidence value for its predicted scores.
+
+Responses with confidence percentile values below the 15th percentile are flagged for educator review.
+
+This provides a mechanism for identifying responses that may require additional human attention rather than treating every automated prediction as equally reliable.
+
+The paper also notes that the confidence analysis has limitations because the confidence model parameters were estimated using the validation set.
+
+### 8.5 Investigation of Performance Across Student Groups
+
+The study examines scoring performance across different student groups, including:
+
+- Gender.
+- Ethnicity.
+- English language proficiency.
+- Disability status.
+- Economically disadvantaged status.
+
+The analysis identifies differences in scoring behaviour across some subgroups.
+
+The researchers also investigate the contribution of individual models and the ensemble procedure to these differences. Their analysis indicates that the ensembling procedure itself contributed to observed bias.
+
+This finding highlights the importance of evaluating automated assessment systems for fairness rather than considering only their overall scoring performance.
+
+### 8.6 Major Research Contributions
+
+The major contributions of the study include:
+
+1. Development of an automated short-answer scoring engine combining neural networks and LSA.
+2. Use of multiple text representations to capture different characteristics of student responses.
+3. Evaluation across 81 assessment items from English Language Arts and mathematics.
+4. Comparison of automated scores with human-assigned scores using multiple evaluation measures.
+5. Introduction of a confidence-based mechanism for identifying responses requiring educator review.
+6. Investigation of scoring performance across different student groups.
+7. Identification of potential fairness issues associated with automated scoring and model ensembling.
+
+Overall, the study demonstrates the potential of combining multiple computational approaches for large-scale short-answer assessment. It also highlights that reliable automated grading requires more than achieving good overall performance: confidence estimation, subgroup evaluation, explainability and human oversight are important considerations.
 
 ## 9. Limitations and Considerations
 
-The following considerations are important when interpreting and applying this research.
+Although the study demonstrates promising results in automated short-answer scoring, several limitations and considerations must be taken into account when interpreting its findings and applying similar approaches to other educational environments.
 
 ### 9.1 Assessment-Specific Performance
 
 The scoring engine is evaluated using questions from a particular national assessment programme.
 
-Its reported performance cannot automatically be generalised to all subjects, educational levels or examination formats.
+The assessment items cover English Language Arts (ELA) brief writing, ELA reading and mathematics, using two-point and three-point holistic scoring rubrics.
 
-### 9.2 Holistic Scoring Rubrics
+Although the study evaluates 81 items, its results cannot automatically be generalised to all subjects, educational levels, languages, question formats or grading systems.
 
-The study uses two-point and three-point holistic rubrics.
+Further evaluation is required to determine whether the same approach performs reliably in other educational contexts.
 
-A system designed for more detailed descriptive answers may require additional methods for evaluating individual concepts and marking criteria.
+### 9.2 Limitations of Holistic Scoring Rubrics
 
-### 9.3 Human Scoring as a Reference
+The study uses holistic scoring rubrics that assign an overall score to a student response.
 
-Automated scoring performance is evaluated in relation to human scoring.
+These rubrics are suitable for the assessment programme examined in the research, but they do not necessarily provide detailed information about the coverage of individual concepts or marking criteria.
 
-Human scores can themselves contain differences in interpretation, so the reliability of the reference scores is important.
+An educational system designed to assess longer descriptive answers may require more detailed criterion-based evaluation, including concept coverage and alignment with teacher-defined marking rubrics.
 
-### 9.4 Fairness and Group Performance
+### 9.3 Training and Validation Procedure
 
-The study provides an overview of performance across several student groups.
+The authors identify the use of multiple data splits during the training process as one limitation.
 
-Such analysis is important, but group-level evaluation does not automatically establish that a system is free from bias.
+Although the researchers attempted to ensure that the selection of splits did not involve the validation sample, using multiple splits is not a typical evaluation procedure and may have influenced the final results.
 
-### 9.5 Application to Other Educational Contexts
+The authors also explain that the confidence model was estimated using the validation sample. Consequently, the reported confidence-threshold evaluation may not represent the performance expected in a completely independent operational setting.
 
-Further evaluation is needed before applying the same scoring approach to different languages, subjects, question formats and grading systems.
+A separate evaluation sample would provide a stronger assessment of the confidence mechanism.
+
+### 9.4 Confidence Estimation Limitations
+
+The scoring engine flags responses with confidence percentile values below the 15th percentile for educator review.
+
+The study suggests that low-confidence responses tend to be more difficult to score for both the automated engine and human evaluators.
+
+However, the authors acknowledge that the confidence evaluation is affected by the use of the validation sample to estimate confidence weights.
+
+Therefore, the confidence threshold should not be treated as a universally validated rule. It requires independent evaluation before being applied in other educational environments.
+
+### 9.5 Fairness and Subgroup Differences
+
+The study investigates scoring performance across different student groups, including gender, ethnicity, English language proficiency, disability status and economically disadvantaged status.
+
+Although aggregate results indicate generally similar performance, the subgroup analysis identifies differences involving Asian, English-language-proficiency and special-education groups.
+
+The researchers also find that the ensembling procedure itself contributes to some observed bias.
+
+These findings demonstrate that strong overall scoring performance does not necessarily guarantee equally reliable results across all student groups.
+
+Automated assessment systems should therefore be evaluated for subgroup fairness, and potential differences should be investigated before operational use.
+
+### 9.6 Explainability and Robustness to Cheating
+
+The authors identify explainability as an important area requiring further investigation.
+
+Complex neural network ensembles may produce scores without clearly explaining why a particular mark was assigned.
+
+The study also identifies robustness to cheating behaviour as an unresolved issue.
+
+These limitations are important in educational assessment because students and teachers should be able to understand and trust the assessment process.
+
+### 9.7 Human Oversight and Field Validation
+
+The paper reports that the engine was used in an interim assessment programme and that approximately 1% of scores were changed by educators.
+
+However, the authors state that they do not know how many responses and scores were actually reviewed by educators.
+
+They recommend further field validation to better understand the quality of automated scores in practical use.
+
+The authors also caution that the requirements for using automated scoring in summative assessments should be considerably higher than those for interim assessments.
+
+### 9.8 Data and Code Availability
+
+The authors state that the assessment data are not publicly available because they may contain personally identifiable information.
+
+The code used to develop the scoring models is also not generally available.
+
+This limits the ability of independent researchers to reproduce the complete experimental setup and directly compare their results with the original implementation.
+
+Overall, the study demonstrates the potential of ensemble-based automated scoring while highlighting the importance of independent validation, fairness evaluation, explainability, data transparency and human oversight.
 
 ## 10. Relevance to the Proposed Project — Note AI
 
-This research is relevant to Note AI because the project includes an automated assessment module for evaluating student answers.
+This research is relevant to Note AI because the proposed system includes an automated assessment module for evaluating student answers.
 
-The paper provides an example of combining multiple computational methods rather than depending on a single scoring technique.
+The paper demonstrates how multiple computational methods can be combined to evaluate short-answer responses. It also highlights the importance of comparing automated scores with human assessments, examining performance across different questions and evaluating fairness.
 
-The following concepts may inform the design of Note AI:
+Although the study focuses on an interim assessment programme using holistic rubrics, its methodology and findings provide useful guidance for designing and evaluating Note AI.
+
+The following concepts may inform the development of Note AI:
 
 ### 10.1 Combining Different Scoring Methods
 
-Note AI can investigate combining semantic similarity, keyword coverage and other answer features to estimate student performance.
+The study combines multiple neural network models with a Latent Semantic Analysis (LSA)-based classifier to evaluate student responses.
 
-### 10.2 Semantic Analysis
+This provides a reference for investigating whether different answer-analysis methods can contribute complementary information to an automated scoring system.
 
-The use of LSA demonstrates how statistical semantic representations can contribute to automated answer evaluation.
+Note AI can explore combining semantic similarity, keyword coverage, concept coverage and rubric alignment. The contribution of each component should be evaluated before selecting a final scoring approach.
 
-Note AI can compare this approach with modern sentence embedding methods such as Sentence-BERT.
+### 10.2 Semantic Analysis of Student Answers
 
-### 10.3 Model Ensemble Concepts
+The LSA-based classifier demonstrates how statistical representations of text can contribute to automated short-answer scoring.
 
-The paper provides a reference for investigating ensemble-based scoring methods.
+For Note AI, this provides a basis for comparing different approaches to measuring relationships between student answers and reference answers.
 
-For Note AI, multiple scoring components could contribute to an overall assessment, provided their outputs are properly calibrated and validated.
+The project can investigate statistical semantic methods alongside modern sentence-embedding approaches such as Sentence-BERT. Similarity scores should be treated as one assessment signal rather than proof that an answer is factually correct or complete.
 
-### 10.4 Human Evaluation
+### 10.3 Evaluation Against Human-Assessed Answers
 
-The study's use of human scoring as a reference supports the importance of comparing automated predictions with teacher-assigned marks.
+The researchers evaluate the automated scoring engine by comparing its predictions with scores assigned by human evaluators.
 
-### 10.5 Fairness Evaluation
+This is particularly relevant to Note AI because the reliability of automated marks needs to be assessed against teacher-assigned marks.
 
-The analysis of different student groups highlights the importance of evaluating automated assessment systems for differences in performance across student populations.
+Where suitable teacher-labelled responses are available, Note AI can compare its predicted scores with human assessments using appropriate evaluation metrics.
+
+Teacher-assigned marks should serve as an evaluation reference, while differences between human evaluators should also be considered.
+
+### 10.4 Confidence-Based Teacher Review
+
+The paper describes a confidence mechanism that identifies responses requiring educator review.
+
+This provides a useful design idea for Note AI. The proposed assessment module can investigate flagging uncertain or potentially unreliable evaluations for teacher verification.
+
+However, the paper's 15th-percentile confidence threshold should not be directly adopted as a universal threshold. Note AI would need to develop and validate its own confidence mechanism using suitable evaluation data.
+
+### 10.5 Fairness and Assessment Reliability
+
+The study examines differences in scoring performance across student groups and identifies areas requiring further investigation.
+
+This highlights the importance of checking whether automated assessment performs consistently across different types of student responses.
+
+Note AI should consider evaluating scoring reliability across questions, subjects and available student groups, where sufficient and appropriately handled data are available.
+
+### 10.6 Human Oversight and Responsible Assessment
+
+The paper highlights the need for educator involvement, explainability and further validation before automated scoring is used in high-stakes assessments.
+
+For Note AI, automated marks should therefore be presented as assessment suggestions that teachers can review and adjust.
+
+The system should aim to provide understandable feedback about how an answer relates to reference content and marking criteria, rather than presenting an automated score as unquestionably correct.
 
 ## 11. Contribution to the Proposed Project
 
-This research provides useful ideas for the development of Note AI.
+The research by Ormerod et al. (2023) provides several useful methodological and evaluation insights for the development of Note AI's automated assessment module.
 
-1. It demonstrates the use of an ensemble approach for automated short-answer scoring.
-2. It provides an example of combining neural networks with statistical semantic analysis.
-3. It highlights the importance of human-assigned scores when evaluating automated grading systems.
-4. It demonstrates the importance of testing scoring performance across a large collection of questions.
-5. It highlights the need to investigate fairness across different student groups.
-6. It provides a reference for evaluating automated scoring in an educational assessment environment.
+The following contributions can inform the proposed system:
 
-Note AI can build on these ideas by incorporating teacher-defined marking rubrics, keyword and concept coverage, semantic similarity and teacher review.
+1. **Combined Scoring Approaches:** The study demonstrates how neural network models and Latent Semantic Analysis can be combined to evaluate short-answer responses. Note AI can investigate combining different answer-analysis techniques, including semantic similarity, keyword coverage and concept coverage.
+
+2. **Reference-Based Answer Evaluation:** The research provides an example of evaluating student responses against human-assigned scores. Note AI can use teacher-assessed responses as reference data when evaluating the reliability of its automated scoring module.
+
+3. **Evaluation Across Multiple Questions:** The study evaluates 81 assessment items across different subjects and question types. This highlights the importance of testing automated scoring across a sufficiently varied collection of questions rather than relying on a small number of examples.
+
+4. **Confidence-Based Teacher Review:** The study demonstrates a mechanism for identifying responses that may require educator review. Note AI can investigate a similar approach to flag uncertain evaluations and allow teachers to verify or adjust predicted marks.
+
+5. **Fairness and Reliability Assessment:** The subgroup analysis highlights the importance of checking whether automated scoring performs consistently across different student populations. Note AI can consider fairness and reliability as part of its future evaluation process, subject to the availability of suitable data.
+
+6. **Human Oversight and Explainability:** The research identifies explainability and educator involvement as important considerations in automated assessment. Note AI can aim to provide understandable scoring feedback and retain teacher control over final marks.
+
+7. **Experimental Evaluation:** The study provides examples of evaluation measures, including Quadratic Weighted Kappa, Exact Agreement and Absolute Standardized Mean Difference. These metrics offer useful references when selecting appropriate evaluation methods for Note AI.
+
+Based on these findings, Note AI can investigate a teacher-supervised assessment approach that combines semantic analysis, keyword and concept coverage, rubric-based evaluation and confidence-based review.
+
+The study does not establish that these proposed Note AI components will achieve the same performance as the published scoring engine. Their effectiveness must be evaluated independently using suitable educational data and teacher-assessed responses.
 
 ## 12. Conclusion
 
-The research introduces an automated short-answer scoring engine that combines an ensemble of deep neural networks with a Latent Semantic Analysis-based model.
+Ormerod et al. (2023) present an automated short-answer scoring engine that combines an ensemble of recurrent neural network models with a Latent Semantic Analysis (LSA)-based approach. The system is designed to provide fast, low-cost and statistically accurate feedback for an interim educational assessment programme.
 
-The system is evaluated using a large collection of questions from a national assessment programme and employs two-point and three-point holistic scoring rubrics.
+The researchers report that the combined scoring engine achieved performance above that of human scoring under the evaluation conditions described in the study. The paper also discusses the use of pretrained language models as a potential direction for improving automated assessment.
 
-The authors report above-human-level performance on a large set of assessment items and examine the system's performance across different student groups.
+However, the authors emphasise that applying an equivalent automated scoring approach to summative assessment would require a much higher standard of reliability. They identify important challenges involving language understanding, explainability, robustness against cheating and fairness across examinees. The study also notes that its underlying data and implementation code are not publicly available.
 
-For Note AI, this research provides a useful reference for combining different computational methods in automated answer assessment.
+For Note AI, this research provides a useful reference for combining multiple computational approaches, evaluating automated scores against human-assigned marks and identifying responses that may require educator review.
 
-It also highlights the importance of human scoring references, large-scale evaluation and fairness analysis when developing educational AI systems.
+The study reinforces the importance of treating automated scores as estimates that require appropriate validation and teacher oversight, rather than assuming that an automated scoring system can independently replace human assessment.
 
 ## 13. References
 
-Ormerod, C., Lottridge, S., Harris, A. E., Patel, M., van Wamelen, P., Kodeswaran, B., Woolf, S., & Young, M. (2023). Automated short answer scoring using an ensemble of neural networks and latent semantic analysis classifiers. *International Journal of Artificial Intelligence in Education, 33*(3), 467–496.
+Ormerod, C., Lottridge, S., Harris, A. E., Patel, M., van Wamelen, P., Kodeswaran, B., Woolf, S., & Young, M. (2023). Automated short answer scoring using an ensemble of neural networks and latent semantic analysis classifiers. *International Journal of Artificial Intelligence in Education, 33*(3), 467–496. https://doi.org/10.1007/s40593-022-00294-2
 
-- Publisher record: https://doi.org/10.1007/s40593-022-00294-2
+**Additional research source:**
 - ERIC research record: https://eric.ed.gov/?id=EJ1388572
-- DOI: https://doi.org/10.1007/s40593-022-00294-2
 
 ---
 
 **End of Paper 6 Literature Review**
-
 
 
 # Paper 7: Are Rubrics All You Need? Towards Rubric-Based Automatic Short Answer Scoring via Guided Rubric-Answer Alignment
@@ -1286,62 +1547,129 @@ Ormerod, C., Lottridge, S., Harris, A. E., Patel, M., van Wamelen, P., Kodeswara
 - **Title:** Are Rubrics All You Need? Towards Rubric-Based Automatic Short Answer Scoring via Guided Rubric-Answer Alignment
 - **Authors:** Sebastian Gombert, Zhifan Sun, Fabian Zehner, Jannik Lossjew, Tobias Wyrwich, Berrit Katharina Czinczel, David Bednorz, Marcus Kubsch, Daniele Di Mitri, Knut Neumann and Hendrik Drachsler
 - **Year:** 2026
+- **Publication Date:** April 2026
 - **Conference:** Proceedings of the 16th International Learning Analytics and Knowledge Conference (LAK26)
+- **Conference Location:** Bergen, Norway
 - **Publisher:** Association for Computing Machinery (ACM)
 - **Pages:** 272–282
-- **DOI:** 10.1145/3785022.3785064
+- **ISBN:** 979-8-4007-2066-6
+- **DOI:** https://doi.org/10.1145/3785022.3785064
 - **Research Area:** Rubric-Based Assessment, Automatic Short Answer Scoring and Natural Language Processing
 
 ## 2. Abstract and Research Overview
 
-This research investigates the use of scoring rubrics as explicit references for automatic short-answer scoring.
+This research investigates the use of scoring rubrics as explicit references for Automatic Short Answer Scoring (ASAS). The main objective is to develop an approach that evaluates student responses according to clearly defined assessment criteria rather than relying only on general text classification or similarity with reference answers.
 
-In traditional automatic short-answer scoring approaches, rubrics are often not used directly or are treated as supplementary inputs. However, educational assessment relies on rubrics to define the criteria and evidence required for assigning marks.
+In educational assessment, teachers commonly use scoring rubrics to define the criteria and evidence required for assigning marks. However, many existing automatic short-answer scoring systems either ignore rubrics or use them only as supplementary inputs. This can limit the transparency of automated scoring and make it difficult to understand how individual assessment criteria influence the assigned score.
 
-The authors introduce a task definition called rubric-based Automatic Short Answer Scoring (ASAS). The proposed approach evaluates student answers by explicitly comparing them with the criteria described in the marking rubric.
+To address this limitation, the authors introduce a rubric-based automatic short-answer scoring approach called **Guided Rubric-Answer Alignment**. The central idea is to use transformer-based language models and attention mechanisms to identify the relationships between student answers and the performance-level descriptions provided in scoring rubrics.
 
-The paper introduces two transformer-based architectures:
+The research introduces two architectures:
 
-1. GRAASP — Guided Rubric Answer Alignment with Span Pooling.
-2. ToLeGRAA — Token-level Guided Rubric Answer Alignment.
+1. **GRAASP (Guided Rubric Answer Alignment with Span Pooling):** This architecture calculates alignment between the student's answer and rubric criteria at the span level. It represents the answer and individual rubric descriptions using pooled embeddings and applies bilinear attention to determine which rubric performance level best matches the response.
 
-Both architectures use attention mechanisms to identify relationships between student answers and rubric criteria.
+2. **ToLeGRAA (Token-level Guided Rubric Answer Alignment):** This architecture calculates alignment at the individual token level. It examines relationships between tokens in student answers and tokens in rubric descriptions to produce more detailed alignment information.
 
-The researchers evaluate the proposed architectures using two datasets: ALICE-LP, a German short-answer scoring dataset collected from authentic school contexts, and ASAP-SAS, a widely used dataset collected from American schools.
+Both architectures use the question, student answer and rubric descriptions as input. They are designed to assign a performance level based on the alignment between the response and the relevant rubric criteria.
 
-The results demonstrate that rubric-based answer scoring is a promising approach and can achieve competitive performance compared with several established baseline methods.
+The researchers evaluate the proposed architectures using two datasets:
+
+- **ALICE-LP:** A newly introduced German-language dataset collected from authentic formative assessments in middle and high schools. It contains questions from chemistry, biology, mathematics and physics.
+- **ASAP-SAS:** An established short-answer scoring benchmark collected from American high schools, containing responses to questions across different subject areas.
+
+The proposed architectures are compared with several baseline approaches, including SBERT-based similarity models, transformer-based classification models and generative large language models.
+
+The study reports that GRAASP and ToLeGRAA achieve competitive predictive performance across the evaluated datasets. It also investigates their ability to generalise to unseen questions and examines whether token-level alignment can provide useful information about the relationship between student responses and rubric criteria.
+
+Overall, the research demonstrates the potential of using teacher-defined scoring rubrics as explicit references for automated short-answer assessment. It also explores how rubric-answer alignment can support more transparent and pedagogically relevant scoring approaches.
 
 ## 3. Objectives of the Research
 
-The main objectives of this research are:
+The primary objective of this research is to investigate rubric-based Automatic Short Answer Scoring (ASAS) by developing transformer-based architectures that explicitly align student responses with the criteria defined in scoring rubrics.
 
-1. To introduce a formal task definition for rubric-based automatic short-answer scoring.
-2. To use marking rubrics as explicit references when evaluating student responses.
-3. To develop architectures that align student answers with rubric criteria.
-4. To investigate whether rubric-based models can achieve competitive performance compared with existing scoring methods.
-5. To evaluate the ability of models to generalise to unseen questions.
-6. To investigate whether token-level alignment can provide interpretable information about automated scoring decisions.
-7. To support the development of more transparent and rubric-driven automated assessment systems.
+The specific objectives of the research are:
+
+1. **Define Rubric-Based Automatic Scoring:** To introduce a formal task definition for automatic short-answer scoring in which scoring rubrics are used as explicit references for evaluating student responses.
+
+2. **Develop Guided Rubric-Answer Alignment:** To introduce an approach that identifies relationships between student answers and the performance-level descriptions provided in scoring rubrics.
+
+3. **Design Two Scoring Architectures:** To develop GRAASP and ToLeGRAA, using span-level and token-level alignment mechanisms respectively.
+
+4. **Support Different Rubric Structures:** To investigate architectures that can accommodate rubrics with varying numbers of performance levels and scoring dimensions.
+
+5. **Evaluate Predictive Performance:** To compare the proposed architectures with established baseline methods, including transformer classifiers, SBERT-based models and generative large language models.
+
+6. **Investigate Generalisation:** To examine whether the proposed models can transfer their learned scoring capabilities to questions that were not included in their training data.
+
+7. **Investigate Interpretability:** To examine whether token-level alignment maps produced by ToLeGRAA provide plausible information about the relationships between student answers and rubric criteria.
+
+The research addresses these objectives through three research questions:
+
+- **RQ1:** Can GRAASP and ToLeGRAA match established baseline approaches in terms of predictive performance?
+- **RQ2:** To which degree can models based on GRAASP and ToLeGRAA transfer to unseen questions?
+- **RQ3:** Are the learned token-level alignments predicted by ToLeGRAA plausible with regard to the content of provided answers and rubrics?
 
 ## 4. Existing System and Its Limitations
 
-The authors identify an important limitation in existing automatic short-answer scoring research.
+The authors identify limitations in existing automatic short-answer scoring approaches, particularly regarding the use of scoring rubrics.
 
-Although rubrics are widely used in educational assessment, they are seldom employed as explicit scoring references in automated scoring systems.
+Although rubrics are widely used by teachers and educational institutions, many automatic scoring systems do not use them as explicit scoring references.
 
-Some existing methods use reference answers or semantic similarity between student responses and expected answers. However, these methods may not directly represent the individual criteria teachers use when assigning marks.
+The paper discusses two established approaches to automatic short-answer scoring.
 
-For example, a question may require students to explain three important concepts. A student may provide an answer that is semantically similar to a reference answer but still omit one of the required concepts.
+### 4.1 Instance-Based Scoring
 
-A general similarity score may not clearly explain which rubric criteria were satisfied.
+Instance-based approaches directly classify student responses using machine-learning models.
 
-The authors therefore investigate a scoring approach in which student answers are explicitly aligned with the performance-level descriptions in a rubric.
+The student response is provided to a trained model, which predicts the corresponding performance level or score.
+
+These systems learn from previously labelled student answers. However, their effectiveness may be limited when they encounter questions that were not represented in their training data.
+
+### 4.2 Similarity-Based Scoring
+
+Similarity-based approaches compare student responses with reference answers or representative answer examples.
+
+Methods such as SBERT can represent text using embeddings and calculate similarity between student answers and reference responses.
+
+These approaches can support reuse across different questions and domains, but they depend on the availability of suitable reference answers.
+
+They may also struggle when a question allows multiple valid ways of expressing the required knowledge.
+
+### 4.3 Limited Use of Explicit Scoring Rubrics
+
+The authors identify that existing approaches frequently ignore rubrics or treat them as additional input rather than as the central scoring reference.
+
+A general similarity score may not adequately explain whether a student has satisfied the individual criteria required for a particular performance level.
+
+For example, a question may require students to explain three important concepts. A response may be semantically similar to a reference answer but still omit one of the required concepts.
+
+A general similarity score may not clearly identify which assessment criteria have been satisfied or missed.
+
+### 4.4 Limited Scoring Transparency
+
+Many automatic scoring systems operate as classification models that provide a predicted score without showing how individual rubric criteria influenced the decision.
+
+This limits their usefulness for educational feedback, learning analytics and teacher decision-making.
+
+### 4.5 Generalisation to Unseen Questions
+
+Instance-based models can be restricted by the questions encountered during training.
+
+Although similarity-based approaches and rubric-conditioned models offer opportunities for broader reuse, their ability to generalise to new questions and assessment contexts must be evaluated.
+
+### 4.6 Need for Pedagogically Relevant Assessment
+
+The authors argue that automated assessment should align more closely with established educational practices.
+
+Teachers use rubrics to define what constitutes evidence of learning. Therefore, automated scoring systems should investigate how these criteria can be incorporated directly into the scoring process.
+
+The research addresses these limitations by introducing guided rubric-answer alignment, in which student responses are explicitly compared with rubric performance-level descriptions.
 
 ## 5. Proposed Methodology
 
-The proposed methodology is based on Guided Rubric-Answer Alignment.
+The proposed methodology is based on **Guided Rubric-Answer Alignment**.
 
-The central idea is to compare student-answer representations with the representations of individual rubric criteria using attention mechanisms.
+The central idea is to compare representations of student answers with representations of individual rubric criteria using transformer-based language models and attention mechanisms.
 
 The paper introduces two architectures: GRAASP and ToLeGRAA.
 
@@ -1349,23 +1677,32 @@ The paper introduces two architectures: GRAASP and ToLeGRAA.
 
 The authors define rubric-based ASAS as the task of automatically scoring a student's answer using the criteria descriptions in a provided marking rubric.
 
-The system receives:
+The model receives:
 
-- Assessment question
-- Student answer
-- Relevant context, if available
-- Scoring rubric
-- Performance-level descriptions
+- Assessment question.
+- Student answer.
+- Relevant context, if available.
+- Scoring rubric.
+- Performance-level descriptions.
+
+A rubric may contain one or multiple scoring dimensions, with different performance levels describing the requirements for each score.
 
 The model calculates how closely the student answer aligns with the descriptions for each possible performance level.
 
 The performance level with the highest predicted alignment is selected as the score.
 
-The approach is designed to support rubrics with different numbers of performance levels and scoring dimensions.
+The proposed task definition is designed to accommodate different numbers of performance levels and scoring dimensions.
+
+The authors distinguish between:
+
+- **Holistic rubrics:** Rubrics containing one scoring dimension.
+- **Analytic rubrics:** Rubrics containing multiple scoring dimensions.
+
+Although the proposed task formulation considers both types, the experiments in this paper use datasets containing holistic rubrics.
 
 ### 5.2 GRAASP Architecture
 
-GRAASP stands for Guided Rubric Answer Alignment with Span Pooling.
+GRAASP stands for **Guided Rubric Answer Alignment with Span Pooling**.
 
 This architecture calculates alignment between the complete student-answer span and individual rubric-criterion spans.
 
@@ -1373,16 +1710,19 @@ The process includes:
 
 1. The question, student answer, optional context and rubric descriptions are provided to a transformer encoder.
 2. The model generates contextualised token embeddings.
-3. Mean pooling is used to generate representations of the answer and rubric descriptions.
+3. Mean pooling is used to generate representations of the answer and individual rubric descriptions.
 4. A bilinear attention mechanism calculates alignment scores between the answer and each rubric description.
-5. The rubric description with the highest alignment score is selected.
-6. The corresponding performance level is assigned to the student answer.
+5. The alignment scores are converted into probabilities using a softmax operation.
+6. The rubric description with the highest predicted probability is selected.
+7. The corresponding performance level is assigned to the student answer.
 
 GRAASP therefore treats each rubric performance-level description as a possible scoring reference.
 
+The architecture calculates alignment at the span level rather than examining every individual token separately.
+
 ### 5.3 ToLeGRAA Architecture
 
-ToLeGRAA stands for Token-level Guided Rubric Answer Alignment.
+ToLeGRAA stands for **Token-level Guided Rubric Answer Alignment**.
 
 Unlike GRAASP, which calculates alignment between complete text spans, ToLeGRAA calculates alignment between individual tokens in the student answer and the rubric descriptions.
 
@@ -1391,18 +1731,26 @@ The process includes:
 1. The transformer encoder generates contextualised token embeddings.
 2. Separate linear projections are applied to answer tokens and rubric tokens.
 3. Attention scores are calculated between individual answer and rubric tokens.
-4. Token-level alignment scores are aggregated to calculate an overall score for each rubric performance level.
-5. The highest-scoring rubric level is selected as the predicted answer score.
+4. A softmax operation produces token-level alignment weights.
+5. The alignment scores are aggregated to calculate an overall score for each rubric performance level.
+6. The model calculates probabilities for the possible rubric levels.
+7. The highest-scoring rubric level is selected as the predicted answer score.
 
 The authors introduce ToLeGRAA to investigate whether token-level alignment can provide more interpretable information about the relationship between student answers and rubric criteria.
+
+The resulting alignment maps can show which parts of a student response are associated with particular rubric descriptions.
+
+However, the authors explicitly note that these attention-based alignments do not constitute a complete causal explanation of the model's predictions.
 
 ### 5.4 Difference Between GRAASP and ToLeGRAA
 
 | Feature | GRAASP | ToLeGRAA |
 |---|---|---|
+| Full name | Guided Rubric Answer Alignment with Span Pooling | Token-level Guided Rubric Answer Alignment |
 | Alignment level | Text-span level | Token level |
-| Main approach | Span pooling and bilinear attention | Token-level attention |
+| Main approach | Mean pooling and bilinear attention | Token-level attention and alignment aggregation |
 | Scoring reference | Rubric performance-level descriptions | Rubric performance-level descriptions |
+| Representation | Pooled answer and rubric spans | Individual answer and rubric token embeddings |
 | Interpretability | Shows alignment between answer and rubric spans | Provides more detailed token-level alignment maps |
 | Main purpose | Predict rubric-based performance levels | Predict performance levels with finer-grained alignment information |
 
@@ -1412,127 +1760,342 @@ The architectures use transformer encoder models as their underlying language mo
 
 The researchers train the models using labelled student answers and their corresponding rubric performance levels.
 
-Cross-entropy loss is used to train the models to identify the correct rubric level.
+For GRAASP, the model calculates alignment scores between the answer representation and rubric-level representations.
+
+For ToLeGRAA, the model calculates and aggregates token-level alignment scores between the answer and rubric descriptions.
+
+The predicted performance-level probabilities are trained using cross-entropy loss against the correct rubric-level labels.
 
 During inference, the model selects the performance level with the highest predicted probability.
 
+The architectures are fine-tuned using the training data rather than functioning as completely zero-shot scoring systems.
+
 ## 6. Datasets Used in the Research
 
-The study evaluates the proposed architectures using two datasets.
+The study evaluates the proposed architectures using two datasets: ALICE-LP and ASAP-SAS.
 
 ### 6.1 ALICE-LP
 
-ALICE-LP is a German short-answer scoring dataset collected from formative assessments in authentic German school contexts.
+ALICE-LP is a newly introduced German-language short-answer scoring dataset collected from formative assessments in authentic school contexts.
 
-The dataset includes student answers, questions and corresponding scoring rubrics.
+The dataset was collected from middle and high schools in Schleswig-Holstein, Germany.
 
-It also includes unseen-question evaluation data, allowing the researchers to investigate whether the models can generalise to questions not included in training.
+It covers four subject domains:
 
-The training set contains 78 different questions, while the unseen-question test set contains 40 questions.
+- Chemistry.
+- Biology.
+- Mathematics.
+- Physics.
+
+The complete dataset contains 118 questions developed by subject-matter and didactic experts.
+
+The questions were designed to assess student learning progression and were incorporated into Moodle-based learning activities.
+
+The dataset includes student responses, assessment questions and detailed scoring rubrics.
+
+#### Annotation Process
+
+The student responses were scored using the INCEpTION annotation tool.
+
+The annotators were student assistants enrolled in teacher education programmes and familiar with the covered subjects.
+
+The annotation process included pilot and annotation phases.
+
+During the pilot phase, annotators were trained using smaller subsets of responses until a desirable Cohen's kappa agreement greater than 0.65 was achieved for each question.
+
+Where necessary, the initial rubrics and scoring guidelines were revised to improve clarity before the remaining responses were annotated.
+
+The dataset was collected with appropriate parental data-sharing agreements and approval from the relevant institutional ethics committee.
+
+#### Dataset Splitting
+
+The dataset was divided into three sets:
+
+| Set | Number of Questions | Number of Answers |
+|---|---:|---:|
+| Training | 78 | 7,899 |
+| Unseen Answers (UA) | 78 | 2,008 |
+| Unseen Questions (UQ) | 40 | 3,168 |
+
+The unseen-answer set contains responses to questions already represented in the training set.
+
+The unseen-question set contains questions that were not included in training.
+
+This separation allows the researchers to investigate both performance on new responses to familiar questions and generalisation to entirely unseen questions.
 
 ### 6.2 ASAP-SAS
 
-ASAP-SAS is a widely used English-language short-answer scoring dataset collected from American schools.
+ASAP-SAS is an established English-language short-answer scoring dataset collected from American high schools.
 
-It is used to evaluate whether the proposed architectures can perform competitively on an established short-answer scoring benchmark.
+It was initially released in the context of a Kaggle competition.
+
+The dataset contains responses to ten questions covering different topics, including STEM subjects and reading comprehension.
+
+The questions use scoring scales ranging from 0 to 2 or 0 to 3, depending on the question.
+
+The dataset also provides scoring rubrics and responses from a second human assessor, allowing researchers to compare automated scoring performance with human agreement.
+
+The dataset distribution used in the study is:
+
+| Set | Number of Questions | Number of Answers |
+|---|---:|---:|
+| Training | 10 | 17,043 |
+| Test | 10 | 5,024 |
+
+For reading-comprehension questions, the corresponding source texts were also included as context where available.
 
 ### 6.3 Importance of the Datasets
 
-Using both datasets allows the researchers to investigate the proposed architectures in different language and educational contexts.
+Using both datasets allows the researchers to investigate the proposed architectures in different languages and educational contexts.
 
-The ALICE-LP dataset also provides an opportunity to evaluate generalisation to unseen questions.
+ALICE-LP provides a newly collected dataset with explicit rubrics and a separate unseen-question evaluation set.
+
+ASAP-SAS provides an established benchmark for comparing the proposed approaches with previously reported short-answer scoring methods.
+
+The datasets also allow the researchers to evaluate whether the proposed architectures can perform competitively across different questions and scoring contexts.
+
+However, both datasets use relatively shallow scoring scales and holistic rubrics, which limits the conclusions that can be drawn about more complex analytic assessment structures.
 
 ## 7. Experimental Evaluation
 
-The researchers investigate three main research questions.
+The researchers evaluate GRAASP and ToLeGRAA using three main research questions.
 
-### RQ1: Predictive Performance
+### 7.1 Research Question 1: Predictive Performance
 
-Can GRAASP and ToLeGRAA achieve performance comparable to established baseline approaches?
+**RQ1:** Can GRAASP and ToLeGRAA match established baseline approaches in terms of predictive performance?
 
-The researchers compare the proposed architectures with:
+The researchers compare the proposed architectures with several baseline approaches.
 
-- Standard transformer classifiers
-- SBERT-based scoring
-- Generative large language models
-- Other established approaches
+These include:
 
-The evaluation uses:
+- SBERT-based similarity scoring.
+- Transformer-based instance classifiers.
+- Transformer-based rubric classifiers.
+- Generative large language models using zero-shot and five-shot prompting.
 
-- Weighted Precision
-- Weighted Recall
-- Weighted F1-score
-- Quadratic Weighted Kappa (QWK)
+The encoder-based models use different base language models depending on the dataset.
 
-### RQ2: Generalisation to Unseen Questions
+For ALICE-LP, the researchers use:
 
-Can rubric-based models perform effectively on questions that were not included in their training data?
+- GBERT.
+- GELECTRA.
 
-The researchers evaluate model performance using unseen-question test data.
+For ASAP-SAS, the researchers use:
 
-This is particularly important because educational systems frequently introduce new assessment questions.
+- ModernBERT.
+- GTE-En-MLM.
 
-### RQ3: Interpretability of Token-Level Alignment
+The generative LLM baselines include GPT-4o, GPT-5-mini and Claude Sonnet 4.5.
 
-Can the token-level alignments produced by ToLeGRAA provide meaningful information about how the model relates student answers to rubric criteria?
+The evaluation metrics include:
 
-The researchers examine alignment maps to understand which parts of student answers correspond to particular rubric descriptions.
+1. **Weighted Precision:** Measures the precision of predictions while accounting for the distribution of scoring classes.
+2. **Weighted Recall:** Measures the recall of predictions while accounting for class distribution.
+3. **Weighted F1-score:** Combines precision and recall into a single evaluation measure.
+4. **Quadratic Weighted Kappa (QWK):** Measures agreement between predicted scores and human-assigned scores while accounting for the degree of disagreement between scoring levels.
+
+### 7.2 Research Question 2: Generalisation to Unseen Questions
+
+**RQ2:** To which degree can models based on GRAASP and ToLeGRAA transfer to unseen questions?
+
+The researchers use the ALICE-LP dataset's unseen-question evaluation set to investigate whether the models can perform on questions that were not represented in their training data.
+
+This is important because educational institutions frequently introduce new assessment questions.
+
+The study compares performance on unseen answers and unseen questions to understand the extent to which different scoring approaches can transfer their learned capabilities.
+
+### 7.3 Research Question 3: Interpretability of Token-Level Alignment
+
+**RQ3:** Are the learned token-level alignments predicted by ToLeGRAA plausible with regard to the content of provided answers and rubrics?
+
+The researchers qualitatively examine the token-level alignment maps generated by ToLeGRAA.
+
+These maps indicate relationships between tokens in student answers and tokens in rubric descriptions.
+
+The objective is to investigate whether the alignment patterns provide useful information about which rubric criteria the model associates with a student response.
+
+The researchers do not conduct a comprehensive quantitative evaluation of the interpretability of these alignment maps.
 
 ## 8. Major Findings and Results
 
+The study reports that GRAASP and ToLeGRAA achieve competitive predictive performance against several established baseline methods.
+
+However, the results vary depending on the dataset, base language model and evaluation setting.
+
+### 8.1 Performance on ALICE-LP
+
+For the unseen-answer evaluation, ToLeGRAA achieves the strongest reported QWK among the evaluated architectures:
+
+- GBERT-large with ToLeGRAA: QWK 0.7509.
+- GELECTRA-large with ToLeGRAA: QWK 0.7506.
+
+For the unseen-question evaluation, performance decreases compared with the unseen-answer evaluation.
+
+The reported QWK values for GRAASP and ToLeGRAA range approximately from 0.5688 to 0.5979 across the tested base models.
+
+The rubric-based transformer classifiers also perform competitively, and Claude Sonnet 4.5 achieves stronger results than the proposed architectures in some unseen-question comparisons.
+
+These findings indicate that rubric-based scoring can support transfer to unseen questions, but generalisation remains challenging.
+
+### 8.2 Performance on ASAP-SAS
+
+On ASAP-SAS, both GRAASP and ToLeGRAA achieve competitive results compared with several baseline approaches.
+
+The reported results include:
+
+| Base Model | Architecture | Mean QWK | Fisher-Normalised Mean QWK |
+|---|---|---:|---:|
+| ModernBERT-large | GRAASP | 0.7793 | 0.7881 |
+| GTE-En-MLM-large | GRAASP | 0.7667 | 0.7837 |
+| ModernBERT-large | ToLeGRAA | 0.7745 | 0.7866 |
+| GTE-En-MLM-large | ToLeGRAA | 0.7729 | 0.7868 |
+
+The results demonstrate that the proposed architectures can perform competitively on an established short-answer scoring benchmark.
+
+However, some baseline methods achieve higher results.
+
+For example, the rubric-based classifier using GTE-En-MLM-large achieves a mean QWK of 0.7802.
+
+Previously reported approaches included in the comparison also achieve strong results, including an ensemble-based method with a reported QWK of 0.7960.
+
+Therefore, the findings do not establish that GRAASP or ToLeGRAA is universally superior to other scoring approaches.
+
+### 8.3 Importance of Explicit Rubric Information
+
+The results indicate that incorporating rubrics can improve the ability of scoring systems to generalise to unseen questions.
+
+On the ALICE-LP unseen-question evaluation, models receiving rubric information generally perform better than purely instance-based classifiers.
+
+This supports the importance of using explicit assessment criteria when evaluating student answers.
+
+### 8.4 Performance of SBERT-Based Scoring
+
+The study reports that SBERT-based scoring is significantly outperformed by the other encoder-based architectures in the reported comparisons.
+
+This finding suggests that general semantic similarity between student answers and rubric descriptions may not be sufficient for reliable rubric-based scoring.
+
+More explicit alignment and classification mechanisms can provide stronger predictive performance under the experimental conditions of this study.
+
+### 8.5 Interpretability of ToLeGRAA
+
+The researchers find that ToLeGRAA produces alignment maps that can provide useful information about the relationship between student answers and rubric criteria.
+
+For responses assigned a performance level greater than zero, the alignment maps often show plausible relationships between important phrases in the rubric and corresponding parts of student answers.
+
+For responses assigned performance level zero, the observed alignment patterns are less straightforward to interpret.
+
+The authors therefore identify potential value in token-level alignment for understanding automated assessment decisions.
+
+However, they also clarify that attention-based alignment maps do not provide a complete causal explanation of model predictions.
+
+### 8.6 Overall Findings
+
 The major findings include:
 
-1. Both GRAASP and ToLeGRAA demonstrate competitive predictive performance against established baseline methods.
+1. GRAASP and ToLeGRAA achieve competitive predictive performance against several established baseline methods.
 2. ToLeGRAA achieves strong results on the unseen-answer evaluation of ALICE-LP.
-3. Rubric-based transformer classifiers also perform competitively, particularly in some unseen-question evaluations.
-4. SBERT-based scoring is significantly outperformed by the other encoder-based architectures in the reported comparisons.
-5. Rubric-conditioned approaches show potential for generalisation to unseen questions.
+3. Performance decreases on unseen questions, indicating that generalisation remains challenging.
+4. Rubric-conditioned approaches generally show advantages over purely instance-based classification in the unseen-question evaluation.
+5. SBERT-based scoring is outperformed by other encoder-based approaches in the reported comparisons.
 6. ToLeGRAA produces token-level alignment maps that can help identify relationships between student-answer content and rubric criteria.
-7. The researchers conclude that rubric-based short-answer scoring is a promising approach for educational assessment.
+7. The study demonstrates the potential of using scoring rubrics as explicit references for automatic short-answer assessment.
 
-The study reports that the alignment-based approaches can achieve performance competitive with established classification approaches without relying exclusively on a fixed set of predefined score labels.
+Overall, the authors conclude that rubric-based automatic short-answer scoring is a promising research direction that requires further investigation.
 
 ## 9. Limitations of the Research
 
-The authors identify several limitations.
+The authors identify several limitations that affect the interpretation and generalisability of the findings.
 
 ### 9.1 Limited Performance-Level Granularity
 
 The two datasets use relatively shallow scoring scales.
 
-ALICE-LP uses performance levels from 0 to 2, while ASAP-SAS uses scales from 0 to 2 or 0 to 3 depending on the question.
+ALICE-LP includes performance levels from 0 to 2 for each question.
+
+ASAP-SAS includes performance levels from 0 to 2 or 0 to 3, depending on the question.
 
 Therefore, the study does not establish how the proposed architectures perform with much finer-grained scoring scales.
 
-### 9.2 Holistic Rubrics
+Further experiments are needed to investigate their performance with more detailed assessment levels.
+
+### 9.2 Use of Holistic Rubrics
 
 Both datasets used in the study contain holistic rubrics.
 
+A holistic rubric evaluates a response using one overall scoring dimension.
+
 The researchers could not experimentally evaluate the proposed architectures using analytic rubrics containing multiple independent scoring dimensions.
+
+Although the proposed task formulation is designed to accommodate multiple rubric dimensions, its effectiveness with analytic rubrics remains to be established experimentally.
 
 ### 9.3 Limited Interpretability Evaluation
 
 The token-level alignment maps produced by ToLeGRAA are examined qualitatively.
 
-The authors state that further quantitative evaluation of these alignment maps is needed.
+The authors do not provide a comprehensive quantitative evaluation of the alignment maps.
+
+Furthermore, attention-based alignment should not be treated as a complete causal explanation of a model's scoring decisions.
+
+Additional research is required to establish whether the alignment maps consistently provide reliable explanations for automated scores.
 
 ### 9.4 Limited Evaluation of Generative LLMs
 
-The study includes generative LLMs as baseline methods but does not provide an extensive evaluation of all possible prompting strategies and models.
+The study includes generative LLMs as baseline methods but does not provide an extensive evaluation of all possible models and prompting strategies.
 
-### 9.5 Need for Further Research
+The researchers use zero-shot and five-shot prompting with a single hand-crafted prompt.
 
-The authors suggest investigating more detailed rubric structures and alignment approaches at different linguistic levels.
+The LLM baselines are evaluated on ALICE-LP rather than both datasets because of concerns about possible data leakage from ASAP-SAS into commercial model training data.
 
-Further work is also needed to explore how rubric-answer alignment can support feedback generation and teacher-facing applications.
+Therefore, the reported comparison does not represent an exhaustive evaluation of generative LLM-based assessment.
+
+### 9.5 Dependence on Fine-Tuning
+
+Unlike the generative LLM baselines, GRAASP and ToLeGRAA require fine-tuning to function.
+
+This introduces requirements for labelled training data and computational resources.
+
+The models cannot be assumed to work reliably on a new educational subject or assessment domain without appropriate training and evaluation.
+
+### 9.6 Variability in Rubric Formulation
+
+Scoring rubrics are written in natural language and can vary considerably in their wording, structure and level of detail.
+
+The authors identify rubric formulation as an important factor that may influence model performance.
+
+The study does not extensively investigate how different linguistic formulations of equivalent rubric criteria affect automated scoring reliability.
+
+### 9.7 Lack of Long-Term Educational Evaluation
+
+The study focuses on introducing and evaluating the proposed scoring methods rather than measuring their effects on educational outcomes.
+
+It does not evaluate the long-term impact of rubric-based automatic scoring on:
+
+- Teaching practices.
+- Student learning.
+- Assessment culture.
+- Classroom interactions.
+
+Further downstream research is required to investigate how the proposed methods affect actual educational environments.
+
+### 9.8 Need for Further Research
+
+The authors identify several future research directions:
+
+- Testing the architectures with finer-grained performance levels.
+- Evaluating analytic rubrics with multiple scoring dimensions.
+- Investigating more structured rubric representations.
+- Exploring alignment at larger linguistic units, including phrase and discourse levels.
+- Improving the quantitative evaluation of alignment maps.
+- Investigating how rubric-answer alignment can support targeted feedback generation.
+- Integrating scoring results and alignment information into teacher dashboards and educational feedback systems.
 
 ## 10. Relevance to the Proposed Project — Note AI
 
 This paper is highly relevant to Note AI because the proposed system includes teacher-defined marking rubrics and automated evaluation of descriptive student answers.
 
-It provides a strong research foundation for making rubrics an explicit part of the automated scoring process.
+It provides a research foundation for making assessment criteria an explicit part of the automated scoring process.
 
-The following concepts can inform Note AI.
+The following concepts can inform the proposed Note AI system.
 
 ### 10.1 Teacher-Defined Marking Rubrics
 
@@ -1540,13 +2103,13 @@ Teachers can create marking criteria for each assessment question.
 
 For example, a five-mark question may contain separate criteria for:
 
-- Definition of the concept
-- Explanation of the main principle
-- Identification of important components
-- Relevant example
-- Overall completeness
+- Definition of the concept.
+- Explanation of the main principle.
+- Identification of important components.
+- Relevant example.
+- Overall completeness.
 
-The system can evaluate student responses against these criteria rather than relying only on similarity with a reference answer.
+Note AI can investigate evaluating student responses against these criteria rather than relying only on similarity with a reference answer.
 
 ### 10.2 Criterion-Based Answer Evaluation
 
@@ -1554,56 +2117,112 @@ Note AI can investigate comparing student answers with individual rubric criteri
 
 This can help identify which expected concepts are present and which are missing.
 
+For example, when evaluating a descriptive answer, the system could examine whether the student has included the required definitions, explanations and supporting concepts.
+
+This approach can complement semantic similarity and keyword coverage.
+
 ### 10.3 Explainable Assessment Feedback
 
 The token-level alignment concept from ToLeGRAA can inspire a feedback interface that highlights relevant parts of student answers and relates them to marking criteria.
+
+For example, the system could indicate which parts of an answer appear to satisfy a particular criterion and which requirements may need further attention.
+
+However, any such highlighting should be treated as supporting information rather than a guaranteed explanation of the scoring model.
 
 ### 10.4 Support for Different Performance Levels
 
 The paper demonstrates an approach that considers rubric descriptions for different performance levels.
 
-Note AI can use a similar concept to distinguish between complete, partially correct and insufficient answers.
+Note AI can investigate using clearly defined performance levels to distinguish between complete, partially correct and insufficient answers.
 
-### 10.5 Teacher Review
+The actual scoring structure should be determined by the teacher for each assessment.
 
-The rubric-based approach provides a foundation for presenting predicted marks together with the criteria used to determine them.
+### 10.5 Generalisation to Different Questions
 
-Teachers can review the evaluation and adjust marks when necessary.
+The study investigates whether rubric-conditioned models can transfer to questions that were not included in their training data.
+
+This is relevant to Note AI because teachers may create new assessment questions for different subjects and learning materials.
+
+Note AI should therefore evaluate its scoring module across different questions rather than assuming that performance on a small set of familiar questions guarantees reliable results on new assessments.
+
+### 10.6 Teacher Review
+
+The rubric-based approach provides a foundation for presenting predicted marks together with the criteria used to assess student responses.
+
+Teachers can review the predicted evaluation, examine the supporting information and adjust marks when necessary.
+
+The final assessment decision should remain under teacher control.
+
+### 10.7 Support for Structured Assessment Data
+
+The paper highlights the importance of explicitly representing rubric criteria and performance-level descriptions.
+
+Note AI can use structured assessment data to store:
+
+- Assessment questions.
+- Reference answers.
+- Rubric criteria.
+- Performance-level descriptions.
+- Maximum marks.
+- Predicted scores.
+- Teacher-adjusted scores.
+- Assessment feedback.
+
+This can support more organised assessment management and future evaluation of automated scoring performance.
+
+The proposed features are design opportunities for Note AI and have not been experimentally validated by this paper.
 
 ## 11. Contribution to the Proposed Project
 
-This research provides important ideas for the development of Note AI.
+This research provides important methodological and evaluation insights for the development of Note AI.
 
-1. It demonstrates how marking rubrics can be used as explicit scoring references.
-2. It introduces guided rubric-answer alignment as an approach to automated answer evaluation.
-3. It provides two architectures for evaluating student responses against rubric criteria.
-4. It highlights the importance of generalisation to unseen questions.
-5. It provides a foundation for more explainable assessment feedback.
-6. It supports the use of criterion-based evaluation rather than relying exclusively on general semantic similarity.
+The following contributions are particularly relevant:
 
-For Note AI, these ideas can be adapted into a rubric-based evaluation module combining semantic comparison, concept coverage and teacher-defined marking criteria.
+1. **Explicit Rubric-Based Scoring:** The study demonstrates how teacher-defined scoring rubrics can be used as explicit references rather than treating them as supplementary information.
+
+2. **Guided Rubric-Answer Alignment:** It introduces an approach for identifying relationships between student responses and individual rubric performance-level descriptions.
+
+3. **Multiple Alignment Architectures:** GRAASP and ToLeGRAA provide two approaches to rubric-answer alignment, using span-level and token-level representations respectively.
+
+4. **Generalisation Evaluation:** The study highlights the importance of evaluating automated assessment systems on unseen questions rather than relying only on familiar training questions.
+
+5. **Assessment Interpretability:** The research investigates how token-level alignment maps can provide information about the relationship between student answers and assessment criteria.
+
+6. **Comparison with Existing Approaches:** The study provides an experimental comparison involving SBERT, transformer classifiers and generative large language models.
+
+7. **Future Feedback Applications:** The paper identifies the potential for integrating scoring results and alignment information into teacher dashboards and educational feedback systems.
+
+For Note AI, these ideas can inform a teacher-supervised evaluation module combining semantic analysis, keyword and concept coverage, rubric-based scoring and teacher review.
+
+The paper does not establish that these proposed Note AI components will achieve the same performance as GRAASP or ToLeGRAA. Their effectiveness must be evaluated independently using suitable educational data and teacher-assessed responses.
 
 ## 12. Conclusion
 
-The research introduces rubric-based automatic short-answer scoring using guided rubric-answer alignment.
+The research by Gombert et al. (2026) introduces rubric-based automatic short-answer scoring using Guided Rubric-Answer Alignment.
 
 The proposed GRAASP and ToLeGRAA architectures use transformer-based representations and attention mechanisms to compare student answers with rubric performance-level descriptions.
 
-The experiments using ALICE-LP and ASAP-SAS demonstrate competitive performance against several baseline methods.
+GRAASP calculates alignment at the text-span level, while ToLeGRAA calculates alignment at the individual token level.
 
-The paper is particularly important for Note AI because it supports the idea of using teacher-defined marking rubrics as explicit references when evaluating student answers.
+The researchers evaluate the architectures using ALICE-LP, a newly introduced German-language dataset, and ASAP-SAS, an established short-answer scoring benchmark.
 
-It also highlights the importance of explainability, generalisation to unseen questions and further evaluation with more detailed analytic rubrics.
+The experiments demonstrate that both architectures can achieve competitive predictive performance against several baseline methods. The study also finds that rubric-conditioned approaches can support generalisation to unseen questions, although performance decreases in that evaluation setting.
 
-The proposed Note AI system can build on these concepts by combining rubric-based scoring with semantic similarity, keyword coverage and teacher review.
+ToLeGRAA produces token-level alignment maps that can provide potentially useful information about the relationships between student responses and rubric criteria. However, the authors acknowledge that the interpretability evaluation is qualitative and that attention-based alignment does not provide a complete causal explanation.
+
+The study also identifies limitations involving scoring granularity, the use of holistic rubrics, interpretability evaluation, rubric formulation and the absence of long-term educational evaluation.
+
+For Note AI, this research provides a useful foundation for investigating teacher-defined marking rubrics as explicit references in automated descriptive answer assessment.
+
+It reinforces the importance of evaluating responses against clearly defined assessment criteria, testing generalisation across different questions and retaining teacher oversight of automated scoring decisions.
 
 ## 13. References
 
 Gombert, S., Sun, Z., Zehner, F., Lossjew, J., Wyrwich, T., Czinczel, B. K., Bednorz, D., Kubsch, M., Di Mitri, D., Neumann, K., & Drachsler, H. (2026). Are rubrics all you need? Towards rubric-based automatic short answer scoring via guided rubric-answer alignment. In *Proceedings of the 16th International Learning Analytics and Knowledge Conference (LAK26)* (pp. 272–282). Association for Computing Machinery.
 
-- Publisher page: https://doi.org/10.1145/3785022.3785064
-- Research publication record: https://www.leibniz-ipn.de/en/research/publications/are-rubrics-all-you-need-towards-rubric-based-automatic-short-answer-scoring-via-guided-rubric-answer-alignment
-- DOI: https://doi.org/10.1145/3785022.3785064
+- **Publisher page:** https://doi.org/10.1145/3785022.3785064
+- **Research publication record:** https://www.leibniz-ipn.de/en/research/publications/are-rubrics-all-you-need-towards-rubric-based-automatic-short-answer-scoring-via-guided-rubric-answer-alignment
+- **DOI:** https://doi.org/10.1145/3785022.3785064
 
 ---
 
@@ -1622,297 +2241,569 @@ Gombert, S., Sun, Z., Zehner, F., Lossjew, J., Wyrwich, T., Czinczel, B. K., Bed
 - **Publisher:** Association for Computational Linguistics
 - **Pages:** 7871–7880
 - **DOI:** 10.18653/v1/2020.acl-main.703
-- **Research Area:** Natural Language Processing, Text Summarisation and Natural Language Generation
+- **Research Area:** Natural Language Processing, Text Summarisation, Natural Language Generation and Language Comprehension
 
 ## 2. Abstract and Research Overview
 
 This research introduces BART, a denoising autoencoder designed for pretraining sequence-to-sequence models.
 
-The central idea is to deliberately corrupt input text and train a neural network to reconstruct the original text.
+The central concept is to deliberately corrupt an input document using different text-noising techniques and train a neural network to reconstruct the original document.
 
-BART uses a standard Transformer-based sequence-to-sequence architecture. It combines a bidirectional encoder, which understands the input using context from both directions, with an autoregressive decoder, which generates output tokens from left to right.
+BART uses a standard Transformer-based sequence-to-sequence architecture. It combines two important components:
 
-The researchers investigate several text-corruption techniques and evaluate how they affect downstream NLP tasks.
+1. **Bidirectional Encoder:** Processes the corrupted input text using contextual information from both directions.
+2. **Autoregressive Decoder:** Generates the reconstructed text one token at a time, from left to right.
 
-Their experiments demonstrate that BART is particularly effective when fine-tuned for text generation. It also performs well on comprehension tasks, including question answering.
+The architecture combines ideas associated with bidirectional language understanding and autoregressive text generation.
 
-The research reports strong results on abstractive summarisation datasets, including CNN/DailyMail and XSum.
+The researchers investigate several document-corruption techniques and evaluate their influence on downstream NLP tasks.
+
+The paper reports that BART is particularly effective when fine-tuned for text-generation tasks. It also achieves competitive performance on comprehension and classification benchmarks.
+
+The experiments include abstractive summarisation, dialogue generation, question answering and machine translation.
+
+The research demonstrates how a flexible denoising pretraining objective can support different natural language processing applications.
 
 ## 3. Objectives of the Research
 
 The main objectives of this research are:
 
-1. To develop a flexible denoising pretraining method for sequence-to-sequence models.
+1. To introduce a flexible denoising pretraining approach for sequence-to-sequence language models.
 2. To combine bidirectional encoding with autoregressive text generation.
 3. To investigate different text-corruption techniques for pretraining.
-4. To evaluate the effectiveness of BART across natural language generation and comprehension tasks.
-5. To improve performance on abstractive summarisation.
-6. To investigate the use of pretrained sequence-to-sequence models for question answering and machine translation.
-7. To compare different pretraining objectives under controlled experimental conditions.
+4. To evaluate how different pretraining objectives affect downstream NLP performance.
+5. To compare BART with existing language-model pretraining approaches.
+6. To investigate the effectiveness of BART for text generation and comprehension.
+7. To evaluate BART on summarisation, question answering, dialogue generation and machine translation.
+8. To demonstrate the usefulness of a common pretrained architecture across different NLP tasks.
 
 ## 4. Existing System and Its Limitations
 
-Earlier pretrained language models often focused on particular types of NLP tasks.
+Before BART, several pretrained language models used different objectives for learning contextual language representations.
 
-For example:
+The authors discuss approaches such as BERT, GPT, XLNet, MASS and UniLM.
 
-- BERT uses bidirectional context and is primarily trained through masked language modelling.
-- GPT uses an autoregressive language modelling objective, predicting the next token based on previous tokens.
+Although these approaches achieved strong results, their pretraining objectives had different strengths and limitations.
 
-Although these approaches are effective, they have different strengths depending on the downstream task.
+### 4.1 Limitations of Autoregressive Language Models
 
-Some pretrained models are more naturally suited to understanding text, while others are designed for generating text.
+Autoregressive language models such as GPT predict the next token using preceding tokens.
 
-The authors identify the need for a flexible architecture that can support both language understanding and generation.
+This approach is effective for text generation because it follows a left-to-right generation process.
 
-BART addresses this by combining a bidirectional encoder with a left-to-right autoregressive decoder.
+However, the model does not directly use future context when representing a token.
+
+This can limit performance on tasks requiring bidirectional contextual understanding.
+
+### 4.2 Limitations of Masked Language Models
+
+Masked language models such as BERT replace selected tokens with masking symbols and train the model to predict the missing words.
+
+This approach supports bidirectional contextual understanding.
+
+However, masked tokens are generally predicted independently, making the original objective less directly suited to generating complete sequences.
+
+### 4.3 Task-Specific Pretraining Objectives
+
+Some existing approaches are designed around particular types of language-processing tasks.
+
+The authors investigate whether a more flexible denoising sequence-to-sequence architecture can support a wider range of downstream applications.
+
+### 4.4 Differences in Experimental Conditions
+
+The researchers also identify the difficulty of comparing pretraining approaches when they use different datasets, architectures, optimisation settings and fine-tuning procedures.
+
+To address this issue, the paper includes controlled comparisons using similar training resources and experimental configurations.
 
 ## 5. Proposed Methodology
 
-The proposed methodology is based on denoising autoencoder pretraining.
+The researchers introduce BART as a denoising sequence-to-sequence model.
 
-The model learns to reconstruct original text after receiving a corrupted version of that text.
+Its pretraining process consists of two main stages:
 
-### 5.1 Denoising Autoencoder
+1. Corrupt an original document using a selected noise function.
+2. Train the model to reconstruct the original document from the corrupted input.
 
-The BART training process contains two main stages:
+The model uses a reconstruction objective based on the cross-entropy between the decoder's generated output and the original document.
 
-1. An original document is corrupted using a selected noise function.
-2. The model receives the corrupted document and learns to reconstruct the original document.
+### 5.1 Transformer-Based Sequence-to-Sequence Architecture
 
-The model is trained by minimising the negative log-likelihood of the original document.
+BART uses a Transformer encoder-decoder architecture.
 
-This encourages the model to understand the relationship between different parts of a document and generate a coherent reconstruction.
+The encoder processes the corrupted document bidirectionally.
 
-### 5.2 Transformer Architecture
+The decoder generates the original document autoregressively.
 
-BART uses a standard sequence-to-sequence Transformer architecture.
+The decoder also uses cross-attention over the encoder's final hidden representations.
 
-It contains two main components:
+This architecture allows the model to use contextual information from the input while generating a complete output sequence.
 
-**Bidirectional Encoder**
+### 5.2 Token Masking
 
-- Processes the corrupted input document.
-- Uses context from both left and right directions.
-- Generates contextual representations of the input tokens.
+Token masking replaces randomly selected tokens with masking symbols.
 
-**Autoregressive Decoder**
+The model must predict the original tokens using the remaining contextual information.
 
-- Generates the reconstructed document from left to right.
-- Uses previously generated tokens.
-- Attends to the encoder's output through cross-attention.
+This technique follows the general masked-language-modelling approach used by BERT.
 
-The base model uses six encoder layers and six decoder layers.
+### 5.3 Token Deletion
 
-The large model uses twelve encoder layers and twelve decoder layers.
+Token deletion removes randomly selected tokens from the input document.
 
-### 5.3 Text-Corruption Techniques
+Unlike token masking, the model is not directly informed about the positions of the missing tokens.
 
-The researchers investigate several ways to corrupt input documents.
+It must reconstruct the original document while identifying where missing information belongs.
 
-**A. Token Masking**
+### 5.4 Text Infilling
 
-Random tokens are replaced with mask tokens.
+Text infilling replaces selected spans of text with a single masking symbol.
 
-The model must predict the missing content using the surrounding context.
+The span lengths are sampled from a Poisson distribution with a mean of three.
 
-**B. Token Deletion**
+The technique can also insert masking symbols corresponding to zero-length spans.
 
-Random tokens are removed from the input.
+The model must reconstruct the missing text, including the number of tokens removed from each span.
 
-Unlike token masking, the model must identify where missing content belongs without receiving an explicit mask at every deleted position.
+The authors identify text infilling as one of the most effective corruption techniques in their experiments.
 
-**C. Text Infilling**
+### 5.5 Sentence Permutation
 
-Spans of text are replaced with a single mask token.
+Sentence permutation divides a document into sentences and randomly shuffles their order.
 
-The lengths of the missing spans vary. The model must reconstruct the missing content and determine how many tokens were removed.
+The model must reconstruct the original document sequence.
 
-**D. Sentence Permutation**
+This technique encourages the model to understand relationships between sentences and their original ordering.
 
-The document is divided into sentences, and the sentences are shuffled into a random order.
+### 5.6 Document Rotation
 
-The model must reconstruct the original sentence order.
-
-**E. Document Rotation**
-
-A document is rotated so that it begins at a randomly selected token.
+Document rotation selects a random token and rotates the document so that it begins with that token.
 
 The model must learn to identify the original beginning of the document.
 
-### 5.4 Fine-Tuning for Downstream Tasks
+The researchers find that this technique performs poorly when used independently compared with more effective corruption approaches.
 
-After pretraining, BART can be fine-tuned for different NLP applications.
+### 5.7 Fine-Tuning for Downstream Tasks
 
-The researchers investigate:
+After pretraining, BART can be fine-tuned for different NLP tasks.
 
-- Sequence classification
-- Token classification
-- Abstractive summarisation
-- Question answering
-- Machine translation
+The paper investigates several application categories:
 
-For text generation tasks, the model receives an input sequence through its encoder and generates the required output using its autoregressive decoder.
+- Sequence classification.
+- Token classification.
+- Sequence generation.
+- Abstractive question answering.
+- Text summarisation.
+- Dialogue response generation.
+- Machine translation.
 
-## 6. Experimental Evaluation
+For sequence-generation tasks, the model is fine-tuned to generate the target text conditioned on the input sequence.
 
-The researchers evaluate different pretraining objectives and downstream applications.
+This flexibility is one of the main advantages of the BART architecture.
 
-### 6.1 Pretraining Objective Comparison
+## 6. Datasets and Tasks Used in the Research
 
-The authors compare several corruption methods and combinations of methods.
+The researchers evaluate BART using multiple established NLP benchmarks.
 
-Their experiments indicate that text infilling combined with sentence permutation provides consistently strong performance across many of the evaluated tasks.
+These datasets cover different language understanding and generation tasks.
 
-They also investigate how different pretraining objectives affect downstream performance.
+### 6.1 GLUE
 
-### 6.2 Summarisation Datasets
+The General Language Understanding Evaluation benchmark is used to evaluate language understanding and classification performance.
 
-The study evaluates BART on two widely used summarisation datasets:
+It contains several tasks involving sentence relationships, similarity and linguistic acceptability.
 
-- CNN/DailyMail
-- XSum
+### 6.2 SQuAD
 
-These datasets represent different summarisation styles.
+The Stanford Question Answering Dataset is used to evaluate extractive question answering.
 
-CNN/DailyMail summaries tend to contain information that is relatively close to the source text.
+The model receives a question and supporting passage and predicts the answer span.
 
-XSum requires more abstractive summaries, in which the model must generate concise descriptions using different wording.
+### 6.3 ELI5
 
-### 6.3 Evaluation Metrics
+ELI5 is a long-form question-answering dataset.
 
-The researchers use ROUGE metrics to evaluate summarisation performance.
+It evaluates the generation of detailed answers conditioned on questions and supporting documents.
 
-ROUGE measures the overlap between generated summaries and reference summaries.
+The authors identify this task as particularly challenging because the answers are only weakly specified by the input.
 
-The study also uses task-specific metrics for other NLP applications, including BLEU for machine translation.
+### 6.4 XSum
 
-## 7. Major Findings and Results
+XSum is an abstractive news summarisation dataset.
 
-The major findings include:
+It requires the model to generate concise summaries that may express information differently from the original sentences.
 
-1. BART performs consistently well across a wide range of NLP tasks.
-2. Text infilling and sentence permutation provide particularly strong pretraining performance.
-3. BART matches RoBERTa performance on GLUE and SQuAD in the reported comparisons.
-4. BART achieves strong results on abstractive summarisation tasks.
-5. On XSum, BART improves ROUGE performance by approximately 3.5 points over the previous best reported approach in the paper's comparison.
-6. The model also performs strongly on abstractive dialogue generation and question answering.
-7. BART improves machine translation performance by 1.1 BLEU over the back-translation baseline described in the study.
+### 6.5 CNN/DailyMail
 
-The results demonstrate that denoising pretraining can provide a flexible foundation for both language understanding and text generation.
+CNN/DailyMail is a news summarisation dataset.
 
-## 8. Major Contributions
+Its summaries generally have a closer relationship to the original source sentences than XSum summaries.
 
-The major contributions of the research include:
+### 6.6 ConvAI2
 
-1. Introduction of BART as a denoising sequence-to-sequence pretrained model.
+ConvAI2 is used to evaluate conversational response generation.
+
+The model generates responses using previous conversational context and a textually specified persona.
+
+### 6.7 WMT16 Romanian-English
+
+The researchers use the WMT16 Romanian-English machine translation benchmark to investigate the use of pretrained BART representations for translation.
+
+### 6.8 Importance of Multiple Evaluation Tasks
+
+The use of different benchmarks allows the researchers to examine whether BART is effective across both language understanding and language generation.
+
+The results also demonstrate that the effectiveness of a pretraining objective can vary depending on the downstream task.
+
+## 7. Experimental Evaluation
+
+The paper evaluates BART through controlled comparisons of pretraining objectives and large-scale downstream experiments.
+
+### 7.1 Comparison of Pretraining Objectives
+
+The researchers compare BART with several approaches inspired by existing language models.
+
+These include:
+
+- Language Model.
+- Permuted Language Model.
+- Masked Language Model.
+- Multitask Masked Language Model.
+- Masked Sequence-to-Sequence.
+- BART with different text-corruption techniques.
+
+The base models use similar architectures and are trained for one million steps on the same data for the controlled comparison.
+
+### 7.2 Large-Scale Pretraining
+
+For the large-scale experiments, the researchers train BART with:
+
+- 12 encoder layers.
+- 12 decoder layers.
+- Hidden size of 1024.
+- Batch size of 8000.
+- 500,000 training steps.
+
+The pretraining data consists of approximately 160 GB of news, books, stories and web text.
+
+The large model uses a combination of text infilling and sentence permutation.
+
+### 7.3 Evaluation Metrics
+
+Different evaluation metrics are used depending on the downstream task.
+
+**F1 Score and Exact Match**
+
+Used for question-answering evaluation.
+
+**Accuracy**
+
+Used for classification tasks such as MNLI.
+
+**Perplexity**
+
+Measures how effectively a model predicts the target text. Lower perplexity indicates better predictive performance under the evaluated setup.
+
+**ROUGE-1, ROUGE-2 and ROUGE-L**
+
+Used for summarisation evaluation.
+
+These metrics measure different forms of overlap between generated summaries and reference summaries.
+
+**BLEU**
+
+Used for machine translation evaluation.
+
+### 7.4 Human Evaluation
+
+The researchers also conduct human evaluation of generated summaries.
+
+Annotators compare BART-generated summaries with baseline summaries and human-written reference summaries.
+
+This provides an additional evaluation beyond automatic text-overlap metrics.
+
+### 7.5 Qualitative Analysis
+
+The paper includes examples of generated summaries and discusses their fluency, abstraction and factual reliability.
+
+This analysis identifies both the strengths and weaknesses of the generated outputs.
+
+## 8. Major Findings and Results
+
+The research reports several important findings.
+
+### 8.1 Effectiveness of Text Infilling
+
+The controlled experiments show that text-infilling-based BART models provide consistently strong performance across the evaluated tasks.
+
+Combining text infilling with sentence shuffling also produces strong results.
+
+Document rotation and sentence permutation perform poorly when used independently.
+
+### 8.2 Performance on GLUE
+
+BART achieves performance comparable to RoBERTa on the evaluated GLUE tasks.
+
+For example, the reported BART results include:
+
+- MNLI matched/mismatched accuracy: 89.9 / 90.1.
+- SST accuracy: 96.6.
+- QQP accuracy: 92.5.
+- QNLI accuracy: 94.9.
+- RTE accuracy: 87.0.
+
+These results demonstrate that BART's autoregressive decoder does not prevent competitive performance on discriminative tasks.
+
+### 8.3 Performance on Question Answering
+
+On SQuAD 1.1, BART achieves:
+
+- Exact Match: 88.8.
+- F1 Score: 94.6.
+
+On SQuAD 2.0, it achieves:
+
+- Exact Match: 86.1.
+- F1 Score: 89.2.
+
+The results are comparable to the reported RoBERTa and XLNet results.
+
+### 8.4 Performance on Text Summarisation
+
+The paper reports strong results on CNN/DailyMail and XSum.
+
+| Dataset | ROUGE-1 | ROUGE-2 | ROUGE-L |
+|---|---:|---:|---:|
+| CNN/DailyMail | 44.16 | 21.28 | 40.90 |
+| XSum | 45.14 | 22.27 | 37.25 |
+
+The XSum results represent an improvement of approximately 3.5 ROUGE points over the previous best reported work in the paper's comparison.
+
+### 8.5 Human Evaluation of Summaries
+
+In the XSum human evaluation:
+
+- Annotators preferred BART summaries over BERTSumExtAbs summaries in 73% of comparisons.
+- Human reference summaries were preferred over BART summaries in 67% of comparisons.
+
+This demonstrates that BART improves over the evaluated baseline but does not reach human-written summary quality.
+
+### 8.6 Performance on Dialogue Generation
+
+BART achieves a Valid F1 score of 20.72 and a Valid Perplexity of 11.85 on ConvAI2 in the reported comparison.
+
+The results outperform the previous systems included in that table.
+
+### 8.7 Performance on Abstractive Question Answering
+
+On ELI5, BART achieves:
+
+- ROUGE-1: 30.6.
+- ROUGE-2: 6.2.
+- ROUGE-L: 24.3.
+
+The paper also notes that ELI5 remains challenging because the generated answers are only weakly constrained by the question.
+
+### 8.8 Performance on Machine Translation
+
+On WMT16 Romanian-English, the tuned BART configuration achieves a BLEU score of 37.96.
+
+This improves over the reported back-translation baseline score of 36.80.
+
+### 8.9 Task-Dependent Performance
+
+The effectiveness of BART varies depending on the task.
+
+The researchers find that a conventional language model performs better on ELI5 in their controlled pretraining comparison.
+
+This indicates that no single pretraining objective is necessarily optimal for every language-generation task.
+
+### 8.10 Hallucination in Generated Summaries
+
+The qualitative analysis identifies unsupported information as an important weakness.
+
+Although BART generates fluent and highly abstractive summaries, it can introduce claims that are not supported by the source document.
+
+This is particularly important when considering applications that require reliable educational content.
+
+## 9. Major Contributions
+
+The major contributions of this research include:
+
+1. Introduction of BART as a flexible denoising sequence-to-sequence pretraining architecture.
 2. Combination of a bidirectional encoder and autoregressive decoder.
 3. Investigation of multiple text-corruption techniques.
-4. Demonstration of the importance of text infilling and sentence permutation.
-5. Evaluation across several natural language understanding and generation tasks.
-6. Strong experimental results on abstractive summarisation.
-7. A flexible architecture that can be fine-tuned for different NLP applications.
+4. Demonstration of the effectiveness of text infilling for pretraining.
+5. Controlled comparison of different pretraining objectives.
+6. Evaluation across language understanding and generation benchmarks.
+7. Demonstration of strong performance in abstractive summarisation.
+8. Application of the pretrained architecture to question answering and dialogue generation.
+9. Human evaluation of generated summaries.
+10. Identification of hallucination as an important limitation of abstractive generation.
 
-## 9. Limitations and Considerations
+The paper provides a foundational contribution to transformer-based language generation and summarisation.
 
-The following considerations are important when applying this research to educational document summarisation.
+## 10. Limitations and Considerations
 
-### 9.1 Pretraining and Fine-Tuning Requirements
+Although BART demonstrates strong performance, the paper identifies important limitations and considerations.
 
-BART is a large pretrained neural model. Training or fine-tuning it requires computational resources and appropriate datasets.
+### 10.1 Hallucination and Unsupported Information
 
-A production application may therefore need to use an existing pretrained model rather than train the entire architecture from scratch.
+The qualitative analysis identifies a tendency to generate unsupported information.
 
-### 9.2 Input Length
+A generated summary may be fluent and grammatically correct while including details that are not present in the source document.
 
-Transformer models have practical input-length limits.
+This is a significant concern for applications that require factual reliability.
 
-Long educational documents may need to be divided into smaller sections before being processed.
+### 10.2 Task-Dependent Performance
 
-### 9.3 Factual Consistency
+BART does not perform equally well across every evaluated task.
 
-Abstractive summarisation involves generating new wording.
+The paper reports that a conventional language model performs better on ELI5 in the controlled pretraining comparison.
 
-Although this can produce readable summaries, generated content may omit important information or introduce inaccuracies.
+Therefore, model effectiveness should be evaluated for each intended application rather than assumed from results on another task.
 
-The output should therefore be checked against the original document.
+### 10.3 Difference Between Benchmark and Educational Performance
 
-### 9.4 Evaluation Metrics
+The paper evaluates general NLP benchmarks rather than educational learning systems.
 
-ROUGE measures text overlap and does not fully measure factual correctness, educational usefulness or whether all important concepts are retained.
+Its results do not establish that BART automatically produces pedagogically appropriate summaries, questions or learning materials.
 
-### 9.5 Domain Adaptation
+Educational applications require additional evaluation.
 
-The paper evaluates BART on general NLP datasets rather than specifically on every educational subject.
+### 10.4 Limitations of Automatic Evaluation Metrics
 
-Additional evaluation is required to establish its suitability for technical, academic and subject-specific learning materials.
+Metrics such as ROUGE and BLEU measure aspects of textual similarity.
 
-## 10. Relevance to the Proposed Project — Note AI
+They do not fully establish factual correctness, completeness or educational usefulness.
 
-This research is relevant to Note AI because one of the proposed features is automatic summarisation of uploaded educational documents.
+Human evaluation and source-based verification remain important.
 
-BART provides a technical foundation for generating abstractive summaries from text extracted from PDFs, DOCX files and other learning materials.
+### 10.5 Computational Requirements
+
+The large-scale experiments use substantial training resources, including a large training corpus, large batches and a 12-layer encoder-decoder architecture.
+
+Replicating the original pretraining experiments may therefore be impractical for projects with limited computing resources.
+
+Using an existing pretrained checkpoint and fine-tuning it for a specific task is a more practical direction to investigate.
+
+### 10.6 Fine-Tuning Requirements
+
+BART is a pretrained architecture rather than a complete educational application.
+
+It must be fine-tuned or adapted for the intended downstream task.
+
+Its effectiveness depends on the task formulation, training data and evaluation procedure.
+
+### 10.7 Human-Level Quality
+
+The human evaluation demonstrates that BART summaries are preferred over the evaluated baseline but not over human-written reference summaries.
+
+This indicates that generated summaries should not automatically be treated as equivalent to expert-written educational material.
+
+## 11. Relevance to the Proposed Project — Note AI
+
+This research is relevant to Note AI because the proposed system includes automatic summarisation and question generation from uploaded educational documents.
+
+The paper provides a foundational reference for transformer-based sequence generation.
 
 The following concepts can inform Note AI.
 
-### 10.1 Document Summarisation
+### 11.1 Automatic Summarisation of Educational Documents
 
-Note AI can use a pretrained sequence-to-sequence summarisation model to convert lengthy educational content into shorter summaries.
+Note AI can use a pretrained summarisation model to convert extracted educational text into shorter summaries.
 
-### 10.2 Abstractive Summarisation
+This can help students revise lengthy chapters and study materials.
 
-Instead of simply extracting existing sentences, the system can generate new sentences that communicate the main ideas of the original document.
+### 11.2 Transformer-Based Text Generation
 
-### 10.3 Chapter-Based Summarisation
+The BART encoder-decoder architecture provides a reference for generating text conditioned on input content.
 
-Long documents can be divided into chapters or sections.
+This is relevant to the planned AI-powered content-generation components.
 
-Each section can be summarised separately, and the results can be combined into a larger document summary.
+### 11.3 Contextual Understanding
 
-### 10.4 Important Concept Extraction
+The bidirectional encoder processes input text using information from both directions.
 
-Summaries can be used alongside keyword and concept extraction to help students identify important topics.
+This provides contextual representations that can support tasks involving document understanding and text generation.
 
-### 10.5 AI-Generated Study Material
+### 11.4 Question Generation
 
-The text-generation capabilities described in the paper provide background for developing additional study-support features, such as simplified explanations and learning notes.
+The paper demonstrates the use of BART for abstractive question answering and sequence generation.
 
-### 10.6 Output Validation
+Its architecture can inform the development of a question-generation pipeline.
 
-The limitations of abstractive generation highlight the importance of checking generated summaries against the original educational content.
+However, the paper does not directly establish an educational question-generation solution. Note AI would require task-specific fine-tuning and evaluation.
 
-Note AI should aim to preserve important facts, definitions and technical terminology.
+### 11.5 Source-Based Content Verification
 
-## 11. Contribution to the Proposed Project
+The hallucination issue identified in the paper is particularly relevant to Note AI.
 
-This research provides useful ideas for Note AI.
+Generated summaries and questions should be checked against the original educational document.
 
-1. It provides a foundation for transformer-based abstractive summarisation.
-2. It demonstrates how encoder-decoder architectures can be used for text generation.
-3. It provides an approach for processing and reconstructing textual information.
-4. It supports the development of chapter-wise and document-level summaries.
-5. It highlights the importance of evaluating generated summaries using appropriate metrics.
-6. It demonstrates the need to validate generated content against the original source.
+The system should avoid presenting unsupported generated information as verified source content.
 
-The proposed Note AI system can use pretrained summarisation models based on encoder-decoder architectures, while adding document preprocessing, section extraction and educational-content validation.
+### 11.6 Model Selection and Computational Feasibility
 
-## 12. Conclusion
+The large-scale experiments demonstrate the resources required to train BART from scratch.
 
-The research introduces BART, a denoising sequence-to-sequence pretrained model that combines a bidirectional encoder with an autoregressive decoder.
+For Note AI, using an existing pretrained model and evaluating a suitable smaller configuration may be more practical than reproducing the original pretraining process.
 
-The model is trained by corrupting documents and reconstructing their original content. The researchers investigate several corruption methods and demonstrate that text infilling combined with sentence permutation produces consistently strong results.
+### 11.7 Human Review of Generated Content
 
-BART achieves strong performance on summarisation, question answering, dialogue generation and machine translation tasks.
+The human evaluation results show that automatic generation does not necessarily reach human-written quality.
 
-For Note AI, this paper provides a technical foundation for developing automatic document and chapter summarisation features.
+Note AI can provide teacher review and editing for generated summaries and questions before they are used in formal learning or assessment activities.
 
-However, the generated summaries must be evaluated for factual correctness and educational usefulness, since text-overlap metrics alone cannot guarantee that a summary accurately preserves all important information.
+### 11.8 Integration with Other AI Components
 
-## 13. References
+BART can be considered as one component within a larger educational AI pipeline.
+
+For example, document extraction can provide input text, a summarisation model can produce concise content, and a separate question-generation and assessment pipeline can support practice and evaluation.
+
+The final architecture and model selection should depend on implementation experiments.
+
+## 12. Contribution to the Proposed Project
+
+This research provides useful technical and methodological ideas for Note AI.
+
+1. It provides a foundational reference for transformer-based text summarisation.
+2. It demonstrates how a bidirectional encoder and autoregressive decoder can be combined for sequence generation.
+3. It introduces text infilling as an effective denoising pretraining technique.
+4. It demonstrates the use of a common pretrained architecture across multiple NLP tasks.
+5. It provides experimental evidence for abstractive summarisation performance.
+6. It highlights the importance of evaluating models separately for different downstream tasks.
+7. It identifies hallucination as a risk in automatically generated summaries.
+8. It supports investigation of pretrained language models for educational content processing.
+9. It highlights the importance of human evaluation and source-based verification.
+10. It provides a reference for selecting and adapting pretrained models under practical computational constraints.
+
+Note AI can build on these ideas by integrating pretrained language models into its document-processing and content-generation workflow.
+
+However, the system must separately validate the accuracy and educational usefulness of generated content.
+
+## 13. Conclusion
+
+The research introduces BART, a denoising sequence-to-sequence pretraining architecture that combines a bidirectional encoder with an autoregressive decoder.
+
+The model is trained to reconstruct original documents from corrupted text using different noise functions, including token masking, token deletion, text infilling, sentence permutation and document rotation.
+
+The experiments demonstrate that text-infilling-based pretraining provides consistently strong performance across several evaluated NLP tasks.
+
+BART achieves results comparable to RoBERTa on GLUE and SQuAD and reports strong performance on abstractive summarisation, dialogue generation and question answering.
+
+The research also identifies important limitations, particularly the tendency to generate unsupported information and the variation in performance across different tasks.
+
+For Note AI, this paper provides a foundational reference for transformer-based summarisation and natural language generation.
+
+Its findings support the investigation of pretrained sequence-to-sequence models for processing educational documents.
+
+However, generated summaries and questions must be evaluated for factual accuracy, relevance and educational usefulness. Human review and source-based verification remain important.
+
+## 14. References
 
 Lewis, M., Liu, Y., Goyal, N., Ghazvininejad, M., Mohamed, A., Levy, O., Stoyanov, V., & Zettlemoyer, L. (2020). BART: Denoising sequence-to-sequence pre-training for natural language generation, translation, and comprehension. In *Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics* (pp. 7871–7880). Association for Computational Linguistics.
 
-- Publisher page: https://aclanthology.org/2020.acl-main.703/
+- ACL Anthology publisher page: https://aclanthology.org/2020.acl-main.703/
 - Full research paper (PDF): https://aclanthology.org/2020.acl-main.703.pdf
 - DOI: https://doi.org/10.18653/v1/2020.acl-main.703
 
@@ -1938,308 +2829,621 @@ Lewis, M., Liu, Y., Goyal, N., Ghazvininejad, M., Mohamed, A., Levy, O., Stoyano
 
 ## 2. Abstract and Research Overview
 
-This research introduces Retrieval-Augmented Generation (RAG), an approach that combines a pretrained language model with an external information retrieval system.
+This research introduces Retrieval-Augmented Generation (RAG), a framework that combines a pretrained language-generation model with an external information-retrieval mechanism.
 
-The authors identify limitations in language models that depend entirely on knowledge stored within their parameters. Although these models can generate fluent responses, they may struggle with knowledge-intensive tasks, updating factual information and providing evidence for their answers.
+The authors identify limitations in language models that store factual knowledge mainly within their parameters. Although these models can generate fluent responses, they may have difficulty accessing precise information, updating stored knowledge and providing identifiable sources for their predictions.
 
-To address these limitations, the researchers combine two forms of memory:
+To address these limitations, the researchers combine two forms of memory.
 
 1. **Parametric memory:** Knowledge stored within a pretrained sequence-to-sequence language model.
-2. **Non-parametric memory:** An external searchable collection of documents represented using dense vector embeddings.
+2. **Non-parametric memory:** An external collection of text documents represented through a searchable dense vector index.
 
-A neural retriever searches the external document collection and retrieves relevant passages. A generator then uses the retrieved information to produce an answer.
+A neural retriever searches the external collection and identifies passages relevant to an input query. A language generator then uses the query and retrieved passages to produce an answer.
 
-The researchers introduce two RAG architectures, RAG-Sequence and RAG-Token, and evaluate them across several knowledge-intensive NLP tasks.
+The researchers introduce two RAG architectures:
 
-Their experiments demonstrate strong performance on open-domain question answering, fact verification and knowledge-intensive text generation.
+- **RAG-Sequence:** Uses the same retrieved document to condition the generation of the complete output sequence.
+- **RAG-Token:** Allows different retrieved documents to contribute to the generation of different output tokens.
+
+The models are evaluated on several knowledge-intensive NLP tasks, including open-domain question answering, abstractive question answering, question generation and fact verification.
+
+The research demonstrates that combining retrieval with generation can improve performance on several evaluated tasks and produce more specific, diverse and factual outputs than a parametric-only baseline in particular generation experiments.
 
 ## 3. Objectives of the Research
 
 The main objectives of this research are:
 
 1. To introduce a general-purpose retrieval-augmented generation framework.
-2. To combine pretrained language models with external non-parametric knowledge sources.
-3. To improve the performance of language models on knowledge-intensive tasks.
-4. To investigate different methods of conditioning generated responses on retrieved documents.
-5. To improve the factual specificity and diversity of generated text.
-6. To support knowledge updating without retraining the entire language model.
-7. To evaluate retrieval-augmented models across question answering, question generation and fact verification tasks.
+2. To combine pretrained language-generation models with external non-parametric knowledge sources.
+3. To improve the performance of language models on knowledge-intensive NLP tasks.
+4. To investigate different ways of conditioning generated responses on retrieved documents.
+5. To compare sequence-level and token-level retrieval-augmented generation.
+6. To investigate whether retrieval can improve the factual specificity and diversity of generated text.
+7. To evaluate the framework across question answering, question generation and fact-verification tasks.
+8. To demonstrate that external knowledge can be updated by replacing the document index without retraining the entire language generator.
 
 ## 4. Existing System and Its Limitations
 
-Traditional pretrained language models store a substantial amount of factual knowledge in their parameters.
-
-However, the authors identify several limitations.
+The paper discusses limitations of pretrained language models that rely primarily on knowledge stored in their parameters.
 
 ### 4.1 Limited Knowledge Updating
 
-A language model's stored knowledge is learned during training.
+A conventional pretrained language model learns factual information during its training process.
 
-Updating that knowledge may require additional training or fine-tuning, which can be computationally expensive.
+When information changes, updating the model's knowledge may require additional training or fine-tuning.
+
+This can be computationally expensive and may not be convenient when information needs to be updated frequently.
 
 ### 4.2 Limited Access to External Information
 
-A model relying only on its internal parameters may not have access to specific documents or newly available information needed to answer a question.
+A model relying only on its internal parameters may not have access to a specific external document or information that was not adequately represented during training.
 
-### 4.3 Factual Errors
+This creates difficulties in applications where responses must be based on a particular knowledge collection.
 
-Language models can generate plausible-sounding responses that contain incorrect information.
+### 4.3 Factual Errors and Hallucination
 
-This is particularly problematic for knowledge-intensive applications where answers should be grounded in reliable sources.
+Language models can produce fluent and plausible responses that contain incorrect information.
+
+This is particularly problematic for knowledge-intensive applications where answers should be supported by reliable evidence.
+
+The authors investigate retrieval as a way of providing additional information to the generator.
+
+However, retrieval does not automatically guarantee that every generated statement is correct.
 
 ### 4.4 Limited Provenance
 
-It can be difficult to identify the information sources responsible for a model's generated answer.
+A language model that generates an answer using only its internal parameters may not provide a clear indication of the information responsible for its response.
 
-The authors therefore investigate combining language generation with an external retrieval mechanism.
+This makes it difficult to inspect or verify the source of particular claims.
+
+Retrieval-based approaches can make the supporting documents available for inspection, although the generated response still needs to be checked against those documents.
+
+### 4.5 Difficulty Updating Internal Model Knowledge
+
+Updating the knowledge contained in a parametric-only model generally involves changing or retraining the model.
+
+The RAG approach separates the external knowledge collection from the generator, allowing the document index to be replaced independently.
 
 ## 5. Proposed Methodology
 
 The proposed RAG framework combines a neural retriever and a pretrained sequence-to-sequence generator.
 
+The system receives an input query, retrieves relevant documents and uses those documents as additional context when generating the output.
+
 ### 5.1 Parametric Memory
 
-The parametric memory is implemented using a pretrained sequence-to-sequence model.
+The parametric memory is implemented using a pretrained sequence-to-sequence language model.
 
-The original research uses BART as the generator.
+The researchers use BART-large as the generator.
 
-The generator receives the question and retrieved document passages as context and produces the final response.
+BART contains approximately 400 million parameters and is used to generate the final response.
+
+The input query and retrieved document text are concatenated and supplied to the generator.
+
+The generator uses its pretrained language representations together with the retrieved information to produce an output.
 
 ### 5.2 Non-Parametric Memory
 
-The non-parametric memory is an external document collection represented using a dense vector index.
+The non-parametric memory is an external collection of documents represented using dense vector embeddings.
 
-In the original research, the document collection consists of Wikipedia passages.
+The original research uses a Wikipedia dump from December 2018.
 
-Each passage is represented using vector embeddings, allowing the retriever to find relevant documents based on semantic relationships rather than exact keyword matching alone.
+The researchers divide Wikipedia articles into disjoint passages of approximately 100 words.
+
+This produces a collection of approximately 21 million document passages.
+
+The passages are encoded and stored in a searchable vector index.
+
+The external index acts as a separate knowledge source that can be searched and replaced without retraining the entire generator.
 
 ### 5.3 Neural Retriever
 
-The research uses a Dense Passage Retrieval (DPR) approach.
+The research uses Dense Passage Retrieval (DPR) as its retrieval component.
 
-The retriever calculates representations of the input question and candidate passages.
+DPR follows a bi-encoder architecture.
 
-It then retrieves the most relevant passages based on their vector similarity.
+It uses separate encoders to represent:
 
-The retrieval process identifies a top-K collection of passages that can provide useful context for generating the answer.
+- The input query.
+- The candidate document passages.
 
-### 5.4 Document Retrieval
+The system calculates the relationship between query and document representations and retrieves passages with high relevance scores.
 
-When a question is submitted, the retrieval component searches the external document index.
+The retrieval process uses Maximum Inner Product Search (MIPS) to identify the top-K documents.
 
-The retriever returns passages that are likely to contain information relevant to the question.
+The retrieved passages are then passed to the generator.
 
-These passages are then provided to the generator.
+### 5.4 Document Retrieval and Indexing
 
-### 5.5 Response Generation
+The researchers use FAISS to construct the dense document index.
 
-The generator receives the question together with the retrieved passages.
+The document representations are indexed using an approximate nearest-neighbour search structure.
 
-It uses this information to generate an answer.
+When a query is submitted:
 
-This approach allows the model to use external evidence instead of depending exclusively on knowledge stored during pretraining.
+1. The query encoder generates a representation of the input.
+2. The retrieval component searches the document index.
+3. The system selects the top-K relevant passages.
+4. The retrieved passages are supplied to the language generator.
+5. The generator produces the output using both the query and retrieved information.
 
-## 6. RAG Architectures
+The experiments investigate different numbers of retrieved documents and examine how retrieval settings affect performance.
 
-The authors introduce two different RAG formulations.
+### 5.5 RAG-Sequence Architecture
 
-### 6.1 RAG-Sequence
+RAG-Sequence uses the same retrieved document to condition the generation of the complete output sequence.
 
-RAG-Sequence uses the same retrieved document passage when generating the entire output sequence.
+The system retrieves a set of candidate passages.
 
-The model considers the possible retrieved passages and estimates how likely each one is to support the complete generated answer.
+For each passage, the generator estimates the probability of producing the complete output.
 
-The final sequence probability marginalises over the retrieved documents.
+The model then combines the contributions of the retrieved passages by marginalising over the document variable.
 
-This means the model can consider multiple candidate passages while generating a complete response.
+This architecture treats one retrieved document as the source conditioning the entire generated response at a time.
 
-### 6.2 RAG-Token
+### 5.6 RAG-Token Architecture
 
-RAG-Token allows different retrieved passages to contribute to different generated tokens.
+RAG-Token allows different retrieved documents to contribute to different generated tokens.
 
-Instead of using one retrieved document as the basis for the complete response, the model can use different passages while generating individual tokens.
+For each output token, the model considers the retrieved document distribution and combines the generator's token predictions.
 
-This provides greater flexibility when a response requires information from multiple documents.
+This allows information from multiple retrieved passages to contribute to a single response.
 
-### 6.3 Comparison
+The approach is particularly useful when different parts of an answer require information from different documents.
 
-| Feature | RAG-Sequence | RAG-Token |
-|---|---|---|
-| Retrieval conditioning | Same retrieved passage for the complete sequence | Retrieved passages can vary across generated tokens |
-| Generation | Complete output sequence | Token-by-token generation with document marginalisation |
-| Main characteristic | Document-level conditioning | More flexible token-level conditioning |
-| Potential advantage | Maintains a consistent document context | Can combine information from different passages |
+### 5.7 End-to-End Training
 
-Both approaches combine parametric and non-parametric memory.
+The researchers train the retrieval and generation components using a joint probabilistic objective.
+
+The training process minimises the negative marginal log-likelihood of the target output.
+
+The query encoder and BART generator are fine-tuned.
+
+The document encoder and document index remain fixed during the reported training procedure because updating the document encoder would require periodically rebuilding the document index.
+
+This design reduces the computational requirements of the training process.
+
+### 5.8 Decoding Procedure
+
+The paper describes different decoding procedures for the two architectures.
+
+RAG-Token can use a standard autoregressive beam-search procedure after combining the token probabilities from retrieved documents.
+
+RAG-Sequence requires additional computation because it evaluates complete output sequences conditioned on individual retrieved documents.
+
+The researchers describe thorough and fast decoding approaches to handle this requirement.
+
+These differences demonstrate that retrieval architecture can influence both generation behaviour and computational cost.
+
+## 6. Datasets Used in the Research
+
+The researchers evaluate RAG on multiple knowledge-intensive NLP datasets.
+
+### 6.1 Natural Questions
+
+Natural Questions is used to evaluate open-domain question answering.
+
+The system receives a question and generates an answer using retrieved Wikipedia passages.
+
+The study reports Exact Match scores to compare the generated answers with the reference answers.
+
+### 6.2 TriviaQA
+
+TriviaQA is used to evaluate question answering involving factual and general-knowledge questions.
+
+The researchers compare RAG with existing open-book and closed-book question-answering approaches.
+
+### 6.3 WebQuestions
+
+WebQuestions is another open-domain question-answering benchmark included in the experiments.
+
+The study evaluates the ability of the retrieval-augmented architecture to generate answers to factual questions.
+
+### 6.4 CuratedTrec
+
+CuratedTrec is included as an additional open-domain question-answering benchmark.
+
+The researchers use it to examine the performance of RAG across different question-answering datasets.
+
+### 6.5 MS MARCO
+
+MS MARCO is used to evaluate abstractive question answering.
+
+The task involves generating full-sentence answers to questions.
+
+The researchers evaluate RAG against a BART baseline and compare the generated responses using BLEU and ROUGE-L.
+
+The paper notes that some questions cannot be answered adequately without access to the supplied gold passages or information outside Wikipedia.
+
+### 6.6 Jeopardy Question Generation
+
+The researchers investigate open-domain question generation using the Jeopardy format.
+
+The task involves generating a factual question from a given answer entity.
+
+The study uses the SearchQA data splits, consisting of approximately:
+
+- 100,000 training examples.
+- 14,000 development examples.
+- 27,000 test examples.
+
+The generated questions are evaluated using Q-BLEU-1 and human assessments of factuality and specificity.
+
+### 6.7 FEVER Fact Verification
+
+FEVER is used to investigate fact verification.
+
+The task requires determining whether a natural-language claim is:
+
+- Supported by the evidence.
+- Refuted by the evidence.
+- Not supported by sufficient information.
+
+The RAG models retrieve evidence and generate a classification output.
+
+The researchers report label accuracy for the fact-verification experiments.
+
+### 6.8 Importance of Multiple Datasets
+
+The use of several datasets allows the researchers to examine the framework across different types of knowledge-intensive tasks.
+
+The experiments cover answer generation, abstractive question answering, question generation and fact verification.
+
+However, these are general NLP benchmarks and do not constitute direct validation of an educational learning or student-assessment system.
 
 ## 7. Experimental Evaluation
 
-The researchers evaluate RAG across several knowledge-intensive NLP tasks.
+The researchers evaluate RAG against several existing retrieval-based and parametric-only approaches.
 
 ### 7.1 Open-Domain Question Answering
 
-The study evaluates the models using:
+The open-domain question-answering experiments compare RAG with systems such as:
 
-- Natural Questions
-- WebQuestions
-- CuratedTrec
-- TriviaQA
+- T5-based closed-book question answering.
+- REALM.
+- Dense Passage Retrieval (DPR).
+- Other retrieval-based and extractive approaches.
 
-The experiments investigate whether retrieval-augmented generation can improve the accuracy of answers to questions requiring external knowledge.
+The researchers report Exact Match scores for Natural Questions, TriviaQA, WebQuestions and CuratedTrec.
 
-### 7.2 Knowledge-Intensive Text Generation
+The results demonstrate that RAG combines the flexibility of generative models with access to external information.
 
-The researchers also evaluate RAG on:
+### 7.2 Abstractive Question Answering
 
-- MS MARCO
-- Jeopardy question generation
+The MS MARCO experiment evaluates the ability of RAG to generate complete answers rather than extracting only answer spans.
 
-These tasks investigate the model's ability to generate responses using retrieved external information.
+The researchers compare RAG with a BART baseline.
 
-### 7.3 Fact Verification
+BLEU and ROUGE-L are used to measure the similarity between generated answers and reference answers.
 
-The study includes the FEVER dataset.
+### 7.3 Jeopardy Question Generation
 
-This task evaluates whether a model can determine whether a claim is supported or contradicted by available evidence.
+The question-generation experiments compare RAG with BART.
 
-### 7.4 Evaluation Metrics
+Q-BLEU-1 is used as an automatic evaluation metric.
 
-The paper uses task-specific evaluation metrics.
+The researchers also conduct human evaluations to compare the factuality and specificity of generated questions.
 
-These include:
+This provides an additional evaluation method beyond automatic text-overlap metrics.
 
-- Exact Match (EM)
-- Accuracy
-- F1-score
-- BLEU
-- Human evaluation of factuality
+### 7.4 Fact Verification
 
-The exact metric depends on the particular task and dataset.
+The FEVER experiments evaluate the ability of RAG to retrieve evidence and classify claims.
+
+The researchers compare the model with existing fact-verification systems.
+
+The experiments also examine whether retrieved documents correspond to the articles identified in the dataset's evidence annotations.
+
+### 7.5 Retrieval Ablation Experiments
+
+The researchers investigate the contribution of the retrieval component by comparing:
+
+- The complete RAG model.
+- Models with a frozen retriever.
+- Models using a fixed BM25 retrieval system.
+
+The results show that learned retrieval improves performance on several evaluated tasks.
+
+The paper also notes that BM25 performs well on FEVER, where claims are strongly related to identifiable entities and word overlap can be useful.
+
+This indicates that the best retrieval method can depend on the task and the nature of the information being searched.
+
+### 7.6 Human Evaluation
+
+The researchers conduct human assessments for Jeopardy question generation.
+
+Evaluators compare questions generated by RAG and BART and assess their factuality and specificity.
+
+The results provide evidence that the retrieval-augmented approach can improve the perceived factuality and specificity of generated questions in the evaluated setting.
+
+### 7.7 Knowledge Index Replacement
+
+The researchers investigate whether the external knowledge index can be replaced to update information available to the model.
+
+They compare a Wikipedia index based on December 2016 information with an index based on December 2018 information.
+
+The experiment uses a set of 82 world leaders whose positions changed between the two dates.
+
+The results show that the model performs substantially better when the index corresponds to the relevant time period.
+
+This demonstrates that changing the non-parametric memory can update the information available to the generator without retraining the complete language model.
 
 ## 8. Major Findings and Results
 
-The major findings include:
+The major findings reported in the research include the following.
 
-1. RAG achieves state-of-the-art results on three open-domain question-answering datasets in the paper's reported comparisons: Natural Questions, WebQuestions and CuratedTrec.
-2. The models outperform several parametric-only and task-specific retrieval-based baselines on the evaluated question-answering tasks.
-3. RAG performs strongly on TriviaQA compared with approaches using specialised pretraining objectives.
-4. For knowledge-intensive text generation, RAG produces more specific, diverse and factual language than the BART baseline used in the experiments.
-5. The researchers demonstrate that external non-parametric memory can be replaced to update the model's available knowledge.
-6. The approach provides a general framework for combining information retrieval and natural language generation.
+### 8.1 Performance on Open-Domain Question Answering
 
-The results demonstrate the potential of retrieval-augmented models for applications requiring access to external information.
+The paper reports strong results for both RAG-Sequence and RAG-Token on the evaluated open-domain question-answering benchmarks.
+
+Selected Exact Match results include:
+
+| Dataset | RAG-Sequence | RAG-Token |
+|---|---:|---:|
+| Natural Questions | 44.5 | 44.1 |
+| TriviaQA — standard test | 56.8 | 55.2 |
+| TriviaQA — Wiki test | 68.0 | 66.1 |
+| WebQuestions | 45.2 | 45.5 |
+| CuratedTrec | 52.2 | 50.0 |
+
+These values are the results reported in the paper's main comparison table.
+
+They apply to the study's datasets, models and experimental settings and should not be interpreted as expected performance for Note AI.
+
+### 8.2 Improvements on Abstractive Question Answering
+
+On the MS MARCO generation task, RAG-Sequence outperforms the BART baseline by:
+
+- 2.6 BLEU points.
+- 2.6 ROUGE-L points.
+
+The researchers also report that RAG-generated answers are more specific and factually accurate in their qualitative analysis.
+
+### 8.3 Factuality of Generated Questions
+
+The Jeopardy question-generation human evaluation compares RAG with BART.
+
+The evaluators considered RAG more factual in 42.7% of comparisons, while BART was considered more factual in 7.1%.
+
+The paper also reports that RAG was considered more specific in 37.4% of comparisons, compared with 16.8% for BART.
+
+These results support the paper's finding that retrieval can improve the factuality and specificity of generated text in the evaluated task.
+
+### 8.4 Evidence Retrieval Performance
+
+In the FEVER analysis, the top retrieved document belongs to a gold evidence article in 71% of cases.
+
+A gold evidence article appears among the top ten retrieved articles in 90% of cases.
+
+This demonstrates the ability of the retrieval component to identify relevant evidence documents in the evaluated benchmark.
+
+### 8.5 Benefits of Learned Retrieval
+
+The retrieval ablation experiments show that learned retrieval improves performance across several tasks compared with frozen retrieval configurations.
+
+The paper also reports that BM25 can perform well on entity-centric fact-verification claims.
+
+This suggests that retrieval methods should be selected and evaluated according to the characteristics of the target information collection and query type.
+
+### 8.6 Updating Knowledge Through Index Replacement
+
+The index replacement experiment demonstrates that the external document collection can be changed to update information available to the model.
+
+The model does not need to retrain its entire language generator whenever the external knowledge index is replaced.
+
+This is an important advantage of separating parametric and non-parametric memory.
+
+### 8.7 Generation Diversity
+
+The researchers measure generation diversity using the ratio of distinct n-grams to total generated n-grams.
+
+They report that RAG-Sequence produces more diverse outputs than RAG-Token, and both RAG approaches produce more diverse outputs than the BART baseline in the evaluated generation tasks.
+
+### 8.8 Overall Finding
+
+The research demonstrates that combining a pretrained language generator with an external retrieval system can improve performance on several knowledge-intensive NLP tasks.
+
+The results also show that retrieval quality, document selection and the choice of RAG architecture influence the final output.
 
 ## 9. Major Contributions
 
-The major contributions of the research include:
+The major contributions of this research include:
 
-1. Introduction of a general-purpose Retrieval-Augmented Generation framework.
-2. Combination of pretrained sequence-to-sequence generation with an external dense document index.
-3. Introduction of RAG-Sequence and RAG-Token architectures.
-4. Integration of neural retrieval and language generation.
-5. Evaluation across multiple knowledge-intensive NLP tasks.
-6. Demonstration of strong performance in open-domain question answering.
-7. Investigation of external memory as a way to update a model's accessible knowledge without retraining its generator.
+1. Introduction of a general-purpose retrieval-augmented generation framework.
+2. Combination of parametric language-model memory with non-parametric external document memory.
+3. Introduction and evaluation of RAG-Sequence and RAG-Token architectures.
+4. Integration of Dense Passage Retrieval with a pretrained sequence-to-sequence generator.
+5. Joint fine-tuning of the query encoder and language generator.
+6. Evaluation across open-domain question answering, abstractive generation, question generation and fact verification.
+7. Investigation of retrieval quality through ablation experiments.
+8. Human evaluation of factuality and specificity in generated questions.
+9. Demonstration of external knowledge updating through document-index replacement.
+10. Establishment of a general architecture that can be adapted to different knowledge-intensive NLP applications.
+
+The research provides a foundation for systems that need to retrieve external information before generating natural-language responses.
 
 ## 10. Limitations and Considerations
 
-The following limitations and considerations are important when applying this research to Note AI.
+The paper demonstrates the benefits of retrieval-augmented generation, but several limitations and considerations are important when applying the approach to another domain.
 
-### 10.1 Retrieval Quality
+### 10.1 Dependence on the External Knowledge Collection
 
-The quality of generated answers depends partly on the relevance of the retrieved passages.
+The original research uses a Wikipedia-based document index.
 
-If the retriever selects irrelevant or incomplete passages, the generator may produce an incorrect or incomplete answer.
+The quality and coverage of generated answers therefore depend partly on the information available in the external collection.
 
-### 10.2 External Knowledge Coverage
+If relevant information is missing from the index, retrieval may fail to provide the necessary context.
 
-The original research uses Wikipedia as its external document collection.
+For Note AI, the knowledge collection would consist of uploaded educational documents, so document coverage and preprocessing quality would be important.
 
-A specialised educational application may require a different knowledge source, such as textbooks, lecture notes, course materials and teacher-provided documents.
+### 10.2 Retrieval Quality
 
-### 10.3 Computational Requirements
+The generator depends on the passages returned by the retrieval component.
 
-The original system uses a large document index and neural retrieval infrastructure.
+If the retriever selects irrelevant or incomplete passages, the generated answer may be inaccurate or incomplete.
 
-Building and maintaining a similar system for a smaller application still requires document preprocessing, embedding generation, vector indexing and retrieval.
+The paper's retrieval ablation experiments demonstrate that retrieval configuration can influence performance.
 
-### 10.4 Generated Answer Reliability
+### 10.3 Generated Answers Are Not Guaranteed to Be Correct
 
-Retrieval provides relevant evidence, but it does not guarantee that the generator will always use that evidence correctly.
+Retrieval can provide supporting information, but it does not guarantee that the generator will interpret or reproduce that information correctly.
 
-Generated answers should therefore be checked against retrieved passages.
+The authors discuss the risks of inaccurate or biased external knowledge sources and the possibility of generated misleading content.
 
-### 10.5 Source Attribution
+Therefore, retrieved passages should be checked against the final generated answer.
 
-Although retrieval provides access to supporting documents, an application must explicitly preserve and display source references if users need to verify the generated answer.
+### 10.4 General NLP Evaluation Rather Than Educational Validation
 
-### 10.6 Domain-Specific Evaluation
+The paper evaluates general knowledge-intensive NLP tasks.
 
-The original research focuses on general knowledge-intensive NLP tasks.
+It does not directly investigate:
 
-Its reported results do not automatically establish performance on educational documents, subject-specific questions or student learning outcomes.
+- Student learning improvement.
+- Educational question quality.
+- Student understanding of generated explanations.
+- Teacher-defined marking rubrics.
+- Automated grading of descriptive student answers.
+- Long-term educational outcomes.
+
+The results should therefore be treated as technical evidence for retrieval-augmented generation rather than proof of educational effectiveness.
+
+### 10.5 Dependence on Model and Index Configuration
+
+The research uses a particular combination of DPR, BART and a Wikipedia document index.
+
+Different generators, retrieval models, embedding methods, document structures and retrieval settings may produce different results.
+
+A Note AI implementation would need to evaluate its own model and index configuration.
+
+### 10.6 Computational Requirements
+
+The original research uses a large document collection containing approximately 21 million passages.
+
+Building and searching such an index requires suitable computational resources.
+
+The RAG-Sequence decoding procedure can also require additional computation compared with conventional token-level decoding.
+
+A smaller educational application may need a more lightweight retrieval pipeline.
+
+### 10.7 External Knowledge Bias and Reliability
+
+The authors identify that Wikipedia and other external information sources may contain inaccuracies and biases.
+
+Retrieval-augmented systems can expose users to misleading content if the source collection is unreliable.
+
+For educational use, uploaded documents should be checked for relevance and quality, and answers should remain traceable to their supporting passages.
+
+### 10.8 Source Attribution Requires Careful Design
+
+Although retrieved passages are available to the system, the presence of retrieval does not automatically guarantee complete or correct citations for every generated claim.
+
+An educational implementation should retain document identifiers and page or section metadata so that students can inspect the source material.
 
 ## 11. Relevance to the Proposed Project — Note AI
 
-This paper is extremely relevant to Note AI because the proposed system includes document-grounded question answering.
+This research is highly relevant to Note AI because the proposed system includes document-grounded question answering.
 
-Students should be able to upload educational documents and ask questions based on the content of those documents.
+The paper provides a technical foundation for combining document retrieval with language generation.
 
-The RAG architecture provides a foundation for implementing this feature.
+The following concepts can inform the proposed system.
 
-### 11.1 Educational Document Processing
+### 11.1 Document-Based Knowledge Collection
 
-Note AI can process uploaded PDFs, DOCX files and text documents.
+Note AI can treat uploaded PDF, DOCX and TXT learning materials as an external knowledge collection.
 
-The extracted text can be divided into smaller passages or chunks.
+After extracting the document text, the system can divide it into smaller passages suitable for retrieval.
 
-### 11.2 Embedding Generation
+This allows the application to search within the student's or teacher's selected learning materials.
 
-Each document chunk can be converted into a vector embedding using a sentence embedding model.
+### 11.2 Semantic Document Retrieval
 
-These embeddings represent the semantic information contained in the document passages.
+Note AI can generate embeddings for document passages and store them in a vector index.
 
-### 11.3 Vector Database
+When a student submits a question, the system can convert the question into an embedding and retrieve passages that are semantically relevant.
 
-The generated embeddings can be stored in a vector index.
+This can help identify useful content even when the wording of the question differs from the wording used in the source document.
 
-When a student asks a question, the system can search the index to identify relevant passages from the uploaded educational material.
-
-### 11.4 Retrieval-Augmented Answer Generation
+### 11.3 Retrieval-Augmented Answer Generation
 
 The retrieved passages can be provided to a language model together with the student's question.
 
 The model can then generate an answer using the retrieved educational content as context.
 
-### 11.5 Source-Based Answers
+This approach can reduce dependence on unsupported general model knowledge and make answers more closely related to the uploaded learning material.
 
-Note AI can display the document name, chapter or page number associated with retrieved passages.
+### 11.4 Source-Based Answers
 
-This allows students to verify answers against their original study materials.
+Note AI can retain metadata such as:
 
-### 11.6 Reduced Dependence on General Model Knowledge
+- Uploaded document name.
+- Page number.
+- Chapter or section.
+- Retrieved passage identifier.
 
-By retrieving information from uploaded documents, Note AI can focus its answers on the specific content selected by the student or teacher.
+The generated answer can display references to the relevant source locations.
 
-This is particularly useful when students are preparing for examinations based on a particular syllabus or textbook.
+This allows students to verify the generated explanation against the original learning material.
+
+### 11.5 Reduced Dependence on General Model Knowledge
+
+By retrieving information from uploaded documents, Note AI can focus its answers on the content selected by the student or teacher.
+
+This is particularly useful when students are preparing for examinations based on a specific syllabus, textbook or set of lecture notes.
+
+However, the system should clearly indicate when the uploaded materials do not contain enough information to answer a question.
+
+### 11.6 Updating the Available Knowledge Collection
+
+The paper demonstrates that external knowledge can be updated by replacing the document index.
+
+Note AI can apply a similar principle when users upload new learning materials or remove outdated documents.
+
+The application can update the relevant document index without requiring the language generator itself to be retrained.
+
+### 11.7 Retrieval Quality and Answer Verification
+
+Note AI should evaluate whether the retrieved passages actually contain information relevant to the student's question.
+
+It should also check whether the generated response is supported by those passages.
+
+A response should not be treated as reliable merely because the system retrieved some documents.
+
+### 11.8 Integration with Other Note AI Modules
+
+The retrieval component can be connected with the other proposed features.
+
+For example:
+
+1. Uploaded documents are processed and divided into passages.
+2. Important concepts and keywords are extracted.
+3. Students ask questions about the uploaded materials.
+4. The retrieval component identifies relevant passages.
+5. A language model generates document-grounded answers.
+6. The system displays supporting document references.
+7. Teachers can review generated questions and learning resources.
+
+This allows document-based question answering to operate as part of the wider learning and assessment platform.
 
 ## 12. Contribution to the Proposed Project
 
-This research provides the theoretical foundation for the document-based question-answering component of Note AI.
+This research provides the theoretical and architectural foundation for the document-based question-answering component of Note AI.
 
 Its contributions to the proposed system include:
 
 1. Providing a foundation for combining information retrieval with language generation.
-2. Supporting document-based semantic search.
+2. Supporting semantic retrieval from uploaded educational documents.
 3. Providing a reference architecture for retrieval-augmented question answering.
-4. Supporting answers grounded in uploaded educational resources.
+4. Supporting answers grounded in relevant learning-material passages.
 5. Providing a method for updating available knowledge by changing the external document collection.
 6. Highlighting the importance of retrieval quality and evidence-based answer generation.
-7. Supporting the development of source-aware educational assistance.
+7. Supporting source-aware educational assistance.
+8. Identifying reliability, source quality and computational requirements that should be considered during implementation.
 
-Note AI can adapt the core RAG architecture using a document-processing pipeline, sentence embeddings, a vector index and a language model.
+Note AI can adapt the core RAG architecture using a document-processing pipeline, sentence or passage embeddings, a vector index and a language model.
 
 The implementation does not need to reproduce the original research infrastructure exactly. It can use a lightweight retrieval and generation pipeline suited to the project's available resources.
+
+The proposed implementation and its educational usefulness will need to be evaluated independently.
 
 ## 13. Conclusion
 
@@ -2247,22 +3451,24 @@ The research introduces Retrieval-Augmented Generation, a framework that combine
 
 The proposed RAG-Sequence and RAG-Token architectures use neural retrieval to identify relevant passages and condition a sequence-to-sequence generator on the retrieved information.
 
-The experiments demonstrate strong results across open-domain question answering, knowledge-intensive generation and fact verification.
+The researchers evaluate the framework across open-domain question answering, abstractive question answering, Jeopardy question generation and fact verification.
+
+The results demonstrate that retrieval-augmented models can improve performance over parametric-only baselines on several evaluated tasks. The study also demonstrates that replacing the external document index can update the information available to the model without retraining the entire generator.
 
 For Note AI, this paper provides the central theoretical foundation for implementing document-grounded question answering.
 
 By retrieving relevant passages from uploaded educational documents before generating an answer, Note AI can provide responses that are more closely connected to the student's actual learning materials.
 
-However, retrieval quality, source attribution and generated-answer reliability must be considered during implementation and evaluation.
+However, retrieval quality, source attribution, document coverage and generated-answer reliability must be considered during implementation and evaluation. The original study does not establish educational effectiveness or validate automated student assessment, so these aspects will require separate testing in Note AI.
 
 ## 14. References
 
 Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. In *Advances in Neural Information Processing Systems 33* (pp. 9459–9474). Curran Associates, Inc.
 
-- NeurIPS publisher page: https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html
-- Full research paper (PDF): https://proceedings.neurips.cc/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf
+- NeurIPS publisher page: https://papers.nips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html
+- Official NeurIPS full paper (PDF): https://papers.nips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf
 - arXiv full paper: https://arxiv.org/abs/2005.11401
-- DOI: https://doi.org/10.48550/arXiv.2005.11401
+- arXiv DOI: https://doi.org/10.48550/arXiv.2005.11401
 
 ---
 
@@ -2276,79 +3482,90 @@ Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttle
 
 - **Title:** Context-based automatic question generation for educational assessment via lightweight transformer augmentation
 - **Authors:** Mohammed Qorich and Rajae El Ouazzani
-- **Year:** 2026
+- **Publication Year:** 2026
 - **Journal:** Engineering Applications of Artificial Intelligence
 - **Volume:** 177, Part 2
 - **Publication Date:** 1 August 2026
 - **Article Number:** 114953
 - **Publisher:** Elsevier
-- **DOI:** 10.1016/j.engappai.2026.114953
+- **DOI:** https://doi.org/10.1016/j.engappai.2026.114953
 - **Research Area:** Automatic Question Generation, Natural Language Processing and AI in Education
+- **Verification Status:** Partial-source review based on the publisher's abstract, research highlights and indexed article sections. The complete publisher PDF was not accessible during this review.
 
 ## 2. Abstract and Research Overview
 
-This research investigates automatic question generation (AQG) for educational assessment, focusing on answer-agnostic or context-only question generation.
+This research investigates Automatic Question Generation (AQG), focusing on answer-agnostic or context-only question generation for educational assessment.
 
-In answer-aware question generation, a model receives both a passage and an identified answer span. In answer-agnostic question generation, the model receives only the passage and must identify important information from which a meaningful question can be generated.
+Automatic question generation can support reading comprehension, formative assessment and intelligent tutoring systems by transforming educational content into questions.
 
-The authors identify three challenges in answer-agnostic question generation:
+The paper distinguishes between two approaches:
 
-1. Inconsistent evaluation methods across previous research.
-2. The difficulty of improving generation quality through architectural changes rather than simply increasing model size.
-3. The need to balance model performance with computational efficiency in practical educational applications.
+1. **Answer-aware question generation:** The model receives a passage and an identified answer span and generates a question related to that answer.
+2. **Answer-agnostic question generation:** The model receives only the passage and must identify important information from which a meaningful question can be generated.
 
-To address these challenges, the researchers introduce a hybrid BART-base architecture augmented with a convolutional neural network (CNN).
+The authors identify three important challenges in answer-agnostic question generation:
 
-The proposed model aims to improve local contextual feature extraction while adding only a small computational overhead.
+- Inconsistent evaluation methods across previous research.
+- The need to understand the contribution of architectural modifications rather than relying only on larger model sizes.
+- The need to balance question-generation quality with computational efficiency and deployment feasibility.
 
-The researchers evaluate the model using SQuAD and investigate zero-shot transfer across several other question-answering datasets.
+To investigate these challenges, the researchers compare pretrained encoder-decoder transformer architectures and introduce a hybrid BART-base architecture augmented with a convolutional neural network.
+
+The research evaluates the proposed architecture on SQuAD and investigates zero-shot transfer across HotpotQA, MS MARCO, SciQ and DROP.
+
+The publisher presents the work as a technical foundation for educational question generation rather than a complete educational assessment framework.
 
 ## 3. Objectives of the Research
 
-The main objectives of this research are:
+The main objectives identified from the accessible publisher material are:
 
 1. To systematically investigate answer-agnostic automatic question generation.
-2. To establish a unified and reproducible evaluation protocol for question generation.
-3. To compare different pretrained encoder-decoder transformer architectures.
-4. To introduce a lightweight CNN augmentation for BART-base.
-5. To investigate whether targeted architectural modifications can improve contextual representation without significantly increasing model size.
-6. To evaluate model performance across different question-answering datasets.
-7. To investigate cross-domain generalisation without dataset-specific fine-tuning.
-8. To measure computational overhead and inference efficiency for practical deployment.
+2. To establish a unified and reproducible evaluation protocol.
+3. To compare pretrained encoder-decoder transformer architectures.
+4. To introduce a lightweight CNN augmentation to BART-base.
+5. To investigate whether targeted architectural modifications can improve contextual representation.
+6. To evaluate question-generation performance on SQuAD.
+7. To investigate zero-shot cross-dataset generalisation.
+8. To examine computational efficiency and deployment-related overhead.
+9. To investigate the relationship between model architecture, generation quality and computational requirements.
+
+These objectives are summarised from the accessible article information; the complete wording of the original paper's objectives could not be independently checked.
 
 ## 4. Existing System and Its Limitations
 
-The authors discuss several challenges in existing automatic question-generation systems.
+The authors discuss several challenges in existing automatic question-generation approaches.
 
 ### 4.1 Evaluation Inconsistency
 
-Previous question-generation studies frequently use different implementations of BLEU and ROUGE.
+Previous AQG studies have used different implementations of evaluation metrics such as BLEU and ROUGE.
 
-Differences in tokenisation, smoothing strategies and sentence-level versus corpus-level calculations make it difficult to compare results across research papers.
+Differences in tokenisation, smoothing strategies and sentence-level versus corpus-level calculations can make results difficult to compare.
+
+The researchers therefore emphasise a unified and reproducible evaluation protocol.
 
 ### 4.2 Model Scaling
 
-Some approaches attempt to improve question-generation performance by increasing model size or using additional supervision.
+Increasing model size does not necessarily guarantee better task-specific performance.
 
-However, increasing the number of parameters does not necessarily produce better task-specific performance.
+Larger models may improve certain aspects of question generation but can also increase computational requirements.
 
-The authors investigate whether a targeted architectural modification can improve the model without requiring a substantial increase in parameters.
+The research investigates whether targeted architectural modifications can improve contextual feature representation without substantially increasing the number of parameters.
 
 ### 4.3 Deployment Feasibility
 
 Educational applications may operate with limited computational resources.
 
-Therefore, model size, memory usage and inference latency are important considerations.
+Model size, memory consumption and inference latency are therefore important considerations.
 
-The authors argue that deployment-related efficiency should be measured alongside generation quality.
+The authors examine deployment-related efficiency alongside generation quality.
 
 ### 4.4 Answer-Agnostic Generation
 
-Answer-agnostic question generation is challenging because the model must identify important information directly from the passage.
+Answer-agnostic generation is challenging because the model does not receive an explicit answer span.
 
-Unlike answer-aware generation, it does not receive an explicit answer span to guide question construction.
+It must identify important information directly from the input passage and generate a coherent question based on that information.
 
-The model must therefore learn to identify salient information and transform it into a coherent question.
+This makes contextual representation and information selection important parts of the generation process.
 
 ## 5. Proposed Methodology
 
@@ -2360,9 +3577,9 @@ The task is formulated as context-to-question generation.
 
 The model receives a passage as input and generates a question based on the information contained in that passage.
 
-No explicit answer span is supplied to guide generation.
+No explicit answer span is supplied to guide question construction.
 
-This makes the approach relevant to educational applications in which questions need to be generated automatically from uploaded learning materials.
+This approach is relevant to educational applications in which questions need to be generated automatically from uploaded learning materials.
 
 ### 5.2 Transformer Baseline Models
 
@@ -2372,164 +3589,185 @@ The researchers compare several pretrained encoder-decoder architectures:
 - BART-large
 - T5-small
 
-These models are evaluated under a consistent experimental protocol.
+These models provide a basis for examining the relationship between model capacity, question-generation quality and computational requirements.
 
 ### 5.3 Proposed BART-base–CNN Architecture
 
-The authors introduce a hybrid model that integrates a one-dimensional convolutional neural network into the encoder of BART-base.
+The researchers introduce a hybrid architecture that integrates a convolutional neural network module into the BART-base encoder.
 
-The purpose of the CNN module is to improve local phrase-level feature aggregation.
+The purpose of the CNN augmentation is to strengthen local contextual feature aggregation.
 
-The architecture combines:
-
-- BART's pretrained contextual representations.
-- CNN-based local feature extraction.
-- The encoder-decoder structure used for question generation.
-
-The proposed modification aims to improve contextual representation while maintaining deployment efficiency.
+The proposed architecture aims to improve the representation of contextual information without substantially increasing the model's parameter count.
 
 ### 5.4 Lightweight Architectural Augmentation
 
-An important objective is to improve the model without significantly increasing its parameter count.
+The research investigates whether a relatively small architectural modification can improve generation quality while preserving deployment feasibility.
 
-The authors report that the proposed CNN augmentation introduces only 0.75% additional parameters.
+The publisher reports that the proposed augmentation adds approximately 0.75% additional parameters.
 
-They also report approximately 3% additional inference latency.
+The reported inference latency overhead is approximately 3%.
 
-This demonstrates the study's focus on balancing model performance with computational requirements.
+These values describe the authors' experimental configuration and should not be assumed to apply identically to other hardware or deployment environments.
 
-### 5.5 Controlled Decoding
+### 5.5 Unified Evaluation Protocol
 
-The researchers use fixed decoding configurations to compare the models under consistent conditions.
+The researchers use a unified evaluation protocol to compare the transformer baselines and the proposed hybrid architecture.
 
-This is important because decoding strategies can influence generated question quality and make comparisons unreliable if they are not controlled.
+The accessible article information identifies the following metrics:
 
-### 5.6 Cross-Dataset Evaluation
+- BLEU-4
+- ROUGE-L
+- METEOR
 
-Beyond the main SQuAD evaluation, the researchers investigate zero-shot transfer across several datasets.
+The publisher also describes controlled decoding configurations to support fair architectural comparisons.
 
-The purpose is to examine whether the model can maintain useful generation behaviour when evaluated on different question-answering domains without dataset-specific tuning.
+The full preprocessing configuration and all decoding parameters could not be verified without the complete paper.
 
 ## 6. Datasets Used in the Research
 
-The study uses one primary evaluation dataset and four additional datasets for cross-domain evaluation.
+The accessible publisher material identifies five datasets.
 
-### 6.1 Stanford Question Answering Dataset (SQuAD)
+| Dataset | Role in the Research |
+|---|---|
+| SQuAD | Main question-generation evaluation |
+| HotpotQA | Zero-shot cross-dataset evaluation |
+| MS MARCO | Zero-shot cross-dataset evaluation |
+| SciQ | Zero-shot evaluation involving scientific question-answering content |
+| DROP | Zero-shot evaluation involving discrete and numerical reasoning |
 
-SQuAD is used for the main question-generation experiments.
+### 6.1 SQuAD
 
-It contains passages and questions associated with reading comprehension tasks.
+The Stanford Question Answering Dataset is used for the main evaluation of question generation.
 
-The researchers evaluate the models using a context-only question-generation setting.
+The proposed BART-base–CNN architecture is evaluated using BLEU-4, ROUGE-L and METEOR.
 
 ### 6.2 HotpotQA
 
-HotpotQA is a question-answering dataset involving multi-hop reasoning.
+HotpotQA is included in the cross-dataset evaluation.
 
-It is used to investigate whether the proposed question-generation architecture can transfer to questions requiring information from multiple pieces of context.
+It provides a different question-answering setting involving multi-hop reasoning.
 
 ### 6.3 MS MARCO
 
-MS MARCO is a large-scale question-answering and machine-reading dataset.
-
-It provides a different question-answering context for evaluating cross-domain generalisation.
+MS MARCO is used to investigate generalisation to another question-answering dataset.
 
 ### 6.4 SciQ
 
-SciQ is a science question-answering dataset.
+SciQ provides a scientific question-answering setting.
 
-Its inclusion allows the researchers to examine question generation in a scientific knowledge domain.
+Its inclusion helps investigate performance beyond general reading-comprehension content.
 
 ### 6.5 DROP
 
-DROP is a reading-comprehension dataset requiring discrete reasoning over paragraphs.
+DROP involves discrete reasoning over paragraphs, including numerical reasoning.
 
-It includes questions that involve operations such as counting, comparison and numerical reasoning.
+Its inclusion provides another test of cross-dataset generalisation.
 
-### 6.6 Importance of Cross-Dataset Evaluation
-
-Using these datasets allows the researchers to investigate whether the model can generalise beyond the main training and evaluation domain.
-
-The zero-shot experiments are conducted without dataset-specific tuning.
+**Verification note:** The publisher's accessible material confirms these datasets and their evaluation roles. Exact dataset sizes, train-validation-test counts and all dataset-specific numerical results could not be independently verified without the complete publisher PDF.
 
 ## 7. Experimental Evaluation
 
-The researchers evaluate the proposed model using a unified sentence-level evaluation protocol.
-
 ### 7.1 Evaluation Metrics
 
-The main metrics include:
+The paper uses three principal automatic evaluation metrics.
 
 **BLEU-4**
 
-Measures n-gram overlap between generated questions and reference questions, considering sequences up to four words.
+BLEU-4 measures n-gram overlap between generated questions and reference questions, considering sequences up to four words.
 
 **ROUGE-L**
 
-Measures the longest common subsequence between generated and reference text.
+ROUGE-L measures the longest common subsequence between generated and reference text.
 
 **METEOR**
 
-Evaluates text similarity using word alignment and related matching techniques.
+METEOR evaluates lexical alignment using a different matching approach from BLEU and ROUGE.
 
-The authors use consistent sentence-level evaluation procedures to improve the reproducibility of comparisons.
+These metrics provide complementary measures of textual similarity and alignment.
 
-### 7.2 Computational Evaluation
+However, they do not directly establish whether a generated question is educationally useful.
 
-The researchers also investigate deployment-related performance.
+### 7.2 Computational Environment
 
-The evaluation considers:
+The publisher's accessible methodology section reports that experiments were conducted using the Kaggle platform with a single NVIDIA Tesla P100 GPU containing 12 GB of memory.
 
-- Number of model parameters.
-- Additional parameter overhead.
-- Peak GPU memory usage.
-- Inference latency.
-
-These measurements help assess whether the proposed architecture is practical under limited computational resources.
+The authors consider computational efficiency an important part of model evaluation.
 
 ### 7.3 Cross-Dataset Evaluation
 
-The proposed model is also evaluated on HotpotQA, MS MARCO, SciQ and DROP.
+The study investigates zero-shot transfer across HotpotQA, MS MARCO, SciQ and DROP.
 
-These experiments investigate whether the architecture can maintain useful question-generation behaviour across different domains and reasoning styles without additional dataset-specific training.
+The purpose is to examine whether the model can maintain useful question-generation behaviour across datasets with different reasoning styles and linguistic characteristics without dataset-specific tuning.
+
+Complete numerical results for every cross-dataset experiment were not accessible during this review.
 
 ## 8. Major Findings and Results
 
-The major findings reported in the paper include:
+### 8.1 SQuAD Evaluation
 
-1. The proposed BART-base–CNN model improves local contextual feature aggregation.
-2. The CNN augmentation adds only 0.75% additional parameters.
-3. The proposed model introduces approximately 3% additional inference latency.
-4. On SQuAD, the model achieves a BLEU-4 score of 38.56.
-5. The model achieves a ROUGE-L score of 26.05.
-6. The model achieves a METEOR score of 36.65.
-7. The larger BART configuration improves lexical precision but increases computational cost substantially.
-8. The researchers report zero-shot transfer results across HotpotQA, MS MARCO, SciQ and DROP.
-9. The paper highlights that architectural alignment with the context-to-question task can be more important than increasing parameter count alone.
+The publisher reports the following results for the proposed BART-base–CNN architecture:
 
-The results suggest that lightweight architectural modifications can improve question-generation performance while keeping additional computational requirements relatively small.
+| Evaluation Metric | Reported Result |
+|---|---:|
+| BLEU-4 | 38.56 |
+| ROUGE-L | 26.05 |
+| METEOR | 36.65 |
 
-**Important:** These metric values are specific to the paper's experimental setup. They should not be treated as guaranteed performance for another question-generation system.
+These values are reported by the authors for their experimental configuration.
+
+They should not be treated as expected performance for another implementation.
+
+### 8.2 Computational Efficiency
+
+The proposed CNN augmentation introduces:
+
+- Approximately 0.75% additional parameters.
+- Approximately 3% additional inference latency.
+
+The findings suggest that targeted architectural modifications can improve contextual feature aggregation with relatively small additional computational overhead.
+
+### 8.3 Comparison of Transformer Architectures
+
+The researchers compare BART-base, BART-large and T5-small.
+
+The publisher reports that the larger BART configuration improves lexical precision but substantially increases computational cost.
+
+This highlights the importance of considering both generation quality and deployment requirements when selecting a model.
+
+### 8.4 Architectural Alignment
+
+The paper argues that architectural alignment with the context-to-question transformation task can be more decisive than parameter scaling alone.
+
+The proposed CNN module is intended to strengthen local contextual feature aggregation.
+
+### 8.5 Cross-Dataset Generalisation
+
+The research investigates zero-shot transfer across HotpotQA, MS MARCO, SciQ and DROP.
+
+The authors report that metric distributions vary across reasoning styles and linguistic domains.
+
+The publisher describes the proposed model as maintaining semantic fidelity and structural coherence across the investigated settings.
+
+Complete cross-dataset numerical values could not be verified from the accessible material.
 
 ## 9. Major Contributions
 
-The major contributions of this research include:
+The major contributions identified from the accessible publisher information include:
 
-1. A unified evaluation protocol for answer-agnostic question generation.
-2. Introduction of a lightweight CNN-augmented BART-base architecture.
-3. Evaluation of different transformer encoder-decoder architectures.
-4. Quantitative analysis of parameter overhead and inference latency.
-5. Zero-shot cross-dataset evaluation across multiple question-answering domains.
-6. Investigation of the relationship between architectural design and generation quality.
-7. Discussion of deployment feasibility for educational applications.
+1. A unified and reproducible evaluation protocol for answer-agnostic question generation.
+2. A comparison of pretrained encoder-decoder transformer architectures.
+3. Introduction of a lightweight CNN-augmented BART-base architecture.
+4. Investigation of local contextual feature aggregation.
+5. Quantitative analysis of parameter overhead and inference latency.
+6. Zero-shot cross-dataset evaluation across heterogeneous question-answering datasets.
+7. Investigation of architectural alignment rather than relying exclusively on model scaling.
+8. Discussion of deployment feasibility for educational applications.
 
-The paper provides a useful reference for developing efficient automatic question-generation systems.
+The paper provides a useful reference for investigating efficient automatic question-generation systems.
 
 ## 10. Limitations and Considerations
 
-The authors discuss important limitations and challenges.
-
-### 10.1 Automatic Metrics Do Not Measure Educational Quality Completely
+### 10.1 Automatic Metrics Do Not Establish Educational Quality
 
 BLEU, ROUGE and METEOR measure aspects of textual similarity.
 
@@ -2537,97 +3775,118 @@ They do not directly measure whether a generated question is pedagogically appro
 
 ### 10.2 Answer-Agnostic Generation
 
-The proposed system focuses on context-only question generation.
+The research focuses on context-only question generation.
 
-It does not investigate every possible answer-aware question-generation scenario.
+The findings should not automatically be generalised to every answer-aware question-generation scenario.
 
 ### 10.3 Domain Differences
 
-Although the researchers evaluate cross-dataset generalisation, different datasets contain different question styles, reasoning requirements and language patterns.
+The researchers investigate cross-dataset generalisation, but different datasets contain different question styles, reasoning requirements and linguistic characteristics.
 
 Performance may vary across these domains.
 
 ### 10.4 Pedagogical Validation
 
-A generated question may be grammatically correct and semantically related to the passage without being a useful assessment question.
+A generated question may be grammatically correct and semantically related to a passage without being an effective assessment question.
 
-Teacher evaluation and educational validation are therefore important.
+Educational validation is therefore necessary before generated questions are used in formal assessments.
 
 ### 10.5 Further Educational Evaluation
 
-The authors position their architecture as a technical foundation for educational question generation rather than a complete educational assessment framework.
+The authors position the proposed architecture as a technical foundation for educational question generation rather than a complete educational assessment framework.
 
-Further research is required to investigate pedagogical appropriateness and cognitive difficulty.
+Further task-oriented evaluation is needed to establish pedagogical appropriateness and cognitive difficulty.
+
+### 10.6 Partial-Source Verification
+
+The complete publisher PDF was not accessible during this review.
+
+Therefore, the complete experimental configuration, dataset sizes, full cross-dataset results and all author-discussed limitations could not be independently examined.
+
+This literature review must be treated as a partial-source analysis until the complete article is obtained.
 
 ## 11. Relevance to the Proposed Project — Note AI
 
 This research is directly relevant to Note AI because the proposed system includes automatic question generation from uploaded educational documents.
 
-The paper provides a reference for generating questions from textual content without requiring predefined answer spans.
+The paper provides a reference for generating questions from contextual information without requiring predefined answer spans.
 
 The following concepts can inform Note AI.
 
 ### 11.1 Automatic Question Generation from Documents
 
-Note AI can extract text from uploaded PDFs and DOCX files and use the extracted content as input for a question-generation model.
+Note AI can extract text from uploaded PDF and DOCX files and use the extracted educational content as input for a question-generation model.
 
 ### 11.2 Context-Based Question Generation
 
-The system can generate questions from selected passages or chapters.
+The system can generate questions from selected passages, chapters or sections.
 
-This allows teachers and students to create practice questions directly from their study materials.
+This allows students and teachers to create practice questions directly from their study materials.
 
-### 11.3 Lightweight Model Selection
+### 11.3 Answer-Agnostic Generation
+
+The paper provides a reference for generating questions without requiring the user to identify an answer span beforehand.
+
+This may simplify the workflow for generating questions from uploaded educational materials.
+
+### 11.4 Lightweight Model Selection
 
 The paper highlights the importance of balancing model performance with computational requirements.
 
-Note AI can consider smaller pretrained models or lightweight architectural configurations where resources are limited.
+Note AI can compare different pretrained models and lightweight configurations according to available resources and evaluation results.
 
-### 11.4 Cross-Domain Question Generation
+### 11.5 Cross-Domain Question Generation
 
-The use of multiple datasets highlights the importance of evaluating question-generation performance across different subjects.
+The use of multiple datasets highlights the importance of evaluating question-generation performance across different subjects and content types.
 
 Note AI should not assume that a model performing well on general reading passages will automatically perform equally well on technical, scientific or mathematical content.
 
-### 11.5 Question Quality Evaluation
+### 11.6 Question Quality Evaluation
 
 The paper highlights that automatic text-overlap metrics are insufficient for measuring educational quality.
 
-Note AI can incorporate teacher review to evaluate whether generated questions are relevant, clear and suitable for assessment.
+Note AI should consider teacher review to evaluate whether generated questions are relevant, clear, accurate and suitable for the intended academic level.
 
-### 11.6 Integration with Automated Assessment
+### 11.7 Computational Efficiency
 
-Generated questions can be connected with the assessment module.
+The reported parameter and inference-latency overhead provides a reference for evaluating lightweight architectural modifications.
 
-The system can generate a question, accept a student response, compare it with expected concepts and evaluate the answer using teacher-defined criteria.
+Note AI should consider inference time, memory consumption and hosting costs when selecting its question-generation model.
 
 ## 12. Contribution to the Proposed Project
 
 This research provides useful technical and methodological ideas for Note AI.
 
-1. It provides a reference architecture for answer-agnostic question generation.
-2. It demonstrates how transformer-based models can generate questions from contextual information.
-3. It introduces lightweight CNN augmentation as a way to improve contextual feature extraction.
-4. It highlights the importance of computational efficiency when selecting AI models.
-5. It demonstrates the value of evaluating models across different domains.
+1. It provides a reference for answer-agnostic question generation.
+2. It demonstrates the use of pretrained encoder-decoder transformers for context-based question generation.
+3. It introduces lightweight CNN augmentation for improving contextual feature aggregation.
+4. It highlights the importance of computational efficiency during model selection.
+5. It demonstrates the value of investigating cross-dataset generalisation.
 6. It highlights the limitations of automatic text-overlap metrics for educational assessment.
 7. It supports the development of document-based practice-question generation.
+8. It provides a reference for comparing generation quality with computational requirements.
 
 Note AI can adapt these ideas by generating questions from uploaded educational content and combining automatic generation with teacher review and answer evaluation.
+
+The proposed project does not need to reproduce the research architecture exactly. The final model selection should depend on experimental results, available computing resources and the quality of generated educational questions.
 
 ## 13. Conclusion
 
 The research investigates answer-agnostic automatic question generation and introduces a lightweight BART-base–CNN architecture.
 
-The proposed architecture improves contextual feature aggregation while adding only 0.75% additional parameters and approximately 3% inference latency.
+The proposed architecture aims to improve local contextual feature aggregation while adding approximately 0.75% additional parameters and approximately 3% inference latency overhead.
 
 The researchers evaluate the model on SQuAD and investigate zero-shot transfer across HotpotQA, MS MARCO, SciQ and DROP.
 
-The results demonstrate the potential of targeted architectural modifications for improving question-generation performance without substantially increasing computational requirements.
+The publisher reports BLEU-4 of 38.56, ROUGE-L of 26.05 and METEOR of 36.65 for the proposed architecture on SQuAD.
 
-For Note AI, this paper provides a recent reference for developing automatic question generation from uploaded educational materials.
+The research highlights the importance of architectural design, computational efficiency and cross-domain generalisation in automatic question generation.
 
-However, generated questions must also be evaluated for educational relevance, clarity and cognitive difficulty. Automatic text similarity metrics alone cannot establish pedagogical quality.
+For Note AI, this paper provides a recent reference for developing automatic questions from uploaded educational materials.
+
+However, generated questions must also be evaluated for educational relevance, clarity, subject accuracy and cognitive difficulty. Automatic text similarity metrics alone cannot establish pedagogical quality.
+
+**Verification qualification:** This review is based on the publisher's accessible abstract, research highlights and indexed article sections. It is not a full-text-verified analysis because the complete publisher PDF was inaccessible.
 
 ## 14. References
 
@@ -2639,6 +3898,3 @@ Qorich, M., & El Ouazzani, R. (2026). Context-based automatic question generatio
 ---
 
 **End of Paper 10 Literature Review**
-
-
-
