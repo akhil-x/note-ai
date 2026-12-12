@@ -82,7 +82,7 @@ Legend:
 - [x] Prepare initial use-case specifications (16 use cases).
 - [x] Create initial use-case diagram (16 use cases).
 - [x] Create initial Context Diagram.
-- [ ] Create Level 0 Data Flow Diagram.
+- [x] Create initial Level 0 Data Flow Diagram.
 - [ ] Create Level 1 Data Flow Diagrams.
 - [ ] Create UML diagrams.
 - [ ] Define and validate major system workflows.

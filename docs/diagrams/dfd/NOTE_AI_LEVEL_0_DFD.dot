@@ -1,0 +1,73 @@
+
+digraph NoteAI_DFD0 {
+ graph [rankdir=LR, splines=spline, overlap=false, nodesep=0.65, ranksep=1.0, pad=0.35, bgcolor="white",
+        fontname="Arial", label="NOTE AI - LEVEL 0 DATA FLOW DIAGRAM", labelloc="t", fontsize=24, fontcolor="#0f172a"];
+ node [fontname="Arial", fontsize=11, color="#334155", fontcolor="#0f172a", penwidth=1.5, margin="0.16,0.10"];
+ edge [fontname="Arial", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.75, penwidth=1.1];
+ Student [shape=box, style="rounded,filled", fillcolor="#f8fafc", label="STUDENT"];
+ Teacher [shape=box, style="rounded,filled", fillcolor="#f8fafc", label="TEACHER"];
+ Admin [shape=box, style="rounded,filled", fillcolor="#f8fafc", label="ADMIN"];
+ P1 [shape=ellipse, style=filled, fillcolor="#dbeafe", label="1.0\nAuthentication &\nUser Management"];
+ P2 [shape=ellipse, style=filled, fillcolor="#dbeafe", label="2.0\nDocument Management\n& Text Extraction"];
+ P3 [shape=ellipse, style=filled, fillcolor="#dbeafe", label="3.0\nAI Learning Assistance\n& Document Q&A"];
+ P4 [shape=ellipse, style=filled, fillcolor="#dbeafe", label="4.0\nAssessment Management\n& Submission"];
+ P5 [shape=ellipse, style=filled, fillcolor="#dbeafe", label="5.0\nAI Evaluation &\nTeacher Review"];
+ P6 [shape=ellipse, style=filled, fillcolor="#dbeafe", label="6.0\nResults &\nPerformance Reporting"];
+ D1 [shape=cylinder, style=filled, fillcolor="#fef3c7", label="D1\nUser Accounts\n& Roles"];
+ D2 [shape=cylinder, style=filled, fillcolor="#fef3c7", label="D2\nDocuments &\nProcessed Content"];
+ D3 [shape=cylinder, style=filled, fillcolor="#fef3c7", label="D3\nGenerated Learning\nMaterials"];
+ D4 [shape=cylinder, style=filled, fillcolor="#fef3c7", label="D4\nAssessments, Questions\n& Rubrics"];
+ D5 [shape=cylinder, style=filled, fillcolor="#fef3c7", label="D5\nSubmissions &\nEvaluations"];
+
+ Student -> P1 [label="Registration / login"];
+ Teacher -> P1 [label="Registration / login"];
+ Admin -> P1 [label="Login / account actions"];
+ P1 -> Student [label="Authentication / role"];
+ P1 -> Teacher [label="Authentication / role"];
+ P1 -> Admin [label="Access status"];
+ P1 -> D1 [label="Account / role records"];
+ D1 -> P1 [label="Account / credential data"];
+
+ Student -> P2 [label="Study document upload"];
+ Teacher -> P2 [label="Teaching material upload"];
+ P2 -> Student [label="Upload / extraction status"];
+ P2 -> Teacher [label="Upload / extraction status"];
+ P2 -> D2 [label="File reference / metadata / extracted text"];
+ D2 -> P2 [label="Stored document / processed content"];
+ P2 -> D1 [label="Ownership / permission lookup"];
+ D1 -> P2 [label="Role / access permissions"];
+
+ Student -> P3 [label="Learning / document Q&A request"];
+ Teacher -> P3 [label="Learning / Q&A request"];
+ D2 -> P3 [label="Authorised text / relevant chunks"];
+ P3 -> D3 [label="Summaries / concepts / practice questions"];
+ D3 -> P3 [label="Saved learning material"];
+ P3 -> Student [label="Learning outputs / grounded answer"];
+ P3 -> Teacher [label="Generated material / grounded answer"];
+
+ Teacher -> P4 [label="Assessment / questions / rubric"];
+ P4 -> D4 [label="Assessment / assignment records"];
+ D4 -> P4 [label="Assessment details"];
+ P4 -> Student [label="Assigned assessment / instructions"];
+ Student -> P4 [label="Answers / submission request"];
+ P4 -> D5 [label="Submission / answer records"];
+ P4 -> Student [label="Submission receipt / status"];
+
+ D5 -> P5 [label="Submitted answers / details"];
+ D4 -> P5 [label="Reference answers / marks / rubrics"];
+ P5 -> D5 [label="AI estimate / feedback"];
+ P5 -> Teacher [label="Submission / estimate / feedback"];
+ Teacher -> P5 [label="Review / adjusted marks"];
+ P5 -> D5 [label="Final marks / review status"];
+
+ Student -> P6 [label="Released-results request"];
+ Teacher -> P6 [label="Performance-report request"];
+ D5 -> P6 [label="Released final marks / results"];
+ D4 -> P6 [label="Assessment context"];
+ P6 -> Student [label="Released results / feedback"];
+ P6 -> Teacher [label="Authorised performance report"];
+
+ {rank=same; Student; Teacher; Admin}
+ {rank=same; P1; P2; P3; P4; P5; P6}
+ {rank=same; D1; D2; D3; D4; D5}
+}

@@ -168,3 +168,43 @@ This document records actual project activities, decisions, challenges, and prog
 - Identify the major system processes, data stores and external entities.
 - Create Level 1 Data Flow Diagrams.
 - Continue system architecture and database design.
+
+---
+
+## Entry 006 — 12 December 2026
+
+### Work Completed
+- Created the initial Note AI Level 0 Data Flow Diagram.
+- Represented Student, Teacher and Admin as external entities.
+- Identified six major system processes:
+  - 1.0 Authentication and User Management.
+  - 2.0 Document Management and Text Extraction.
+  - 3.0 AI Learning Assistance and Document Q&A.
+  - 4.0 Assessment Management and Submission.
+  - 5.0 AI Evaluation and Teacher Review.
+  - 6.0 Results and Performance Reporting.
+- Identified five logical data stores covering user accounts, documents, generated learning materials, assessments, and submissions/evaluations.
+- Defined the major data flows between external entities, processes and data stores.
+- Included teacher review and finalisation of AI-generated assessment estimates.
+- Saved the PlantUML source, Graphviz DOT source and SVG diagram under `docs/diagrams/dfd/`.
+
+### Validation
+- Verified the PlantUML start and end markers.
+- Verified all three external entities.
+- Verified all six major processes.
+- Verified all five data stores.
+- Verified the AI estimate and teacher-review note.
+- Passed the SVG XML validation.
+- Corrected the initial PowerShell data-store validation expression and confirmed all five stores were detected.
+
+### Current Status
+- Initial Level 0 DFD created and structurally validated as a draft.
+- Diagram remains subject to supervisor review and approval.
+- Level 1 DFDs and remaining system design diagrams are pending.
+
+### Next Activities
+- Create Level 1 Data Flow Diagrams.
+- Define and validate detailed system workflows.
+- Prepare the system architecture diagram.
+- Design the ER diagram and MongoDB collections.
+- Continue API and frontend design documentation.

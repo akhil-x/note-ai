@@ -57,6 +57,11 @@ All notable project changes will be recorded here.
 - Defined the main input and output data flows between the actors and Note AI.
 - Established the Note AI system boundary.
 - Added the PlantUML source and SVG diagram under `docs/diagrams/context/`.
+- Created the initial Level 0 Data Flow Diagram for Note AI.
+- Identified six major system processes and five logical data stores.
+- Represented Student, Teacher, and Admin as external entities.
+- Documented major data flows for authentication, document processing, learning assistance, assessment, evaluation, and reporting.
+- Added the PlantUML source, Graphviz DOT source, and SVG diagram under `docs/diagrams/dfd/`.
 
 ### Verification
 - Checked all 16 use cases and actor associations.
@@ -64,11 +69,16 @@ All notable project changes will be recorded here.
 - Verified the three external entities and their data flows in the Context Diagram.
 - Passed all 10 Context Diagram source-content checks.
 - Validated the Context Diagram SVG XML structure.
+- Verified all three external entities, six processes, and five data stores.
+- Verified the AI estimate and teacher-review documentation.
+- Passed the SVG XML structure validation.
+- Corrected and passed the PowerShell data-store validation check.
 
 ### Status
 - Initial use-case diagram completed as a draft.
 - Initial Context Diagram completed as a draft.
-- Level 0 and Level 1 Data Flow Diagrams, additional UML diagrams, system architecture, database design, and API/UI design remain pending.
+- Initial Level 0 Data Flow Diagram completed and structurally validated as a draft.
+- Level 1 Data Flow Diagrams, additional UML diagrams, system architecture, database design, and API/UI design remain pending.
 - Supervisor review and approval are pending.
 
 ## [0.5.0] — Planned

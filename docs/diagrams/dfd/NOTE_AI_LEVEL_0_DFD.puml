@@ -1,0 +1,82 @@
+@startuml
+title Note AI - Level 0 Data Flow Diagram
+left to right direction
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam ArrowColor #475569
+skinparam ArrowThickness 1.2
+skinparam rectangle { BackgroundColor #F8FAFC; BorderColor #334155; FontColor #0F172A }
+skinparam usecase { BackgroundColor #DBEAFE; BorderColor #1D4ED8; FontColor #0F172A }
+skinparam database { BackgroundColor #FEF3C7; BorderColor #A16207; FontColor #0F172A }
+
+rectangle "STUDENT" as Student
+rectangle "TEACHER" as Teacher
+rectangle "ADMIN" as Admin
+
+usecase "1.0\nAuthentication &\nUser Management" as P1
+usecase "2.0\nDocument Management\n& Text Extraction" as P2
+usecase "3.0\nAI Learning Assistance\n& Document Q&A" as P3
+usecase "4.0\nAssessment Management\n& Submission" as P4
+usecase "5.0\nAI Evaluation &\nTeacher Review" as P5
+usecase "6.0\nResults &\nPerformance Reporting" as P6
+
+database "D1\nUser Accounts & Roles" as D1
+database "D2\nDocuments & Processed Content" as D2
+database "D3\nGenerated Learning Materials" as D3
+database "D4\nAssessments, Questions & Rubrics" as D4
+database "D5\nSubmissions & Evaluations" as D5
+
+Student --> P1 : Registration / login credentials
+Teacher --> P1 : Registration / login credentials
+Admin --> P1 : Login credentials / account actions
+P1 --> Student : Authentication result / role
+P1 --> Teacher : Authentication result / role
+P1 --> Admin : Authentication result / access status
+P1 --> D1 : Account and role records
+D1 --> P1 : Account / credential data
+
+Student --> P2 : Study document upload / request
+Teacher --> P2 : Teaching material upload / request
+P2 --> Student : Upload / extraction status
+P2 --> Teacher : Upload / extraction status
+P2 --> D2 : File reference, metadata, extracted text
+D2 --> P2 : Stored document / processed content
+P2 --> D1 : Ownership / permission lookup
+D1 --> P2 : User role / access permissions
+
+Student --> P3 : Learning / document Q&A request
+Teacher --> P3 : Learning-material / Q&A request
+D2 --> P3 : Authorised text / relevant chunks
+P3 --> D3 : Summaries, concepts, practice questions
+D3 --> P3 : Previously generated learning material
+P3 --> Student : Learning outputs / grounded answer
+P3 --> Teacher : Generated material / grounded answer
+
+Teacher --> P4 : Assessment, questions, reference answers, rubrics
+P4 --> D4 : Assessment / question / assignment records
+D4 --> P4 : Assessment details
+P4 --> Student : Assigned assessment / instructions
+Student --> P4 : Answers / submission request
+P4 --> D5 : Submission / answer records
+P4 --> Student : Submission receipt / status
+
+D5 --> P5 : Submitted answers / details
+D4 --> P5 : Reference answers / marks / rubrics
+P5 --> D5 : AI estimate / feedback
+P5 --> Teacher : Submission / estimate / feedback
+Teacher --> P5 : Review decision / adjusted marks
+P5 --> D5 : Teacher-finalised marks / review status
+
+Student --> P6 : Released-results request
+Teacher --> P6 : Performance-report request
+D5 --> P6 : Released final marks / results
+D4 --> P6 : Assessment context
+P6 --> Student : Released results / feedback
+P6 --> Teacher : Authorised performance report
+
+note bottom of P5
+AI marks are estimates.
+Teacher review and finalisation are required.
+end note
+@enduml
