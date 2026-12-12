@@ -1,17 +1,27 @@
+
 # Note AI — Task Tracker
 
 **Project:** AI-Powered Smart Learning and Automated Assessment System
+
+**Application:** Note AI
+
+**Student:** Akhil K B
+
+**Course:** Bachelor of Computer Applications (BCA)
+
+**Academic Year:** 2026–2027
 
 Legend:
 - [x] Completed
 - [ ] Pending
 - [~] In Progress
+- [!] Requires verification or approval
 
 ---
 
-## Phase 0 — Domain Study and Proposal
+# Phase 0 — Domain Study and Proposal
 
-### Project Setup
+## 0.1 Project Setup
 - [x] Finalise project name and academic title.
 - [x] Create GitHub repository.
 - [x] Configure Git and clone repository.
@@ -19,81 +29,190 @@ Legend:
 - [x] Create project management documentation.
 - [x] Push initial project documentation to GitHub.
 
-### Domain Study and Literature Review
+## 0.2 Domain Study and Literature Review
 - [x] Collect an initial list of 10 research papers.
 - [x] Complete detailed literature review of Paper 1.
 - [x] Complete detailed literature review of Paper 2.
-- [ ] Obtain and analyse the remaining research papers.
-- [ ] Complete detailed literature reviews for Papers 3–10.
-- [ ] Compare research methodologies and findings.
-- [ ] Identify limitations in existing research.
-- [ ] Identify and document the research gap.
+- [!] Obtain and verify full texts of Papers 3 and 10.
+- [x] Complete literature reviews for Papers 3–10 using available sources.
+- [x] Compare research methodologies and findings.
+- [x] Identify limitations in existing research.
+- [x] Identify and document the research gap.
+- [x] Prepare research paper list.
+- [x] Prepare research comparison document.
+- [x] Complete ten-paper literature review audit.
 
-### Project Proposal
-- [ ] Prepare the problem statement.
-- [ ] Define project objectives.
-- [ ] Define project scope and limitations.
-- [ ] Conduct feasibility analysis.
-- [ ] Finalise the methodology.
-- [ ] Identify tools and technologies.
-- [ ] Define expected outcomes.
-- [ ] Prepare project Gantt chart.
-- [ ] Complete project proposal.
-- [ ] Prepare Review 0 presentation.
+## 0.3 Project Proposal
+- [x] Prepare the problem statement.
+- [x] Define project objectives.
+- [x] Define project scope and limitations.
+- [x] Conduct feasibility analysis.
+- [x] Finalise the proposed methodology.
+- [x] Identify tools and technologies.
+- [x] Define expected outcomes.
+- [x] Prepare project Gantt chart.
+- [x] Complete project proposal document.
+- [x] Prepare Review 0 presentation.
+- [ ] Present proposal to the evaluation panel.
 - [ ] Obtain proposal approval.
 
-## Phase 1 — Requirements and System Design
+## 0.4 Phase 0 Documentation
+- [x] Prepare Review 0 presentation speaker notes.
+- [x] Prepare project proposal presentation.
+- [x] Prepare college Gantt Chart.
+- [x] Maintain project diary and changelog.
+- [x] Push completed Phase 0 research documentation to GitHub.
 
-- [ ] Gather functional requirements.
-- [ ] Gather non-functional requirements.
-- [ ] Prepare Software Requirements Specification.
+---
+
+# Phase 1 — Requirement Engineering and System Design
+
+## 1.1 Requirements Engineering
+- [ ] Identify and document all project stakeholders.
+- [x] Gather functional requirements (82 unique requirements).
+- [x] Gather non-functional requirements (64 unique requirements).
+- [x] Define initial user roles and permissions.
+- [x] Define initial system constraints and assumptions.
+- [x] Prepare complete Software Requirements Specification (SRS) draft.
+- [ ] Review SRS requirements with the project supervisor.
+- [ ] Resolve open design decisions.
+- [ ] Finalise and obtain approval for the SRS.
+
+## 1.2 System Analysis and Modelling
+- [x] Prepare initial use-case specifications (16 use cases).
 - [ ] Create use-case diagram.
-- [ ] Create Data Flow Diagrams.
-- [ ] Design system architecture.
-- [ ] Create ER diagram.
-- [ ] Design database collections.
+- [ ] Create Context Diagram.
+- [ ] Create Level 0 Data Flow Diagram.
+- [ ] Create Level 1 Data Flow Diagrams.
 - [ ] Create UML diagrams.
+- [ ] Define and validate major system workflows.
+
+## 1.3 System Design
+- [ ] Design system architecture.
+- [ ] Create Entity Relationship (ER) diagram.
+- [ ] Identify database entities and relationships.
+- [ ] Design MongoDB collections.
+- [ ] Define API endpoints.
+- [ ] Design frontend component structure.
 - [ ] Design UI/UX screens.
-- [ ] Plan API endpoints.
-- [ ] Complete design documentation.
+- [ ] Define authentication and authorisation design.
+- [ ] Complete technical design documentation.
 
-## Phase 2 — Implementation
+## 1.4 Phase 1 Documentation
+- [x] Prepare complete SRS draft.
+- [ ] Review and approve SRS.
+- [ ] Complete system architecture documentation.
+- [ ] Complete database design documentation.
+- [ ] Complete API design documentation.
+- [ ] Complete UML and DFD documentation.
+- [ ] Review and update project documentation.
+- [ ] Update project diary and changelog.
+- [ ] Commit and push Phase 1 deliverables to GitHub.
 
-- [ ] Configure development environment.
-- [ ] Establish coding standards.
-- [ ] Implement frontend.
-- [ ] Implement backend.
-- [ ] Implement database integration.
+---
+
+# Phase 2 — Development and Implementation
+
+## 2.1 Development Environment
+- [ ] Configure frontend environment.
+- [ ] Configure backend environment.
+- [ ] Configure MongoDB Atlas connection.
+- [ ] Set up Python AI service environment.
+- [ ] Configure environment variables.
+- [ ] Establish development and testing workflow.
+
+## 2.2 Frontend Development
+- [ ] Create responsive application layout.
+- [ ] Develop authentication screens.
+- [ ] Develop student dashboard.
+- [ ] Develop teacher dashboard.
+- [ ] Develop admin interface.
+- [ ] Develop document upload interface.
+- [ ] Develop learning and assessment interfaces.
+
+## 2.3 Backend Development
+- [ ] Configure Express server.
 - [ ] Implement authentication and authorisation.
-- [ ] Implement document processing.
-- [ ] Implement AI summarisation.
+- [ ] Create database schemas and models.
+- [ ] Implement user management.
+- [ ] Implement document management.
+- [ ] Implement assessment management.
+- [ ] Develop required REST APIs.
+
+## 2.4 AI Service Development
+- [ ] Configure Python AI service.
+- [ ] Implement document text extraction.
+- [ ] Implement text summarisation.
+- [ ] Implement keyword and concept extraction.
 - [ ] Implement question generation.
-- [ ] Implement document-based question answering.
-- [ ] Implement answer evaluation.
-- [ ] Integrate frontend, backend, and AI service.
-- [ ] Maintain Git commits and project diary.
-- [ ] Achieve minimum 60% project completion.
-- [ ] Prepare Review 2 demonstration.
+- [ ] Implement document retrieval.
+- [ ] Implement RAG-based question answering.
+- [ ] Implement semantic similarity.
+- [ ] Develop AI-assisted answer evaluation.
 
-## Phase 3 — Testing and Evaluation
+## 2.5 Integration
+- [ ] Integrate frontend and backend.
+- [ ] Integrate backend and database.
+- [ ] Integrate backend and AI service.
+- [ ] Integrate learning modules.
+- [ ] Integrate assessment modules.
+- [ ] Verify complete application workflows.
 
-- [ ] Prepare test plan.
-- [ ] Prepare test cases.
-- [ ] Perform unit testing.
+---
+
+# Phase 3 — Testing, Validation and Evaluation
+
+## 3.1 Functional Testing
+- [ ] Test user authentication.
+- [ ] Test role-based access.
+- [ ] Test document uploads and extraction.
+- [ ] Test summarisation.
+- [ ] Test question generation.
+- [ ] Test document-grounded Q&A.
+- [ ] Test assessment creation and submission.
+- [ ] Test answer evaluation.
+- [ ] Test teacher review and mark adjustment.
+
+## 3.2 AI Evaluation
+- [ ] Evaluate summary quality.
+- [ ] Evaluate generated question quality.
+- [ ] Evaluate retrieval relevance.
+- [ ] Evaluate answer assessment accuracy.
+- [ ] Compare AI-generated marks with teacher-assigned marks where feasible.
+- [ ] Analyse errors and limitations.
+
+## 3.3 Quality Assurance
 - [ ] Perform integration testing.
-- [ ] Perform system testing.
-- [ ] Evaluate functionality and usability.
-- [ ] Evaluate AI-generated summaries and questions.
-- [ ] Evaluate answer-scoring performance.
-- [ ] Compare against baseline methods.
-- [ ] Document limitations and improvements.
-- [ ] Prepare final demonstration.
+- [ ] Perform usability testing.
+- [ ] Perform security checks.
+- [ ] Fix identified bugs.
+- [ ] Conduct final system validation.
 
-## Final Submission
+---
 
-- [ ] Complete final project report.
-- [ ] Complete technical documentation.
-- [ ] Organise source code and supporting resources.
-- [ ] Prepare final presentation.
+# Final Phase — Documentation and Submission
+
+- [ ] Prepare final project report.
+- [ ] Prepare testing documentation.
+- [ ] Prepare user documentation.
+- [ ] Prepare technical documentation.
+- [ ] Capture application screenshots.
+- [ ] Prepare final project presentation.
 - [ ] Prepare project demonstration.
-- [ ] Prepare for viva.
+- [ ] Complete final GitHub repository documentation.
+- [ ] Submit final project.
+- [ ] Prepare for project viva.
+
+---
+
+# Project Management
+
+- [x] Create PROJECT_DIARY.md.
+- [x] Create CHANGELOG.md.
+- [x] Create TASK_TRACKER.md.
+- [x] Create BUG_TRACKER.md.
+- [ ] Update project diary regularly.
+- [ ] Record significant changes in changelog.
+- [ ] Track and resolve reported bugs.
+- [ ] Commit meaningful changes to Git.
+- [ ] Push project progress to GitHub regularly.

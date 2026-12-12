@@ -69,3 +69,48 @@ This document records actual project activities, decisions, challenges, and prog
 - Record feedback from the project guide and review panel.
 - Make any required corrections based on the review feedback.
 - Proceed to Phase 1 after receiving approval.
+
+
+---
+
+## Entry 003 — 12 December 2026
+
+### Activities
+- Prepared the complete Software Requirements Specification (SRS) for the Note AI application.
+- Structured the SRS into 10 major sections covering system introduction, overall description, functional requirements, non-functional requirements, interfaces, constraints, use cases, data requirements, acceptance criteria, and appendices.
+- Documented 82 unique functional requirements across the system modules.
+- Documented 64 unique non-functional requirements covering performance, security, usability, reliability, maintainability, scalability, compatibility, privacy, AI quality, and accessibility.
+- Prepared 16 use-case specifications covering the main system workflows.
+- Documented the proposed system interfaces, API groups, logical data entities, and acceptance criteria.
+- Recorded unresolved technical and design decisions for future review.
+- Verified the SRS document structure and unique requirement identifiers.
+- Confirmed that the SRS contains 927 lines.
+- Updated the Phase 1 requirements engineering and system modelling tasks in the project task tracker.
+
+### Decisions
+- Retained the project title "AI-Powered Smart Learning and Automated Assessment System" and application name "Note AI".
+- Kept the SRS as a draft pending supervisor review and approval.
+- Retained teacher review and finalisation as part of the proposed AI-assisted assessment workflow.
+- Kept AI models, embedding models, vector storage, hosting, and other technical choices open for further evaluation.
+- Retained proposed performance targets and assessment scoring weights as provisional until they can be validated.
+
+### Verification
+- Confirmed the presence of all 10 major SRS sections.
+- Verified 82 unique functional requirement IDs.
+- Verified 64 unique non-functional requirement IDs.
+- Verified 16 unique use-case IDs.
+- Ran `git diff --check` without reported whitespace errors.
+
+### Challenges
+- Distinguished between requirements documented in the SRS and features that still need to be designed, implemented, and tested.
+- Identified technical decisions that require further evaluation before finalising the system architecture.
+
+### Next Activities
+- Review the SRS with the project supervisor.
+- Resolve outstanding requirements and technical decisions.
+- Prepare the use-case diagram.
+- Create the Context Diagram and Data Flow Diagrams.
+- Design the proposed system architecture.
+- Prepare the ER diagram and MongoDB database design.
+- Define API endpoints and frontend component structure.
+- Continue Phase 1 system design documentation.

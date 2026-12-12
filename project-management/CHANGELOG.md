@@ -19,8 +19,38 @@ All notable project changes will be recorded here.
 - Prepared the Phase 0 completion checklist.
 - Completed the initial project documentation review.
 
-## [0.3.0] — Planned
-- Phase 1 requirements and system design.
+## [0.3.0] — 12 December 2026
+
+### Added
+- Created the complete Software Requirements Specification (SRS) draft.
+- Documented 82 unique functional requirements.
+- Documented 64 unique non-functional requirements.
+- Prepared 16 use-case specifications.
+- Added system interface requirements and proposed API groups.
+- Documented logical data entities and relationships.
+- Added acceptance criteria and requirements traceability.
+- Recorded open technical and design decisions.
+
+### Changed
+- Updated the Phase 1 section of the project task tracker.
+- Updated the project diary with the SRS preparation milestone.
+- Refined the distinction between completed requirements documentation and pending system design activities.
+
+### Verification
+- Verified all 10 major SRS sections.
+- Verified unique functional, non-functional, and use-case identifiers.
+- Ran Git whitespace checks without reported errors.
+
+### Status
+- SRS is a draft pending supervisor review and approval.
+- System architecture, database design, diagrams, and API design remain pending.
+
+## [0.4.0] — Planned
+- Complete system analysis and modelling.
+- Prepare use-case diagrams and Data Flow Diagrams.
+- Design system architecture and database structure.
+- Prepare API and UI/UX design documentation.
+- Review and finalise Phase 1 documentation.
 
 ## [0.5.0] — Planned
 - Core frontend, backend, and database implementation.
