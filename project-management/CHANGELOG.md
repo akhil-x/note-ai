@@ -45,22 +45,30 @@ All notable project changes will be recorded here.
 - SRS is a draft pending supervisor review and approval.
 - System architecture, database design, diagrams, and API design remain pending.
 
-## [0.4.0] — In Progress
+## [0.4.0] - In Progress
 
 ### Added
 - Created the initial use-case diagram for Note AI.
 - Represented three system actors: Student, Teacher, and Admin.
 - Included all 16 use cases identified in the SRS.
 - Added the PlantUML source and SVG diagram under `docs/diagrams/use-case/`.
+- Created the initial Context Diagram for Note AI.
+- Represented Student, Teacher, and Admin as external entities.
+- Defined the main input and output data flows between the actors and Note AI.
+- Established the Note AI system boundary.
+- Added the PlantUML source and SVG diagram under `docs/diagrams/context/`.
 
 ### Verification
 - Checked all 16 use cases and actor associations.
 - Reviewed the include relationships in the assessment submission workflow.
-- Confirmed that the diagram contains no extend relationships.
+- Verified the three external entities and their data flows in the Context Diagram.
+- Passed all 10 Context Diagram source-content checks.
+- Validated the Context Diagram SVG XML structure.
 
 ### Status
 - Initial use-case diagram completed as a draft.
-- Context Diagram, Data Flow Diagrams, system architecture, database design, and API/UI design remain pending.
+- Initial Context Diagram completed as a draft.
+- Level 0 and Level 1 Data Flow Diagrams, additional UML diagrams, system architecture, database design, and API/UI design remain pending.
 - Supervisor review and approval are pending.
 
 ## [0.5.0] — Planned

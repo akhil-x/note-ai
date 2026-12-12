@@ -141,3 +141,30 @@ This document records actual project activities, decisions, challenges, and prog
 - Create the Level 0 Data Flow Diagram.
 - Create Level 1 Data Flow Diagrams.
 - Continue system architecture and database design.
+
+## Entry 005 — 12 December 2026
+
+### Work Completed
+- Created the initial Note AI Context Diagram.
+- Represented Student, Teacher and Admin as external actors.
+- Defined input and output data flows between each actor and Note AI.
+- Established Note AI as the central system boundary.
+- Identified the backend, AI service and database as internal components.
+- Saved the PlantUML source and SVG diagram under `docs/diagrams/context/`.
+
+### Validation
+- Verified all three external actors.
+- Verified the main input and output data flows.
+- Passed all 10 PlantUML source-content checks.
+- Validated the SVG XML structure successfully.
+
+### Current Status
+- Initial Context Diagram completed as a draft.
+- Diagram remains subject to supervisor review and approval.
+- Detailed process decomposition is pending in the DFD diagrams.
+
+### Next Activities
+- Create the Level 0 Data Flow Diagram.
+- Identify the major system processes, data stores and external entities.
+- Create Level 1 Data Flow Diagrams.
+- Continue system architecture and database design.

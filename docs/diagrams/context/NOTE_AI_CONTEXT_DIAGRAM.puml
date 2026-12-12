@@ -1,0 +1,42 @@
+@startuml
+title Note AI - Context Diagram
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #475569
+skinparam ArrowThickness 1.2
+skinparam rectangle {
+  RoundCorner 18
+  BorderColor #1E3A8A
+  FontColor #0F172A
+  BackgroundColor #EFF6FF
+}
+skinparam actor {
+  BorderColor #334155
+  FontColor #0F172A
+}
+skinparam packageStyle rectangle
+
+actor Student
+actor Teacher
+actor Admin
+
+rectangle "NOTE AI\nAI-Powered Smart Learning and\nAutomated Assessment System" as NoteAI
+
+Student --> NoteAI : Credentials; study documents;\nlearning requests; questions;\nassessment responses
+NoteAI --> Student : Authentication result;\nsummaries; concepts; practice questions;\ndocument-grounded answers;\nassigned assessments; released results
+
+Teacher --> NoteAI : Credentials; teaching materials;\nassessment definitions; reference answers;\nrubrics; review decisions
+NoteAI --> Teacher : Authentication result;\nstudent submissions; AI evaluation estimates;\nfeedback; assessment and performance reports
+
+Admin --> NoteAI : Credentials; user and role\nmanagement actions
+NoteAI --> Admin : Authentication result;\naccount details; access and\naccount status information
+
+note bottom of NoteAI
+  System boundary: the web application and its
+  internal backend, AI service and database.
+  AI estimates are reviewed and finalised by teachers.
+end note
+@enduml
