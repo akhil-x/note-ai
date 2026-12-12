@@ -114,3 +114,30 @@ This document records actual project activities, decisions, challenges, and prog
 - Prepare the ER diagram and MongoDB database design.
 - Define API endpoints and frontend component structure.
 - Continue Phase 1 system design documentation.
+
+## Entry 004 — 12 December 2026
+
+### Work Completed
+- Created the initial Note AI use-case diagram.
+- Represented the three system actors: Student, Teacher, and Admin.
+- Included all 16 use cases defined in the SRS.
+- Reviewed actor associations and use-case relationships.
+- Removed inappropriate extend relationships between independent use cases.
+- Added the relevant include relationships for the assessment submission workflow.
+- Saved the PlantUML source and SVG diagram under `docs/diagrams/use-case/`.
+
+### Validation
+- Verified that all 16 use cases are represented in the PlantUML source.
+- Verified the three actors and their associations.
+- Verified the include relationships.
+- Confirmed that no extend relationships remain.
+
+### Current Status
+- Initial use-case diagram created.
+- Diagram and SRS are still drafts pending supervisor review and approval.
+
+### Next Activities
+- Create the Context Diagram.
+- Create the Level 0 Data Flow Diagram.
+- Create Level 1 Data Flow Diagrams.
+- Continue system architecture and database design.

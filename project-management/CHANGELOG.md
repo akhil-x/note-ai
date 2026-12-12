@@ -45,12 +45,23 @@ All notable project changes will be recorded here.
 - SRS is a draft pending supervisor review and approval.
 - System architecture, database design, diagrams, and API design remain pending.
 
-## [0.4.0] — Planned
-- Complete system analysis and modelling.
-- Prepare use-case diagrams and Data Flow Diagrams.
-- Design system architecture and database structure.
-- Prepare API and UI/UX design documentation.
-- Review and finalise Phase 1 documentation.
+## [0.4.0] — In Progress
+
+### Added
+- Created the initial use-case diagram for Note AI.
+- Represented three system actors: Student, Teacher, and Admin.
+- Included all 16 use cases identified in the SRS.
+- Added the PlantUML source and SVG diagram under `docs/diagrams/use-case/`.
+
+### Verification
+- Checked all 16 use cases and actor associations.
+- Reviewed the include relationships in the assessment submission workflow.
+- Confirmed that the diagram contains no extend relationships.
+
+### Status
+- Initial use-case diagram completed as a draft.
+- Context Diagram, Data Flow Diagrams, system architecture, database design, and API/UI design remain pending.
+- Supervisor review and approval are pending.
 
 ## [0.5.0] — Planned
 - Core frontend, backend, and database implementation.
