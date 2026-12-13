@@ -28,10 +28,18 @@ digraph NoteAI_DFD0 {
  D1 -> P1 [label="Account / credential data\nProfile / permission data"];
 
  Student -> P2 [label="Study document upload"];
+Student -> P2 [label="List / view documents request"];
+Student -> P2 [label="Document deletion request"];
  Teacher -> P2 [label="Teaching material upload"];
- P2 -> Student [label="Upload / extraction status"];
- P2 -> Teacher [label="Upload / extraction status"];
- P2 -> D2 [label="File reference / metadata / extracted text"];
+Teacher -> P2 [label="List / view documents request"];
+Teacher -> P2 [label="Document deletion request"];
+ P2 -> Student [label="Upload / validation / extraction status"];
+P2 -> Student [label="Permitted document list / content"];
+P2 -> Student [label="Deletion result"];
+ P2 -> Teacher [label="Upload / validation / extraction status"];
+P2 -> Teacher [label="Permitted document list / content"];
+P2 -> Teacher [label="Deletion result"];
+ P2 -> D2 [label="File reference / metadata / extracted text / processed content / soft-delete status"];
  D2 -> P2 [label="Stored document / processed content"];
  P2 -> D1 [label="Ownership / permission lookup"];
  D1 -> P2 [label="Role / access permissions"];
@@ -70,3 +78,4 @@ digraph NoteAI_DFD0 {
  {rank=same; P1; P2; P3; P4; P5; P6}
  {rank=same; D1; D2; D3; D4; D5}
 }
+

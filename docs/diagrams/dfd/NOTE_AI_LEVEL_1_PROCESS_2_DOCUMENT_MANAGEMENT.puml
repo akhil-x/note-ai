@@ -1,0 +1,74 @@
+@startuml NOTE_AI_LEVEL_1_PROCESS_2_DOCUMENT_MANAGEMENT
+ title NOTE AI | LEVEL 1 DATA FLOW DIAGRAM\nProcess 2.0 - Document Management & Text Extraction
+ left to right direction
+ skinparam shadowing false
+ skinparam defaultFontName Arial
+ skinparam defaultFontSize 12
+ skinparam ArrowColor #475569
+ skinparam ArrowFontColor #334155
+ skinparam ArrowFontSize 10
+ skinparam rectangle {
+   BackgroundColor #DBEAFE
+   BorderColor #334155
+   RoundCorner 18
+   FontColor #0F172A
+ }
+ skinparam actor {
+   BackgroundColor #E0F2FE
+   BorderColor #334155
+   FontColor #0F172A
+ }
+ skinparam database {
+   BackgroundColor #FEF3C7
+   BorderColor #334155
+   FontColor #0F172A
+ }
+
+ actor Student
+ actor Teacher
+ database "D1\nUser Accounts & Roles" as D1
+ database "D2\nDocuments & Processed Content" as D2
+
+ rectangle "2.1\nReceive Document Upload" as P21
+ rectangle "2.2\nValidate Document & Permissions" as P22
+ rectangle "2.3\nStore Document & Metadata" as P23
+ rectangle "2.4\nExtract Document Text" as P24
+ rectangle "2.5\nProcess & Prepare Content" as P25
+ rectangle "2.6\nRetrieve & Manage Documents" as P26
+ rectangle "2.7\nDelete Document\n(Soft Delete)" as P27
+
+ Student --> P21 : Study document upload
+ Teacher --> P21 : Teaching material upload
+ P21 --> P22 : Upload request / selected file
+ P22 --> P23 : Validated file and owner context
+ P22 --> Student : Validation / permission error
+ P22 --> Teacher : Validation / permission error
+ P23 --> D2 : File reference / metadata
+ D2 --> P24 : Stored document / file reference
+ P24 --> D2 : Extracted readable text
+ P24 --> P25 : Extracted text
+ P25 --> D2 : Processed content
+ P25 --> Student : Upload / validation / extraction status
+ P25 --> Teacher : Upload / validation / extraction status
+
+ P22 --> D1 : Ownership / permission lookup
+ D1 --> P22 : Role / access permissions
+ P26 --> D1 : Ownership / permission lookup
+ D1 --> P26 : Role / access permissions
+ P27 --> D1 : Ownership / permission lookup
+ D1 --> P27 : Role / access permissions
+
+ Student --> P26 : List / view documents request
+ Teacher --> P26 : List / view documents request
+ P26 --> D2 : Document / content query
+ D2 --> P26 : Stored document / processed content
+ P26 --> Student : Permitted document list / content
+ P26 --> Teacher : Permitted document list / content
+
+ Student --> P27 : Document deletion request
+ Teacher --> P27 : Document deletion request
+ D2 --> P27 : Document record / retention status
+ P27 --> D2 : Soft-delete status update
+ P27 --> Student : Deletion result
+ P27 --> Teacher : Deletion result
+@enduml

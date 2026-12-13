@@ -69,6 +69,12 @@ All notable project changes will be recorded here.
 - Decomposed Process 1.0 into seven subprocesses.
 - Added the Process 1.0 PlantUML, DOT and SVG files.
 
+- Created the initial Level 1 DFD for Process 2.0 — Document Management and Text Extraction.
+- Decomposed Process 2.0 into seven subprocesses covering upload, validation, storage, extraction, content preparation, retrieval, and soft deletion.
+- Updated Level 0 document-management flows to include document listing, viewing, and deletion.
+- Added the Process 2.0 PlantUML, Graphviz DOT, SVG, and PNG files.
+- Regenerated the updated Level 0 and Process 2.0 SVG and PNG diagrams.
+
 ### Changed
 - Updated Level 0 authentication flows to include logout and profile management.
 - Updated the Phase 1 system analysis and modelling task tracker.
@@ -86,6 +92,10 @@ All notable project changes will be recorded here.
 - Checked the presence of all six DFD files.
 - Verified key actors, data stores and authentication flows.
 - Validated both SVG files as XML.
+- Verified all eight Level 0 and Level 1 Process 2.0 files exist and have non-zero file sizes.
+- Reviewed the rendered Level 0 and Process 2.0 diagrams for readability.
+- Verified all seven Process 2.0 subprocesses and their main data flows.
+- Checked consistency of upload, validation and extraction status flows between diagram levels.
 
 ### Status
 - Initial use-case diagram completed as a draft.
@@ -95,6 +105,8 @@ All notable project changes will be recorded here.
 - Supervisor review and approval are pending.
 - Level 0 DFD and Process 1.0 Level 1 DFD are initial drafts.
 - Remaining Level 1 DFDs and supervisor approval are pending.
+- Level 1 Process 2.0 DFD completed as an initial draft.
+- Level 1 DFDs for Processes 3.0–6.0 remain pending.
 
 ## [0.5.0] — Planned
 - Core frontend, backend, and database implementation.

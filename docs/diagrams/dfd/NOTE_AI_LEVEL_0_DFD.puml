@@ -36,14 +36,24 @@ P1 --> Admin : Authentication result / access status\nLogout confirmation / acco
 P1 --> D1 : Account and role records / permitted profile updates
 D1 --> P1 : Account / credential data / profile and permission data
 
-Student --> P2 : Study document upload / request
-Teacher --> P2 : Teaching material upload / request
-P2 --> Student : Upload / extraction status
-P2 --> Teacher : Upload / extraction status
-P2 --> D2 : File reference, metadata, extracted text
+Student --> P2 : Study document upload
+Teacher --> P2 : Teaching material upload
+Student --> P2 : List / view documents request
+Teacher --> P2 : List / view documents request
+Student --> P2 : Document deletion request
+Teacher --> P2 : Document deletion request
+
+P2 --> Student : Upload / validation / extraction status
+P2 --> Teacher : Upload / validation / extraction status
+P2 --> Student : Permitted document list / content
+P2 --> Teacher : Permitted document list / content
+P2 --> Student : Deletion result
+P2 --> Teacher : Deletion result
+
+P2 --> D2 : File reference / metadata / extracted text / processed content / soft-delete status
 D2 --> P2 : Stored document / processed content
 P2 --> D1 : Ownership / permission lookup
-D1 --> P2 : User role / access permissions
+D1 --> P2 : Role / access permissions
 
 Student --> P3 : Learning / document Q&A request
 Teacher --> P3 : Learning-material / Q&A request

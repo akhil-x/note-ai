@@ -84,6 +84,12 @@ Legend:
 - [x] Create initial Context Diagram.
 - [x] Create initial Level 0 Data Flow Diagram.
 - [~] Create Level 1 Data Flow Diagrams.
+  - [x] Process 1.0 — Authentication and User Management.
+  - [x] Process 2.0 — Document Management and Text Extraction.
+  - [ ] Process 3.0 — AI Learning Assistance and Document Q&A.
+  - [ ] Process 4.0 — Assessment Management and Submission.
+  - [ ] Process 5.0 — AI Evaluation and Teacher Review.
+  - [ ] Process 6.0 — Results and Performance Reporting.
 - [ ] Create UML diagrams.
 - [ ] Define and validate major system workflows.
 

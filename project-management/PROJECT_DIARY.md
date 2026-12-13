@@ -241,3 +241,49 @@ This document records actual project activities, decisions, challenges, and prog
 - Review the DFD diagrams for logical correctness and visual clarity.
 - Create Level 1 DFDs for the remaining major processes.
 - Continue system architecture and database design.
+
+---
+
+## Entry 008 — 13 December 2026
+
+### Work Completed
+- Reviewed the Document Management requirements in the SRS draft.
+- Expanded the Level 0 DFD to include document listing, viewing and deletion flows.
+- Updated the Level 0 DFD data flows to represent processed content and soft-deletion status.
+- Created the Level 1 DFD for Process 2.0 — Document Management and Text Extraction.
+- Decomposed Process 2.0 into seven subprocesses:
+  - 2.1 Receive Document Upload.
+  - 2.2 Validate Document and Permissions.
+  - 2.3 Store Document and Metadata.
+  - 2.4 Extract Document Text.
+  - 2.5 Process and Prepare Content.
+  - 2.6 Retrieve and Manage Documents.
+  - 2.7 Delete Document (Soft Delete).
+- Included ownership and permission checks using D1 — User Accounts and Roles.
+- Represented document storage, extracted text, processed content and soft-deletion status using D2 — Documents and Processed Content.
+- Updated the PlantUML and Graphviz DOT source files for both diagram levels.
+- Generated the SVG and PNG versions using Graphviz.
+
+### Validation
+- Verified that all eight Level 0 and Level 1 Process 2.0 files exist and have non-zero file sizes.
+- Reviewed the rendered Level 0 and Level 1 Process 2.0 diagrams.
+- Verified the seven subprocesses and their main data flows.
+- Checked that upload, validation and extraction status terminology is consistent between diagram levels.
+- Confirmed that document listing, viewing and soft-deletion flows are represented.
+- Confirmed that the diagrams remain based on the current SRS draft.
+
+### Decisions
+- Represented document deletion as soft deletion.
+- Kept permanent deletion and retention-period rules as outstanding design decisions.
+- Kept OCR and scanned-document processing outside the current diagram scope.
+
+### Current Status
+- Level 0 DFD updated as an initial draft.
+- Level 1 Process 1.0 DFD completed as an initial draft.
+- Level 1 Process 2.0 DFD completed as an initial draft.
+- All three remain subject to supervisor review and approval.
+
+### Next Activities
+- Create Level 1 DFDs for the remaining major processes.
+- Continue system architecture and database design.
+- Review the diagrams against the SRS and supervisor feedback.

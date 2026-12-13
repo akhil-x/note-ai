@@ -1,0 +1,97 @@
+digraph NoteAI_Level1_Process2 {
+  graph [
+    label="NOTE AI | LEVEL 1 DATA FLOW DIAGRAM\nProcess 2.0 - Document Management & Text Extraction\n\n",
+    labelloc="t", labeljust="c", fontsize=20, fontname="Arial",
+    rankdir=LR, splines=polyline, nodesep=0.55, ranksep=1.15,
+    pad=0.35, bgcolor="white", outputorder="edgesfirst", newrank=true,
+    compound=true
+  ];
+
+  node [fontname="Arial", fontsize=10.5, style="filled,rounded",
+        penwidth=1.4, color="#334155", fontcolor="#0F172A",
+        margin="0.16,0.11"];
+  edge [fontname="Arial", fontsize=8.7, color="#475569",
+        fontcolor="#334155", penwidth=1.0, arrowsize=0.72];
+
+  // External entities
+  subgraph cluster_entities {
+    label="EXTERNAL ENTITIES"; fontsize=10; fontname="Arial";
+    fontcolor="#64748B"; style="dashed"; color="#CBD5E1"; margin=16;
+    Student [label="STUDENT", shape=box, fillcolor="#E0F2FE", width=1.35];
+    Teacher [label="TEACHER", shape=box, fillcolor="#E0F2FE", width=1.35];
+    { rank=same; Student; Teacher; }
+    Student -> Teacher [style=invis, weight=20];
+  }
+
+  // Level 1 subprocesses
+  subgraph cluster_processes {
+    label="PROCESS 2.0 - DOCUMENT MANAGEMENT & TEXT EXTRACTION";
+    fontsize=10; fontname="Arial"; fontcolor="#64748B";
+    style="rounded,dashed"; color="#CBD5E1"; margin=18;
+
+    P21 [label="2.1\nRECEIVE DOCUMENT UPLOAD", shape=ellipse, fillcolor="#DBEAFE", width=2.15];
+    P22 [label="2.2\nVALIDATE DOCUMENT\n& PERMISSIONS", shape=ellipse, fillcolor="#DBEAFE", width=2.15];
+    P23 [label="2.3\nSTORE DOCUMENT\n& METADATA", shape=ellipse, fillcolor="#DBEAFE", width=2.15];
+    P24 [label="2.4\nEXTRACT DOCUMENT TEXT", shape=ellipse, fillcolor="#DBEAFE", width=2.15];
+    P25 [label="2.5\nPROCESS & PREPARE CONTENT", shape=ellipse, fillcolor="#DBEAFE", width=2.15];
+    P26 [label="2.6\nRETRIEVE & MANAGE DOCUMENTS", shape=ellipse, fillcolor="#DBEAFE", width=2.15];
+    P27 [label="2.7\nDELETE DOCUMENT\n(SOFT DELETE)", shape=ellipse, fillcolor="#DBEAFE", width=2.15];
+
+    { rank=same; P21; P22; P23; P24; P25; }
+    { rank=same; P26; P27; }
+    P21 -> P22 [style=invis, weight=15];
+    P22 -> P23 [style=invis, weight=15];
+    P23 -> P24 [style=invis, weight=15];
+    P24 -> P25 [style=invis, weight=15];
+    P26 -> P27 [style=invis, weight=12];
+  }
+
+  // Data stores
+  subgraph cluster_stores {
+    label="DATA STORES"; fontsize=10; fontname="Arial";
+    fontcolor="#64748B"; style="dashed"; color="#CBD5E1"; margin=16;
+    D1 [label="D1\nUSER ACCOUNTS\n& ROLES", shape=cylinder, fillcolor="#FEF3C7", width=1.75];
+    D2 [label="D2\nDOCUMENTS &\nPROCESSED CONTENT", shape=cylinder, fillcolor="#FEF3C7", width=2.0];
+    { rank=same; D1; D2; }
+    D1 -> D2 [style=invis, weight=10];
+  }
+
+  // Upload flow: balanced with Level 0
+  Student -> P21 [label="Study document upload"];
+  Teacher -> P21 [label="Teaching material upload"];
+  P21 -> P22 [label="Upload request / selected file"];
+  P22 -> P23 [label="Validated file and owner context"];
+  P22 -> Student [label="Validation / permission error"];
+  P22 -> Teacher [label="Validation / permission error"];
+  P23 -> D2 [label="File reference / metadata"];
+  D2 -> P24 [label="Stored document / file reference"];
+  P24 -> D2 [label="Extracted readable text"];
+  P24 -> P25 [label="Extracted text"];
+  P25 -> D2 [label="Processed content"];
+  P25 -> Student [label="Upload / validation / extraction status"];
+  P25 -> Teacher [label="Upload / validation / extraction status"];
+
+  // Permission lookups: ownership and role/access checks
+  P22 -> D1 [label="Ownership / permission lookup"];
+  D1 -> P22 [label="Role / access permissions"];
+  P26 -> D1 [label="Ownership / permission lookup"];
+  D1 -> P26 [label="Role / access permissions"];
+  P27 -> D1 [label="Ownership / permission lookup"];
+  D1 -> P27 [label="Role / access permissions"];
+
+  // Listing and viewing permitted documents
+  Student -> P26 [label="List / view documents request"];
+  Teacher -> P26 [label="List / view documents request"];
+  P26 -> D2 [label="Document / content query"];
+  D2 -> P26 [label="Stored document / processed content"];
+  P26 -> Student [label="Permitted document list / content"];
+  P26 -> Teacher [label="Permitted document list / content"];
+
+  // Retention-aware soft deletion
+  Student -> P27 [label="Document deletion request"];
+  Teacher -> P27 [label="Document deletion request"];
+  D2 -> P27 [label="Document record / retention status"];
+  P27 -> D2 [label="Soft-delete status update"];
+  P27 -> Student [label="Deletion result"];
+  P27 -> Teacher [label="Deletion result"];
+}
