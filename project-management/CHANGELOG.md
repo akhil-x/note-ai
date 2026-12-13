@@ -62,6 +62,16 @@ All notable project changes will be recorded here.
 - Represented Student, Teacher, and Admin as external entities.
 - Documented major data flows for authentication, document processing, learning assistance, assessment, evaluation, and reporting.
 - Added the PlantUML source, Graphviz DOT source, and SVG diagram under `docs/diagrams/dfd/`.
+- Created the initial Level 0 Data Flow Diagram.
+- Identified six major system processes and five logical data stores.
+- Added the Level 0 PlantUML, DOT and SVG files.
+- Created the initial Level 1 DFD for Process 1.0 — Authentication and User Management.
+- Decomposed Process 1.0 into seven subprocesses.
+- Added the Process 1.0 PlantUML, DOT and SVG files.
+
+### Changed
+- Updated Level 0 authentication flows to include logout and profile management.
+- Updated the Phase 1 system analysis and modelling task tracker.
 
 ### Verification
 - Checked all 16 use cases and actor associations.
@@ -73,6 +83,9 @@ All notable project changes will be recorded here.
 - Verified the AI estimate and teacher-review documentation.
 - Passed the SVG XML structure validation.
 - Corrected and passed the PowerShell data-store validation check.
+- Checked the presence of all six DFD files.
+- Verified key actors, data stores and authentication flows.
+- Validated both SVG files as XML.
 
 ### Status
 - Initial use-case diagram completed as a draft.
@@ -80,6 +93,8 @@ All notable project changes will be recorded here.
 - Initial Level 0 Data Flow Diagram completed and structurally validated as a draft.
 - Level 1 Data Flow Diagrams, additional UML diagrams, system architecture, database design, and API/UI design remain pending.
 - Supervisor review and approval are pending.
+- Level 0 DFD and Process 1.0 Level 1 DFD are initial drafts.
+- Remaining Level 1 DFDs and supervisor approval are pending.
 
 ## [0.5.0] — Planned
 - Core frontend, backend, and database implementation.

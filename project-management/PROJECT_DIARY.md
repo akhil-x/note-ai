@@ -208,3 +208,36 @@ This document records actual project activities, decisions, challenges, and prog
 - Prepare the system architecture diagram.
 - Design the ER diagram and MongoDB collections.
 - Continue API and frontend design documentation.
+
+---
+
+## Entry 007 — 12–13 December 2026
+
+### Work Completed
+- Created the initial Level 0 Data Flow Diagram for Note AI.
+- Identified six major system processes and five logical data stores.
+- Represented Student, Teacher and Admin as external entities.
+- Created the Level 1 DFD for Process 1.0 — Authentication and User Management.
+- Decomposed Process 1.0 into seven subprocesses.
+- Updated the Level 0 DFD to include logout and profile-management flows for consistency with Level 1.
+- Saved PlantUML, Graphviz DOT and SVG files under `docs/diagrams/dfd/`.
+
+### Validation
+- Verified the presence of all six DFD files.
+- Checked the three external actors and D1 data store references.
+- Checked logout and profile-management flows in both diagram levels.
+- Verified PlantUML source boundaries.
+- Successfully validated both SVG files as XML.
+- Successfully regenerated the Process 1.0 DFD PNG using Graphviz 16.1.3.
+- Reviewed the rendered diagram for layout and readability.
+
+### Current Status
+- Level 0 DFD completed as an initial draft.
+- Process 1.0 Level 1 DFD completed as an initial draft.
+- Remaining Level 1 DFD processes are pending.
+- Diagrams remain subject to supervisor review and approval.
+
+### Next Activities
+- Review the DFD diagrams for logical correctness and visual clarity.
+- Create Level 1 DFDs for the remaining major processes.
+- Continue system architecture and database design.

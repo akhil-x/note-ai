@@ -1,4 +1,3 @@
-
 digraph NoteAI_DFD0 {
  graph [rankdir=LR, splines=spline, overlap=false, nodesep=0.65, ranksep=1.0, pad=0.35, bgcolor="white",
         fontname="Arial", label="NOTE AI - LEVEL 0 DATA FLOW DIAGRAM", labelloc="t", fontsize=24, fontcolor="#0f172a"];
@@ -19,14 +18,14 @@ digraph NoteAI_DFD0 {
  D4 [shape=cylinder, style=filled, fillcolor="#fef3c7", label="D4\nAssessments, Questions\n& Rubrics"];
  D5 [shape=cylinder, style=filled, fillcolor="#fef3c7", label="D5\nSubmissions &\nEvaluations"];
 
- Student -> P1 [label="Registration / login"];
- Teacher -> P1 [label="Registration / login"];
- Admin -> P1 [label="Login / account actions"];
- P1 -> Student [label="Authentication / role"];
- P1 -> Teacher [label="Authentication / role"];
- P1 -> Admin [label="Access status"];
- P1 -> D1 [label="Account / role records"];
- D1 -> P1 [label="Account / credential data"];
+ Student -> P1 [label="Registration / login credentials\nLogout / profile view-update request"];
+ Teacher -> P1 [label="Registration / login credentials\nLogout / profile view-update request"];
+ Admin -> P1 [label="Login / account actions / logout"];
+ P1 -> Student [label="Authentication / role\nLogout confirmation / profile result"];
+ P1 -> Teacher [label="Authentication / role\nLogout confirmation / profile result"];
+ P1 -> Admin [label="Access status / logout confirmation\nAccount action result"];
+ P1 -> D1 [label="Account / role records\nPermitted profile updates"];
+ D1 -> P1 [label="Account / credential data\nProfile / permission data"];
 
  Student -> P2 [label="Study document upload"];
  Teacher -> P2 [label="Teaching material upload"];
@@ -58,7 +57,7 @@ digraph NoteAI_DFD0 {
  P5 -> D5 [label="AI estimate / feedback"];
  P5 -> Teacher [label="Submission / estimate / feedback"];
  Teacher -> P5 [label="Review / adjusted marks"];
- P5 -> D5 [label="Final marks / review status"];
+ P5 -> D5 [label="Teacher-finalised marks / review status"];
 
  Student -> P6 [label="Released-results request"];
  Teacher -> P6 [label="Performance-report request"];

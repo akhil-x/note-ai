@@ -1,0 +1,169 @@
+
+@startuml
+title Note AI - Level 1 DFD: Process 1.0 Authentication and User Management
+
+left to right direction
+
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam ArrowColor #475569
+skinparam ArrowThickness 1.2
+
+skinparam rectangle {
+  BackgroundColor #E0F2FE
+  BorderColor #0369A1
+  FontColor #0F172A
+}
+
+skinparam usecase {
+  BackgroundColor #DBEAFE
+  BorderColor #1D4ED8
+  FontColor #0F172A
+}
+
+skinparam database {
+  BackgroundColor #FEF3C7
+  BorderColor #A16207
+  FontColor #0F172A
+}
+
+' ==========================================
+' EXTERNAL ENTITIES
+' ==========================================
+
+rectangle "STUDENT" as Student
+rectangle "TEACHER" as Teacher
+rectangle "ADMIN" as Admin
+
+' ==========================================
+' PROCESSES
+' ==========================================
+
+usecase "1.1\nRegister User Account" as P11
+usecase "1.2\nValidate Login Credentials" as P12
+usecase "1.3\nAuthenticate User & Identify Role" as P13
+usecase "1.4\nValidate Role Permissions" as P14
+usecase "1.5\nManage User Session & Logout" as P15
+usecase "1.6\nManage User Profile" as P16
+usecase "1.7\nManage User Accounts" as P17
+
+' ==========================================
+' DATA STORE
+' ==========================================
+
+database "D1\nUser Accounts & Roles" as D1
+
+' ==========================================
+' 1.1 USER REGISTRATION FLOWS
+' Student and Teacher only
+' ==========================================
+
+Student --> P11 : Registration details
+Teacher --> P11 : Registration details
+
+P11 --> Student : Registration outcome
+P11 --> Teacher : Registration outcome
+
+P11 --> D1 : New account record
+D1 --> P11 : Existing account / identifier data
+
+' ==========================================
+' 1.2 LOGIN CREDENTIAL VALIDATION FLOWS
+' All three roles
+' ==========================================
+
+Student --> P12 : Login credentials
+Teacher --> P12 : Login credentials
+Admin --> P12 : Login credentials
+
+P12 --> D1 : Account lookup request
+D1 --> P12 : Account / credential data / status
+
+P12 --> P13 : Validated account identity
+
+P12 --> Student : Login validation failure
+P12 --> Teacher : Login validation failure
+P12 --> Admin : Login validation failure
+
+' ==========================================
+' 1.3 AUTHENTICATION AND ROLE IDENTIFICATION
+' ==========================================
+
+P13 --> D1 : Role and account-status lookup
+D1 --> P13 : Authorised role / account status
+
+P13 --> P15 : Authenticated identity / role
+P13 --> P14 : Identity / role claims
+
+' ==========================================
+' 1.4 ROLE PERMISSION VALIDATION
+' ==========================================
+
+P14 --> D1 : Permission lookup
+D1 --> P14 : Role permissions
+
+P14 --> Student : Access decision
+P14 --> Teacher : Access decision
+P14 --> Admin : Access decision
+
+' ==========================================
+' 1.5 SESSION MANAGEMENT AND LOGOUT
+' All three roles
+' ==========================================
+
+Student --> P15 : Logout request
+Teacher --> P15 : Logout request
+Admin --> P15 : Logout request
+
+P15 --> Student : Logout confirmation
+P15 --> Teacher : Logout confirmation
+P15 --> Admin : Logout confirmation
+
+' ==========================================
+' 1.6 USER PROFILE MANAGEMENT
+' Student and Teacher only
+' ==========================================
+
+Student --> P16 : Profile view / update request
+Teacher --> P16 : Profile view / update request
+
+P16 --> D1 : Profile lookup / permitted updates
+D1 --> P16 : Profile information
+
+P16 --> Student : Profile details / update status
+P16 --> Teacher : Profile details / update status
+
+' ==========================================
+' 1.7 ADMINISTRATIVE ACCOUNT MANAGEMENT
+' Admin only
+' ==========================================
+
+Admin --> P17 : Account actions
+
+P17 --> D1 : Account status / role changes
+D1 --> P17 : Account records / current roles
+
+P17 --> Admin : Account action result / access status
+
+' ==========================================
+' PROCESS NOTES
+' ==========================================
+
+note bottom of P13
+Only permitted accounts are authenticated.
+Invalid credentials or disabled accounts
+result in denied access.
+end note
+
+note bottom of P14
+Role permissions are checked before
+protected operations are allowed.
+end note
+
+note bottom of P17
+Admin operations require authorised
+administrative access and validation.
+end note
+
+@enduml

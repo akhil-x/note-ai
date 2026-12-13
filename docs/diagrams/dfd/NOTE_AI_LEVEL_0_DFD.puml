@@ -27,14 +27,14 @@ database "D3\nGenerated Learning Materials" as D3
 database "D4\nAssessments, Questions & Rubrics" as D4
 database "D5\nSubmissions & Evaluations" as D5
 
-Student --> P1 : Registration / login credentials
-Teacher --> P1 : Registration / login credentials
-Admin --> P1 : Login credentials / account actions
-P1 --> Student : Authentication result / role
-P1 --> Teacher : Authentication result / role
-P1 --> Admin : Authentication result / access status
-P1 --> D1 : Account and role records
-D1 --> P1 : Account / credential data
+Student --> P1 : Registration / login credentials\nLogout request / profile view-update request
+Teacher --> P1 : Registration / login credentials\nLogout request / profile view-update request
+Admin --> P1 : Login credentials / account actions\nLogout request
+P1 --> Student : Authentication result / role\nLogout confirmation / profile details-update status
+P1 --> Teacher : Authentication result / role\nLogout confirmation / profile details-update status
+P1 --> Admin : Authentication result / access status\nLogout confirmation / account action result
+P1 --> D1 : Account and role records / permitted profile updates
+D1 --> P1 : Account / credential data / profile and permission data
 
 Student --> P2 : Study document upload / request
 Teacher --> P2 : Teaching material upload / request
