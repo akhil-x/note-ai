@@ -56,10 +56,12 @@ P2 --> D1 : Ownership / permission lookup
 D1 --> P2 : Role / access permissions
 
 Student --> P3 : Learning / document Q&A request
-Teacher --> P3 : Learning-material / Q&A request
+Teacher --> P3 : Learning / Q&A request
+P3 --> D1 : Ownership / permission lookup
+D1 --> P3 : Role / access permissions
 D2 --> P3 : Authorised text / relevant chunks
-P3 --> D3 : Summaries, concepts, practice questions
-D3 --> P3 : Previously generated learning material
+P3 --> D3 : Summaries / concepts / practice questions
+D3 --> P3 : Saved learning material
 P3 --> Student : Learning outputs / grounded answer
 P3 --> Teacher : Generated material / grounded answer
 

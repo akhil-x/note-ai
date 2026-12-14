@@ -1,0 +1,89 @@
+
+@startuml
+title LEVEL 1 DFD - PROCESS 3.0\nAI LEARNING ASSISTANCE & DOCUMENT Q&A
+
+left to right direction
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam ArrowColor #475569
+skinparam ArrowFontSize 9
+skinparam UsecaseBackgroundColor #dbeafe
+skinparam UsecaseBorderColor #64748b
+skinparam DatabaseBackgroundColor #fef3c7
+skinparam DatabaseBorderColor #a16207
+skinparam ActorBackgroundColor #dcfce7
+skinparam ActorBorderColor #64748b
+
+' External Entities
+actor STUDENT as Student
+actor TEACHER as Teacher
+
+' Data Stores
+database "D1\nUser Accounts\n& Roles" as D1
+database "D2\nDocuments &\nProcessed Content" as D2
+database "D3\nGenerated Learning\nMaterials" as D3
+
+' Subprocesses
+usecase "3.1\nReceive Learning\nRequest" as P31
+usecase "3.2\nValidate Request\n& Permissions" as P32
+usecase "3.3\nRetrieve Processed\nDocument Content" as P33
+usecase "3.4\nGenerate Document\nSummary" as P34
+usecase "3.5\nExtract Keywords\n& Concepts" as P35
+usecase "3.6\nGenerate Practice\nQuestions" as P36
+usecase "3.7\nRetrieve Relevant\nPassages" as P37
+usecase "3.8\nGenerate Document-\nGrounded Answer" as P38
+usecase "3.9\nStore & Deliver\nLearning Outputs" as P39
+
+' Learning Request
+Student --> P31 : Learning request / selected document /\noperation / question or parameters
+Teacher --> P31 : Learning request / selected document /\noperation / question or parameters
+
+P31 --> P32 : Request details / user identity /\nselected document
+
+' Request and Permission Validation
+P32 --> D1 : Ownership / permission lookup
+D1 --> P32 : Role / access permissions
+
+P32 --> P33 : Authorised learning request /\nselected document / operation parameters
+P32 --> P37 : Authorised Q&A request /\nselected document / user question
+P32 --> P39 : Validation / permission failure status
+
+' Processed Document Retrieval
+P33 --> D2 : Processed document / content query
+D2 --> P33 : Extracted text / processed content
+
+P33 --> P34 : Document text for summarisation
+P33 --> P35 : Document text for keyword / concept extraction
+P33 --> P36 : Document text for question generation
+P33 --> P39 : Missing / insufficient processed content
+
+' Summary Generation
+P34 --> P39 : Generated summary
+
+' Keyword and Concept Extraction
+P35 --> P39 : Extracted keywords / concepts
+
+' Practice Question Generation
+P36 --> P39 : MCQs / short-answer / long-answer questions /\noptions / expected answers where supported
+
+' Document-Grounded Question Answering
+P37 --> D2 : Relevant passage search request
+D2 --> P37 : Relevant authorised passages /\nsource references
+
+P37 --> P38 : Relevant passages / source references /\noriginal user question
+P37 --> P39 : No relevant passages found
+
+P38 --> P39 : Grounded answer / source references /\nuncertainty information where supported
+
+' Store and Deliver Learning Outputs
+P39 --> D3 : Generated summaries / concepts /\npractice questions / source document /\nrequesting user / AI-generated status
+
+D3 --> P39 : Saved learning material
+
+P39 --> Student : Learning outputs / grounded answer /\nsource references / status
+P39 --> Teacher : Generated material / grounded answer /\nsource references / status
+
+@enduml

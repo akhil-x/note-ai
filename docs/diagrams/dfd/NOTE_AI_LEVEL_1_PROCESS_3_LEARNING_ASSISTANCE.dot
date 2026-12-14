@@ -1,0 +1,234 @@
+
+digraph NOTE_AI_LEVEL_1_PROCESS_3 {
+    graph [
+        label="LEVEL 1 DFD - PROCESS 3.0\nAI LEARNING ASSISTANCE & DOCUMENT Q&A",
+        labelloc=t,
+        fontsize=20,
+        fontname="Arial",
+        rankdir=LR,
+        splines=polyline,
+        nodesep=0.65,
+        ranksep=1.0,
+        pad=0.35,
+        bgcolor="white"
+    ];
+
+    node [
+        fontname="Arial",
+        fontsize=11,
+        style=filled,
+        margin="0.20,0.14"
+    ];
+
+    edge [
+        fontname="Arial",
+        fontsize=9,
+        color="#475569",
+        arrowsize=0.8
+    ];
+
+    // External Entities
+    Student [
+        shape=box,
+        fillcolor="#dcfce7",
+        label="STUDENT"
+    ];
+
+    Teacher [
+        shape=box,
+        fillcolor="#dcfce7",
+        label="TEACHER"
+    ];
+
+    // Data Stores
+    D1 [
+        shape=cylinder,
+        fillcolor="#fef3c7",
+        label="D1\nUser Accounts\n& Roles"
+    ];
+
+    D2 [
+        shape=cylinder,
+        fillcolor="#fef3c7",
+        label="D2\nDocuments &\nProcessed Content"
+    ];
+
+    D3 [
+        shape=cylinder,
+        fillcolor="#fef3c7",
+        label="D3\nGenerated Learning\nMaterials"
+    ];
+
+    // Subprocesses
+    P31 [
+        shape=ellipse,
+        fillcolor="#dbeafe",
+        label="3.1\nReceive Learning\nRequest"
+    ];
+
+    P32 [
+        shape=ellipse,
+        fillcolor="#dbeafe",
+        label="3.2\nValidate Request\n& Permissions"
+    ];
+
+    P33 [
+        shape=ellipse,
+        fillcolor="#dbeafe",
+        label="3.3\nRetrieve Processed\nDocument Content"
+    ];
+
+    P34 [
+        shape=ellipse,
+        fillcolor="#dbeafe",
+        label="3.4\nGenerate Document\nSummary"
+    ];
+
+    P35 [
+        shape=ellipse,
+        fillcolor="#dbeafe",
+        label="3.5\nExtract Keywords\n& Concepts"
+    ];
+
+    P36 [
+        shape=ellipse,
+        fillcolor="#dbeafe",
+        label="3.6\nGenerate Practice\nQuestions"
+    ];
+
+    P37 [
+        shape=ellipse,
+        fillcolor="#dbeafe",
+        label="3.7\nRetrieve Relevant\nPassages"
+    ];
+
+    P38 [
+        shape=ellipse,
+        fillcolor="#dbeafe",
+        label="3.8\nGenerate Document-\nGrounded Answer"
+    ];
+
+    P39 [
+        shape=ellipse,
+        fillcolor="#dbeafe",
+        label="3.9\nStore & Deliver\nLearning Outputs"
+    ];
+
+    // Learning Request
+    Student -> P31 [
+        label="Learning request / selected document /\noperation / question or parameters"
+    ];
+
+    Teacher -> P31 [
+        label="Learning request / selected document /\noperation / question or parameters"
+    ];
+
+    P31 -> P32 [
+        label="Request details / user identity /\nselected document"
+    ];
+
+    // Request and Permission Validation
+    P32 -> D1 [
+        label="Ownership / permission lookup"
+    ];
+
+    D1 -> P32 [
+        label="Role / access permissions"
+    ];
+
+    P32 -> P33 [
+        label="Authorised learning request /\nselected document / operation parameters"
+    ];
+
+    P32 -> P37 [
+        label="Authorised Q&A request /\nselected document / user question"
+    ];
+
+    P32 -> P39 [
+        label="Validation / permission failure status"
+    ];
+
+    // Processed Document Retrieval
+    P33 -> D2 [
+        label="Processed document / content query"
+    ];
+
+    D2 -> P33 [
+        label="Extracted text / processed content"
+    ];
+
+    P33 -> P34 [
+        label="Document text for summarisation"
+    ];
+
+    P33 -> P35 [
+        label="Document text for keyword / concept extraction"
+    ];
+
+    P33 -> P36 [
+        label="Document text for question generation"
+    ];
+
+    P33 -> P39 [
+        label="Missing / insufficient processed content"
+    ];
+
+    // Summary Generation
+    P34 -> P39 [
+        label="Generated summary"
+    ];
+
+    // Keyword and Concept Extraction
+    P35 -> P39 [
+        label="Extracted keywords / concepts"
+    ];
+
+    // Practice Question Generation
+    P36 -> P39 [
+        label="MCQs / short-answer / long-answer questions /\noptions / expected answers where supported"
+    ];
+
+    // Document-Grounded Question Answering
+    P37 -> D2 [
+        label="Relevant passage search request"
+    ];
+
+    D2 -> P37 [
+        label="Relevant authorised passages /\nsource references"
+    ];
+
+    P37 -> P38 [
+        label="Relevant passages / source references /\noriginal user question"
+    ];
+
+    P37 -> P39 [
+        label="No relevant passages found"
+    ];
+
+    P38 -> P39 [
+        label="Grounded answer / source references /\nuncertainty information where supported"
+    ];
+
+    // Store and Deliver Learning Outputs
+    P39 -> D3 [
+        label="Generated summaries / concepts /\npractice questions / source document /\nrequesting user / AI-generated status"
+    ];
+
+    D3 -> P39 [
+        label="Saved learning material"
+    ];
+
+    P39 -> Student [
+        label="Learning outputs / grounded answer /\nsource references / status"
+    ];
+
+    P39 -> Teacher [
+        label="Generated material / grounded answer /\nsource references / status"
+    ];
+
+    // Layout Guidance
+    { rank=same; Student; Teacher; }
+    { rank=same; D1; }
+    { rank=same; D2; }
+    { rank=same; D3; }
+}

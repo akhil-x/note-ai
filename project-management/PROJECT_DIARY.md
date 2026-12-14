@@ -287,3 +287,61 @@ This document records actual project activities, decisions, challenges, and prog
 - Create Level 1 DFDs for the remaining major processes.
 - Continue system architecture and database design.
 - Review the diagrams against the SRS and supervisor feedback.
+
+---
+
+## Entry 009 — 14 December 2026
+
+### Work Completed
+- Reviewed the Learning Assistance and Document-Grounded Question Answering requirements in the Note AI SRS draft.
+- Updated the Level 0 DFD to include explicit ownership and permission lookup flows between Process 3.0 and D1 — User Accounts and Roles.
+- Updated the corresponding PlantUML and Graphviz DOT sources for Level 0.
+- Regenerated and reviewed the Level 0 SVG and PNG diagrams.
+- Created the Level 1 DFD for Process 3.0 — AI Learning Assistance and Document Q&A.
+- Decomposed Process 3.0 into nine subprocesses:
+  - 3.1 Receive Learning Request.
+  - 3.2 Validate Request and Permissions.
+  - 3.3 Retrieve Processed Document Content.
+  - 3.4 Generate Document Summary.
+  - 3.5 Extract Keywords and Concepts.
+  - 3.6 Generate Practice Questions.
+  - 3.7 Retrieve Relevant Passages.
+  - 3.8 Generate Document-Grounded Answer.
+  - 3.9 Store and Deliver Learning Outputs.
+- Included permission validation using D1 before authorised document retrieval.
+- Represented processed document content and relevant passage retrieval using D2 — Documents and Processed Content.
+- Represented storage of generated summaries, concepts and practice questions using D3 — Generated Learning Materials.
+- Included document-grounded question answering, source references, insufficient-content handling and permission-failure responses.
+- Prepared matching PlantUML and Graphviz DOT source files for Level 1 Process 3.0.
+- Generated the SVG and PNG diagrams using Graphviz.
+- Reviewed the rendered Level 0 and Level 1 Process 3.0 diagrams.
+
+### Validation
+- Verified all nine Process 3.0 subprocesses.
+- Verified Student and Teacher as external entities.
+- Verified D1, D2 and D3 data-store references.
+- Compared the PlantUML and DOT sources for consistency.
+- Checked permission-validation, document-retrieval, learning-generation and Q&A data flows.
+- Confirmed that the four Level 1 Process 3.0 files were generated and have non-zero file sizes.
+- Reviewed the final rendered PNG for diagram structure and readability.
+
+### Decisions
+- Retained nine subprocesses for Process 3.0.
+- Required permission validation before authorised document retrieval.
+- Kept the embedding model, retrieval method, vector store and language model as open technical decisions.
+- Did not introduce a separate vector database as a confirmed data store.
+- Kept generated learning materials identified as AI-generated.
+- Retained the SRS and DFD diagrams as drafts pending supervisor review and approval.
+
+### Current Status
+- Level 0 DFD updated with Process 3.0 permission flows.
+- Level 1 Process 1.0 — Authentication and User Management completed as an initial draft.
+- Level 1 Process 2.0 — Document Management and Text Extraction completed as an initial draft.
+- Level 1 Process 3.0 — AI Learning Assistance and Document Q&A completed as an initial draft.
+- All diagrams remain subject to supervisor review and approval.
+
+### Next Activities
+- Create the Level 1 DFD for Process 4.0 — Assessment Management and Submission.
+- Continue the remaining Level 1 DFDs.
+- Continue system architecture and database design.
+- Review all DFDs against the SRS and supervisor feedback.

@@ -48,6 +48,7 @@ All notable project changes will be recorded here.
 ## [0.4.0] - In Progress
 
 ### Added
+
 - Created the initial use-case diagram for Note AI.
 - Represented three system actors: Student, Teacher, and Admin.
 - Included all 16 use cases identified in the SRS.
@@ -57,56 +58,54 @@ All notable project changes will be recorded here.
 - Defined the main input and output data flows between the actors and Note AI.
 - Established the Note AI system boundary.
 - Added the PlantUML source and SVG diagram under `docs/diagrams/context/`.
-- Created the initial Level 0 Data Flow Diagram for Note AI.
-- Identified six major system processes and five logical data stores.
-- Represented Student, Teacher, and Admin as external entities.
-- Documented major data flows for authentication, document processing, learning assistance, assessment, evaluation, and reporting.
-- Added the PlantUML source, Graphviz DOT source, and SVG diagram under `docs/diagrams/dfd/`.
-- Created the initial Level 0 Data Flow Diagram.
-- Identified six major system processes and five logical data stores.
-- Added the Level 0 PlantUML, DOT and SVG files.
-- Created the initial Level 1 DFD for Process 1.0 — Authentication and User Management.
+- Created the initial Level 0 Data Flow Diagram with six major system processes and five logical data stores.
+- Documented major data flows for authentication, document management, learning assistance, assessment, evaluation, and reporting.
+- Added the Level 0 PlantUML, Graphviz DOT, SVG, and PNG files under `docs/diagrams/dfd/`.
+- Created the Level 1 DFD for Process 1.0 — Authentication and User Management.
 - Decomposed Process 1.0 into seven subprocesses.
-- Added the Process 1.0 PlantUML, DOT and SVG files.
-
-- Created the initial Level 1 DFD for Process 2.0 — Document Management and Text Extraction.
+- Added the Process 1.0 PlantUML, Graphviz DOT, SVG, and PNG files.
+- Created the Level 1 DFD for Process 2.0 — Document Management and Text Extraction.
 - Decomposed Process 2.0 into seven subprocesses covering upload, validation, storage, extraction, content preparation, retrieval, and soft deletion.
 - Updated Level 0 document-management flows to include document listing, viewing, and deletion.
 - Added the Process 2.0 PlantUML, Graphviz DOT, SVG, and PNG files.
-- Regenerated the updated Level 0 and Process 2.0 SVG and PNG diagrams.
+- Created the Level 1 DFD for Process 3.0 — AI Learning Assistance and Document Q&A.
+- Decomposed Process 3.0 into nine subprocesses covering request validation, document retrieval, summary generation, keyword and concept extraction, practice-question generation, document-grounded Q&A, and output delivery.
+- Updated Level 0 to include explicit ownership and permission lookup flows for Process 3.0.
+- Added the Process 3.0 PlantUML, Graphviz DOT, SVG, and PNG files.
 
 ### Changed
+
 - Updated Level 0 authentication flows to include logout and profile management.
+- Updated Level 0 document-management flows to maintain consistency with Process 2.0.
+- Updated Level 0 learning-assistance flows to include permission validation for Process 3.0.
+- Updated `PROJECT_DIARY.md` with system modelling activities and decisions.
 - Updated the Phase 1 system analysis and modelling task tracker.
 
 ### Verification
+
 - Checked all 16 use cases and actor associations.
 - Reviewed the include relationships in the assessment submission workflow.
 - Verified the three external entities and their data flows in the Context Diagram.
-- Passed all 10 Context Diagram source-content checks.
-- Validated the Context Diagram SVG XML structure.
-- Verified all three external entities, six processes, and five data stores.
-- Verified the AI estimate and teacher-review documentation.
-- Passed the SVG XML structure validation.
-- Corrected and passed the PowerShell data-store validation check.
-- Checked the presence of all six DFD files.
-- Verified key actors, data stores and authentication flows.
-- Validated both SVG files as XML.
-- Verified all eight Level 0 and Level 1 Process 2.0 files exist and have non-zero file sizes.
-- Reviewed the rendered Level 0 and Process 2.0 diagrams for readability.
-- Verified all seven Process 2.0 subprocesses and their main data flows.
-- Checked consistency of upload, validation and extraction status flows between diagram levels.
+- Passed the Context Diagram source-content checks and SVG XML validation.
+- Verified all six major processes and five logical data stores in the Level 0 DFD.
+- Checked authentication, logout, profile-management, and permission flows.
+- Verified all seven subprocesses and main data flows in Process 1.0.
+- Verified all seven subprocesses and main data flows in Process 2.0.
+- Checked consistency of upload, validation, and extraction status flows between diagram levels.
+- Verified all nine subprocesses and their main data flows in Process 3.0.
+- Compared the Process 3.0 DOT and PlantUML sources for consistency.
+- Reviewed the rendered Level 0 and Level 1 diagrams for Processes 1.0, 2.0, and 3.0.
+- Confirmed the generated diagram files have non-zero file sizes.
 
 ### Status
+
 - Initial use-case diagram completed as a draft.
 - Initial Context Diagram completed as a draft.
-- Initial Level 0 Data Flow Diagram completed and structurally validated as a draft.
-- Level 1 Data Flow Diagrams, additional UML diagrams, system architecture, database design, and API/UI design remain pending.
-- Supervisor review and approval are pending.
-- Level 0 DFD and Process 1.0 Level 1 DFD are initial drafts.
-- Remaining Level 1 DFDs and supervisor approval are pending.
-- Level 1 Process 2.0 DFD completed as an initial draft.
-- Level 1 DFDs for Processes 3.0–6.0 remain pending.
+- Level 0 DFD completed as an initial draft.
+- Level 1 DFDs for Processes 1.0, 2.0, and 3.0 completed as initial drafts.
+- Level 1 DFDs for Processes 4.0, 5.0, and 6.0 remain pending.
+- Additional UML diagrams, system architecture, database design, and API/UI design remain pending.
+- SRS and diagrams remain subject to supervisor review and approval.
 
 ## [0.5.0] — Planned
 - Core frontend, backend, and database implementation.
