@@ -105,7 +105,22 @@ All notable project changes will be recorded here.
 - Level 1 DFDs for Processes 1.0, 2.0, and 3.0 completed as initial drafts.
 - Level 1 DFDs for Processes 4.0, 5.0, and 6.0 remain pending.
 - Additional UML diagrams, system architecture, database design, and API/UI design remain pending.
-- SRS and diagrams remain subject to supervisor review and approval.
+- SRS and diagrams remain subject to supervisor review and app
+
+### Level 1 DFD – Process 4.0
+
+- Added Level 1 DFD for Process 4.0 — Assessment Management and Submission.
+- Defined eight subprocesses (4.1–4.8) covering assessment creation, question management, assignment, retrieval, answer validation and submission.
+- Included D1 User Accounts & Roles for permission validation.
+- Included D4 Assessments, Questions & Rubrics for assessment configuration and assignment records.
+- Included D5 Submissions & Evaluations for student submission records.
+- Added teacher confirmation for assessment saving, assignment and publication.
+- Added student submission receipt and status flows.
+- Created Graphviz DOT and PlantUML source files.
+- Generated SVG and PNG diagram outputs.
+- Reviewed the rendered diagram for flow connectivity and readability.
+- Excluded draft saving from the initial design.
+- Kept AI evaluation and teacher review within Process 5.0.
 
 ## [0.5.0] — Planned
 - Core frontend, backend, and database implementation.

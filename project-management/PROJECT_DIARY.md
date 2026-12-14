@@ -345,3 +345,36 @@ This document records actual project activities, decisions, challenges, and prog
 - Continue the remaining Level 1 DFDs.
 - Continue system architecture and database design.
 - Review all DFDs against the SRS and supervisor feedback.
+
+
+## Entry 010 — 14 December 2026
+
+### Work Completed
+- Reviewed the SRS requirements for Assessment Management and Submission (FR-ASSESS).
+- Defined the Level 1 DFD decomposition for Process 4.0.
+- Identified eight subprocesses covering assessment requests, permission validation, assessment creation, question management, assignment, retrieval, answer validation and submission storage.
+- Included D1 User Accounts & Roles for user and permission validation.
+- Included D4 Assessments, Questions & Rubrics for assessment configuration and assignment records.
+- Included D5 Submissions & Evaluations for student answers and submission records.
+- Created the Process 4.0 DFD using Graphviz DOT and PlantUML.
+- Generated and reviewed the SVG and PNG diagram outputs.
+- Added teacher confirmation for assessment saving, assignment and publication.
+- Verified that submitted answers flow through validation before being stored.
+- Excluded draft saving from the initial Process 4.0 design.
+- Kept AI evaluation and teacher review within Process 5.0.
+
+### Decisions
+- Retained eight subprocesses for Process 4.0.
+- Kept D1, D4 and D5 as the data stores used by this process.
+- Required submission confirmation only after successful storage.
+- Kept AI evaluation outside Process 4.0.
+- Retained the SRS and DFD as drafts pending supervisor review.
+
+### Verification
+- Verified the presence of all eight subprocesses and three data stores.
+- Reviewed the generated PNG for flow direction, connectivity and readability.
+- Confirmed that the DOT and PlantUML sources contain the intended process structure.
+
+### Next Activities
+- Update the project changelog and task tracker.
+- Continue with Level 1 DFD for Process 5.0 — AI Evaluation and Teacher Review.

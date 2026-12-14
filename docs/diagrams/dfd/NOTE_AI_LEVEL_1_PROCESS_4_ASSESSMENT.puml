@@ -1,0 +1,99 @@
+
+@startuml
+title LEVEL 1 DFD - PROCESS 4.0\nASSESSMENT MANAGEMENT & SUBMISSION
+
+left to right direction
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam ArrowColor #475569
+skinparam ArrowFontSize 9
+skinparam UsecaseBackgroundColor #dbeafe
+skinparam UsecaseBorderColor #64748b
+skinparam DatabaseBackgroundColor #fef3c7
+skinparam DatabaseBorderColor #a16207
+skinparam ActorBackgroundColor #dcfce7
+skinparam ActorBorderColor #64748b
+
+' External Entities
+actor STUDENT as Student
+actor TEACHER as Teacher
+
+' Data Stores
+database "D1\nUser Accounts\n& Roles" as D1
+database "D4\nAssessments, Questions\n& Rubrics" as D4
+database "D5\nSubmissions\n& Evaluations" as D5
+
+' Subprocesses
+usecase "4.1\nReceive Assessment\nRequest" as P41
+usecase "4.2\nValidate User &\nAssessment Permissions" as P42
+usecase "4.3\nCreate Assessment\nDetails" as P43
+usecase "4.4\nManage Questions &\nMarking Criteria" as P44
+usecase "4.5\nAssign & Publish\nAssessment" as P45
+usecase "4.6\nRetrieve Assigned\nAssessment" as P46
+usecase "4.7\nReceive & Validate\nAnswers" as P47
+usecase "4.8\nStore Submission &\nConfirm Receipt" as P48
+
+' External Requests
+Teacher --> P41 : Assessment / questions /\nreference answers / rubrics /\nassignment request
+
+Student --> P41 : Assigned assessment retrieval /\nanswers / submission request
+
+' Request Handling and Permission Validation
+P41 --> P42 : Request details / user identity /\nassessment ID / request type
+
+P42 --> D1 : User identity / role /\npermission lookup
+
+D1 --> P42 : User role / access permissions
+
+P42 --> P41 : Access decision /\nvalidation status
+
+' Teacher Assessment Creation
+P42 --> P43 : Authorised assessment\ncreation details
+
+P43 --> P44 : Assessment title /\ninstructions / configuration
+
+P44 --> P45 : Questions / maximum marks /\nreference answers / rubrics
+
+P45 --> D4 : Assessment / question /\nassignment records
+
+D4 --> P45 : Saved assessment details /\nassignment records
+
+P45 --> P41 : Assessment save / assignment /\npublication status
+
+P41 --> Teacher : Assessment save / assignment /\npublication confirmation
+
+' Student Assessment Retrieval
+P42 --> P46 : Authorised assessment\nretrieval request
+
+P46 --> D4 : Assigned assessment\nretrieval request
+
+D4 --> P46 : Assigned assessment /\nquestions / instructions
+
+P46 --> P41 : Retrieved assessment /\nquestions / instructions
+
+P41 --> Student : Assigned assessment /\nquestions / instructions
+
+' Student Answer Submission
+P42 --> P47 : Authorised submission request /\nstudent identity / assessment ID /\nsubmitted answers
+
+P47 --> D4 : Question requirements /\nmaximum marks / availability lookup
+
+D4 --> P47 : Question details /\nsubmission validation criteria
+
+P47 --> P41 : Answer validation status
+
+P47 --> P48 : Validated answers /\nsubmission details
+
+' Submission Storage and Confirmation
+P48 --> D5 : Submission / answer records /\nsubmission time
+
+D5 --> P48 : Stored submission /\nsubmission ID / recorded status
+
+P48 --> P41 : Submission result /\nreceipt status
+
+P41 --> Student : Submission receipt / status
+
+@enduml

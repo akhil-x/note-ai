@@ -78,6 +78,7 @@ Legend:
 - [ ] Resolve open design decisions.
 - [ ] Finalise and obtain approval for the SRS.
 
+
 ## 1.2 System Analysis and Modelling
 
 - [x] Prepare initial use-case specifications (16 use cases).
@@ -87,12 +88,13 @@ Legend:
 - [x] Create Level 1 DFD for Process 1.0 — Authentication and User Management.
 - [x] Create Level 1 DFD for Process 2.0 — Document Management and Text Extraction.
 - [x] Create Level 1 DFD for Process 3.0 — AI Learning Assistance and Document Q&A.
-- [ ] Create Level 1 DFD for Process 4.0 — Assessment Management and Submission.
+- [x] Create Level 1 DFD for Process 4.0 — Assessment Management and Submission.
 - [ ] Create Level 1 DFD for Process 5.0 — AI Evaluation and Teacher Review.
 - [ ] Create Level 1 DFD for Process 6.0 — Results and Performance Reporting.
 - [ ] Create remaining UML diagrams.
 - [ ] Define and validate major system workflows.
 - [!] Review and validate diagrams with the project supervisor.
+
 
 ## 1.3 System Design
 - [ ] Design system architecture.

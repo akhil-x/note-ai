@@ -1,0 +1,238 @@
+
+digraph NoteAI_Process4 {
+
+    graph [
+        label="LEVEL 1 DFD - PROCESS 4.0\nASSESSMENT MANAGEMENT & SUBMISSION",
+        labelloc="t",
+        labeljust="c",
+        fontsize=18,
+        fontname="Arial",
+        fontcolor="#0f172a",
+        rankdir=LR,
+        splines=polyline,
+        nodesep=0.65,
+        ranksep=1.0,
+        pad=0.35,
+        bgcolor="white",
+        outputorder=edgesfirst
+    ];
+
+    node [
+        fontname="Arial",
+        fontsize=10,
+        fontcolor="#0f172a",
+        color="#64748b",
+        penwidth=1.2,
+        style="filled",
+        margin="0.16,0.10"
+    ];
+
+    edge [
+        fontname="Arial",
+        fontsize=9,
+        fontcolor="#334155",
+        color="#475569",
+        penwidth=1.0,
+        arrowsize=0.75
+    ];
+
+    // External Entities
+    Student [
+        shape=box,
+        fillcolor="#dcfce7",
+        label="STUDENT"
+    ];
+
+    Teacher [
+        shape=box,
+        fillcolor="#dcfce7",
+        label="TEACHER"
+    ];
+
+    // Data Stores
+    D1 [
+        shape=cylinder,
+        fillcolor="#fef3c7",
+        label="D1\nUser Accounts\n& Roles"
+    ];
+
+    D4 [
+        shape=cylinder,
+        fillcolor="#fef3c7",
+        label="D4\nAssessments, Questions\n& Rubrics"
+    ];
+
+    D5 [
+        shape=cylinder,
+        fillcolor="#fef3c7",
+        label="D5\nSubmissions\n& Evaluations"
+    ];
+
+    // Subprocesses
+    P41 [
+        shape=ellipse,
+        fillcolor="#dbeafe",
+        label="4.1\nReceive Assessment\nRequest"
+    ];
+
+    P42 [
+        shape=ellipse,
+        fillcolor="#dbeafe",
+        label="4.2\nValidate User &\nAssessment Permissions"
+    ];
+
+    P43 [
+        shape=ellipse,
+        fillcolor="#dbeafe",
+        label="4.3\nCreate Assessment\nDetails"
+    ];
+
+    P44 [
+        shape=ellipse,
+        fillcolor="#dbeafe",
+        label="4.4\nManage Questions &\nMarking Criteria"
+    ];
+
+    P45 [
+        shape=ellipse,
+        fillcolor="#dbeafe",
+        label="4.5\nAssign & Publish\nAssessment"
+    ];
+
+    P46 [
+        shape=ellipse,
+        fillcolor="#dbeafe",
+        label="4.6\nRetrieve Assigned\nAssessment"
+    ];
+
+    P47 [
+        shape=ellipse,
+        fillcolor="#dbeafe",
+        label="4.7\nReceive & Validate\nAnswers"
+    ];
+
+    P48 [
+        shape=ellipse,
+        fillcolor="#dbeafe",
+        label="4.8\nStore Submission &\nConfirm Receipt"
+    ];
+
+    // External Requests
+    Teacher -> P41 [
+        label="Assessment / questions /\nreference answers / rubrics /\nassignment request"
+    ];
+
+    Student -> P41 [
+        label="Assigned assessment retrieval /\nanswers / submission request"
+    ];
+
+    // Request Handling and Permission Validation
+    P41 -> P42 [
+        label="Request details / user identity /\nassessment ID / request type"
+    ];
+
+    P42 -> D1 [
+        label="User identity / role /\npermission lookup"
+    ];
+
+    D1 -> P42 [
+        label="User role / access permissions"
+    ];
+
+    P42 -> P41 [
+        label="Access decision /\nvalidation status"
+    ];
+
+    // Teacher Assessment Creation
+    P42 -> P43 [
+        label="Authorised assessment\ncreation details"
+    ];
+
+    P43 -> P44 [
+        label="Assessment title /\ninstructions / configuration"
+    ];
+
+    P44 -> P45 [
+        label="Questions / maximum marks /\nreference answers / rubrics"
+    ];
+
+    P45 -> D4 [
+        label="Assessment / question /\nassignment records"
+    ];
+
+    D4 -> P45 [
+        label="Saved assessment details /\nassignment records"
+    ];
+    P45 -> P41 [
+    label="Assessment save / assignment /\npublication status"
+    ];
+
+    P41 -> Teacher [
+        label="Assessment save / assignment /\npublication confirmation"
+    ];
+
+    // Student Assessment Retrieval
+    P42 -> P46 [
+        label="Authorised assessment\nretrieval request"
+    ];
+
+    P46 -> D4 [
+        label="Assigned assessment\nretrieval request"
+    ];
+
+    D4 -> P46 [
+        label="Assigned assessment /\nquestions / instructions"
+    ];
+
+    P46 -> P41 [
+        label="Retrieved assessment /\nquestions / instructions"
+    ];
+
+    P41 -> Student [
+        label="Assigned assessment /\nquestions / instructions"
+    ];
+
+    // Student Answer Submission
+    P42 -> P47 [
+        label="Authorised submission request /\nstudent identity / assessment ID /\nsubmitted answers"
+    ];
+
+    P47 -> D4 [
+        label="Question requirements /\nmaximum marks / availability lookup"
+    ];
+
+    D4 -> P47 [
+        label="Question details /\nsubmission validation criteria"
+    ];
+
+    P47 -> P41 [
+        label="Answer validation status"
+    ];
+
+    P47 -> P48 [
+        label="Validated answers /\nsubmission details"
+    ];
+
+    // Submission Storage and Confirmation
+    P48 -> D5 [
+        label="Submission / answer records /\nsubmission time"
+    ];
+
+    D5 -> P48 [
+        label="Stored submission /\nsubmission ID / recorded status"
+    ];
+
+    P48 -> P41 [
+        label="Submission result /\nreceipt status"
+    ];
+
+    P41 -> Student [
+        label="Submission receipt / status"
+    ];
+
+    // Rank Guidance
+    { rank=same; Teacher; Student; }
+    { rank=same; D1; }
+    { rank=same; D4; }
+    { rank=same; D5; }
+}
