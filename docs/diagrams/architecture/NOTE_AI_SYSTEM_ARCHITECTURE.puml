@@ -1,0 +1,111 @@
+﻿@startuml NOTE_AI_SYSTEM_ARCHITECTURE
+
+title Note AI - Proposed High-Level System Architecture
+
+left to right direction
+
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam ArrowColor #455A64
+skinparam PackageBorderColor #607D8B
+skinparam PackageFontStyle bold
+skinparam nodesep 55
+skinparam ranksep 65
+
+actor Student
+actor Teacher
+actor Admin
+
+package "1. Presentation Layer" as Presentation {
+    component "React.js Frontend\nTailwind CSS" as Frontend
+}
+
+package "2. Application Layer\nNode.js / Express.js" as Application {
+    component "API and Request Handling" as API
+
+    component "Backend Application Services" as BackendServices
+
+    note bottom of BackendServices
+    **Service responsibilities**
+
+    - Authentication and RBAC
+    - User management
+    - Document management
+    - Learning assistance and Q&A
+    - Assessment management
+    - AI evaluation and teacher review
+    - Results and reporting
+    end note
+}
+
+package "3. AI Processing Layer\nPython" as AI {
+    component "AI Service Interface" as AIService
+
+    component "AI Processing Modules" as AIModules
+
+    note bottom of AIModules
+    **Processing capabilities**
+
+    - Document processing and text extraction
+    - Summarisation
+    - Keyword and concept extraction
+    - Practice question generation
+    - Document-grounded Q&A
+    - Answer evaluation
+    end note
+}
+
+package "4. Data Layer" as Data {
+    database "MongoDB Atlas\nApplication Data and Metadata" as Mongo
+
+    storage "File Storage\nProvider to be decided" as FileStorage
+
+    database "Retrieval / Vector Storage\nOptional - if selected" as VectorStore
+}
+
+' User access
+Student --> Frontend
+Teacher --> Frontend
+Admin --> Frontend
+
+' Main application flow
+Frontend --> API : HTTPS / API requests
+API --> BackendServices : Authenticated requests
+
+' Backend and AI communication
+BackendServices <--> AIService : AI requests and results
+
+' Backend-controlled data access
+BackendServices --> Mongo : Authorised data operations
+BackendServices --> FileStorage : Controlled file operations
+
+' AI processing and optional retrieval
+AIService --> AIModules : Processing tasks
+AIModules <--> VectorStore : Retrieval, if selected
+
+' Security and responsibility notes
+note top of Application
+The backend controls authentication,
+authorisation and access to application data.
+end note
+
+note top of AI
+The AI service processes only the
+content and context supplied through
+the backend-controlled workflow.
+end note
+
+note bottom of Data
+Storage provider, retrieval method,
+embedding model and deployment
+arrangement remain undecided.
+end note
+
+note bottom of BackendServices
+AI-generated assessment marks are estimates.
+Teachers review and finalise marks.
+end note
+
+@enduml

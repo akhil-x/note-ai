@@ -97,7 +97,8 @@ Legend:
 
 
 ## 1.3 System Design
-- [ ] Design system architecture.
+- [x] Prepare initial system architecture design and high-level diagram (pending supervisor review).
+- [!] Review and obtain supervisor approval for the system architecture.
 - [ ] Create Entity Relationship (ER) diagram.
 - [ ] Identify database entities and relationships.
 - [ ] Design MongoDB collections.
@@ -110,12 +111,13 @@ Legend:
 ## 1.4 Phase 1 Documentation
 - [x] Prepare complete SRS draft.
 - [ ] Review and approve SRS.
-- [ ] Complete system architecture documentation.
+- [x] Prepare initial system architecture documentation (pending supervisor review).
+- [!] Review and approve system architecture documentation with the project supervisor.
 - [ ] Complete database design documentation.
 - [ ] Complete API design documentation.
 - [ ] Complete UML and DFD documentation.
 - [ ] Review and update project documentation.
-- [ ] Update project diary and changelog.
+- [x] Update project diary and changelog.
 - [ ] Commit and push Phase 1 deliverables to GitHub.
 
 ---

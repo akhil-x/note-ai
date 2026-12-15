@@ -517,3 +517,47 @@ This document records actual project activities, decisions, challenges, and prog
 - Incorporate any supervisor feedback.
 - Continue system architecture and database design documentation.
 - Commit and push the sequence diagram documentation and project-management updates.
+
+---
+
+## Entry 014 - 15 December 2026
+
+### Work Completed
+- Prepared the initial Note AI System Architecture Design document.
+- Created the architecture document at docs/architecture/NOTE_AI_SYSTEM_ARCHITECTURE.md.
+- Defined the proposed presentation, application, AI processing and data layers.
+- Documented component responsibilities and communication workflows.
+- Defined proposed security, authentication, authorisation and data-ownership boundaries.
+- Documented major system workflows, deployment considerations and reliability requirements.
+- Recorded nine provisional architectural decisions and ten open technical questions.
+- Created the high-level system architecture diagram using PlantUML.
+- Generated SVG and PNG exports of the architecture diagram.
+- Updated the Mermaid architecture diagram in the system architecture document to match the rendered architecture diagram.
+- Reviewed the rendered Version 3 architecture diagram.
+
+### Design Decisions
+- Kept Node.js/Express as the central application backend.
+- Established backend-controlled access to MongoDB Atlas and original uploaded files.
+- Defined the Python AI service as a separate processing component receiving authorised content through the backend.
+- Preserved teacher review and finalisation of AI-assisted assessment marks.
+- Retained file-storage provider, embedding model, retrieval method, vector storage and deployment topology as open decisions.
+
+### Verification
+- Verified all 12 main sections of the architecture document.
+- Verified nine provisional architectural decisions and ten open technical questions.
+- Validated the architecture's backend access-control and data-storage responsibilities.
+- Confirmed consistency between the PlantUML and Mermaid architecture diagrams.
+- Reviewed the rendered Version 3 architecture diagram.
+- Ran Git whitespace validation without reported errors.
+
+### Current Status
+- System Architecture Design completed as an initial draft.
+- High-level architecture diagram completed as an initial draft.
+- Architecture document and diagram remain pending supervisor review and approval.
+- No formal supervisor approval has been recorded.
+
+### Next Activities
+- Review the architecture document and diagram with the project supervisor.
+- Incorporate supervisor feedback and resolve relevant open technical decisions.
+- Continue database design, API design and remaining technical documentation.
+- Commit and push the reviewed Phase 1 documentation when ready.

@@ -151,6 +151,20 @@ All notable project changes will be recorded here.
 - Reviewed the rendered diagram and verified all seven subprocesses.
 - Validated the generated SVG XML.
 - Retained the diagram as an initial draft pending supervisor review and approval.
+### System Architecture - Initial Draft
+
+- Added the initial Note AI System Architecture Design document under docs/architecture/.
+- Defined four logical layers: Presentation, Application, AI Processing and Data.
+- Documented component responsibilities and communication between the frontend, backend, AI service and data components.
+- Defined backend-controlled authentication, authorisation, database operations and file-storage access.
+- Documented major system workflows, security architecture, data responsibilities, deployment considerations and reliability requirements.
+- Added nine provisional architectural decisions and ten open technical questions.
+- Created the high-level architecture diagram using PlantUML.
+- Generated PlantUML SVG and PNG exports under docs/diagrams/architecture/.
+- Updated the Mermaid architecture diagram in the system architecture document to align with the rendered PlantUML diagram.
+- Reviewed the rendered Version 3 architecture diagram.
+- Validated the architecture document structure, security boundaries and storage responsibilities.
+- Retained the architecture document and diagram as initial drafts pending supervisor review and approval.
 ## [0.5.0] — Planned
 - Core frontend, backend, and database implementation.
 
