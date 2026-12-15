@@ -1,0 +1,78 @@
+@startuml
+title Note AI - Sequence Diagram 06\nResults and Performance Reporting
+
+autonumber
+hide footbox
+
+actor Student
+actor Teacher
+
+boundary "React Frontend" as Frontend
+control "Node.js / Express Backend" as Backend
+database "MongoDB Atlas" as DB
+
+== UC-014: View Results ==
+
+Student -> Frontend: Open results page
+Frontend -> Backend: Request student results
+
+Backend -> Backend: Verify student authentication
+
+alt Student is not authenticated
+    Backend --> Frontend: Return authentication error
+    Frontend --> Student: Display access denied message
+
+else Student is authenticated
+    Backend -> DB: Retrieve released results for authenticated student
+    DB --> Backend: Return matching result records
+
+    Backend -> Backend: Verify result ownership and release status
+
+    alt No released results available
+        Backend --> Frontend: Return no results available
+        Frontend --> Student: Display no released results message
+
+    else Released results are available
+        Backend --> Frontend: Return final marks and available feedback
+        Frontend --> Student: Display released results and feedback
+    end
+end
+
+== UC-015: View Student Performance ==
+
+Teacher -> Frontend: Open student performance page
+Frontend -> Backend: Request student performance information
+
+Backend -> Backend: Verify teacher authentication and permissions
+
+alt Teacher is not authenticated or authorised
+    Backend --> Frontend: Return authorization error
+    Frontend --> Teacher: Display access denied message
+
+else Teacher is authorised
+    Teacher -> Frontend: Select permitted assessment or student group
+    Frontend -> Backend: Send performance data request
+
+    Backend -> Backend: Validate requested student and assessment access
+
+    alt Requested data is not permitted
+        Backend --> Frontend: Return authorization error
+        Frontend --> Teacher: Display access denied message
+
+    else Requested data is permitted
+        Backend -> DB: Retrieve permitted assessment and student performance data
+        DB --> Backend: Return available performance records
+
+        alt No performance data available
+            Backend --> Frontend: Return no performance data
+            Frontend --> Teacher: Display no data available message
+
+        else Performance data is available
+            Backend -> Backend: Prepare performance information
+            Backend --> Frontend: Return permitted marks and performance information
+            Frontend --> Teacher: Display student performance information
+        end
+    end
+end
+
+@enduml

@@ -1,0 +1,105 @@
+@startuml
+title Note AI - Sequence Diagram 04\nAssessment Creation and Assignment
+
+autonumber
+hide footbox
+
+actor Teacher
+
+boundary "React Frontend" as Frontend
+control "Node.js / Express Backend" as Backend
+database "MongoDB Atlas" as DB
+
+== UC-008: Create Assessment ==
+
+Teacher -> Frontend: Open assessment creation page
+Frontend --> Teacher: Display assessment form
+
+Teacher -> Frontend: Enter assessment title and instructions
+Teacher -> Frontend: Add assessment questions
+Teacher -> Frontend: Define marks for each question
+Teacher -> Frontend: Provide reference answers and rubrics
+
+Teacher -> Frontend: Submit assessment details
+Frontend -> Backend: Send assessment creation request
+
+Backend -> Backend: Verify teacher authentication and permissions
+
+alt Teacher is not authenticated or authorised
+    Backend --> Frontend: Return authorization error
+    Frontend --> Teacher: Display access denied message
+
+else Teacher is authorised
+    Backend -> Backend: Validate assessment details
+
+    alt Required information is missing
+        Backend --> Frontend: Return missing information errors
+        Frontend --> Teacher: Display missing information errors
+
+    else Assessment details are incomplete or invalid
+        Backend --> Frontend: Return assessment validation errors
+        Frontend --> Teacher: Display validation errors
+
+    else Assessment details are valid
+        Backend -> Backend: Prepare assessment record
+        Backend -> DB: Save assessment, questions, marks, reference answers and rubrics
+        DB --> Backend: Return assessment save result
+
+        alt Assessment save fails
+            Backend --> Frontend: Return assessment save failure
+            Frontend --> Teacher: Display save failure message
+
+        else Assessment saved successfully
+            Backend --> Frontend: Return saved assessment details
+            Frontend --> Teacher: Display assessment creation confirmation
+        end
+    end
+end
+
+== UC-009: Assign Assessment ==
+
+Teacher -> Frontend: Select saved assessment
+Frontend --> Teacher: Display assessment details
+
+Teacher -> Frontend: Select intended student audience
+Teacher -> Frontend: Assign or publish assessment
+
+Frontend -> Backend: Send assessment assignment request
+Backend -> Backend: Verify teacher authentication and assignment permissions
+
+alt Teacher is not authenticated or authorised
+    Backend --> Frontend: Return authorization error
+    Frontend --> Teacher: Display access denied message
+
+else Teacher is authorised
+    Backend -> Backend: Validate assessment and assignment details
+
+    alt Assessment or assignment details are invalid
+        Backend --> Frontend: Return assignment validation error
+        Frontend --> Teacher: Display assignment validation message
+
+    else Assignment details are valid
+        Backend -> DB: Verify saved assessment and permitted student audience
+        DB --> Backend: Return assessment and audience verification result
+
+        alt Assessment does not exist or audience is not permitted
+            Backend --> Frontend: Return assessment or audience verification error
+            Frontend --> Teacher: Display assignment eligibility error
+
+        else Assessment and audience are permitted
+            Backend -> DB: Store assessment assignment and publication information
+            DB --> Backend: Return assignment save result
+
+            alt Assignment save fails
+                Backend --> Frontend: Return assignment failure
+                Frontend --> Teacher: Display assignment failure message
+
+            else Assignment saved successfully
+                Backend --> Frontend: Return assignment confirmation
+                Frontend --> Teacher: Display successful assignment confirmation
+            end
+        end
+    end
+end
+
+@enduml

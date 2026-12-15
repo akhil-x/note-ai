@@ -1,0 +1,77 @@
+@startuml
+title Note AI - Sequence Diagram 02\nDocument Upload and Processing
+
+autonumber
+hide footbox
+
+actor "Authenticated User" as User
+
+boundary "React Frontend" as Frontend
+control "Node.js / Express Backend" as Backend
+database "MongoDB Atlas" as DB
+
+== UC-003: Upload Document ==
+
+User -> Frontend: Open document upload page
+Frontend --> User: Display upload interface
+
+User -> Frontend: Select document and submit
+Frontend -> Backend: Send document upload request
+
+Backend -> Backend: Verify user authentication and document permissions
+
+alt User is not authenticated or permitted
+    Backend --> Frontend: Return authorization error
+    Frontend --> User: Display access denied message
+
+else User is authorised
+    Backend -> Backend: Validate document format and file size
+
+    alt Unsupported format
+        Backend --> Frontend: Return format validation error
+        Frontend --> User: Display unsupported format message
+
+    else File size exceeds permitted limit
+        Backend --> Frontend: Return file size validation error
+        Frontend --> User: Display file size error
+
+    else Document passes validation
+        Backend -> Backend: Store uploaded file and generate managed file reference
+
+        alt Document storage fails
+            Backend --> Frontend: Return upload failure
+            Frontend --> User: Display upload failure message
+
+        else Document stored successfully
+            Backend -> DB: Save document metadata, ownership and file reference
+
+            alt Metadata storage fails
+                DB --> Backend: Return metadata storage error
+                Backend --> Frontend: Return document registration failure
+                Frontend --> User: Display upload registration failure message
+
+            else Metadata stored successfully
+                DB --> Backend: Confirm metadata storage
+                Backend --> Frontend: Return document upload confirmation
+                Frontend --> User: Display document upload status
+
+                Backend -> Backend: Extract text from uploaded document
+
+                alt Text extraction succeeds
+                    Backend -> DB: Save extracted text and processing status
+                    DB --> Backend: Confirm extracted text storage
+                    Backend --> Frontend: Return processing completion status
+                    Frontend --> User: Display document ready status
+
+                else Text extraction fails
+                    Backend -> DB: Update document processing status
+                    DB --> Backend: Confirm status update
+                    Backend --> Frontend: Return processing failure status
+                    Frontend --> User: Display processing failure message
+                end
+            end
+        end
+    end
+end
+
+@enduml

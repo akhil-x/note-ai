@@ -162,3 +162,19 @@ All notable project changes will be recorded here.
 
 ## [1.0.0] — Planned
 - Final project release and submission.
+
+### Sequence Diagrams - Initial Drafts
+
+- Added six sequence diagrams covering the major Note AI application workflows.
+- Added authentication and user management sequence diagram (UC-001, UC-002 and UC-016).
+- Added document upload and processing sequence diagram (UC-003).
+- Added AI learning assistance and document Q&A sequence diagram (UC-004 to UC-007).
+- Added assessment creation and assignment sequence diagram (UC-008 and UC-009).
+- Added assessment submission, AI evaluation and teacher review sequence diagram (UC-010 to UC-013).
+- Added results and performance reporting sequence diagram (UC-014 and UC-015).
+- Created six PlantUML source files in docs/diagrams/sequence/.
+- Generated six SVG diagram exports.
+- Generated six PNG diagram exports.
+- Reviewed all six rendered diagrams for readability and workflow representation.
+- Validated the PlantUML source content using PowerShell checks.
+- Retained all six diagrams as initial drafts pending supervisor review and approval.

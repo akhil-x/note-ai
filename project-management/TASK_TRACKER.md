@@ -225,3 +225,28 @@ Legend:
 - [ ] Track and resolve reported bugs.
 - [ ] Commit meaningful changes to Git.
 - [ ] Push project progress to GitHub regularly.
+
+---
+
+## Sequence Diagram Documentation
+
+### Sequence Diagram Creation
+- [x] Create authentication and user management sequence diagram.
+- [x] Create document upload and processing sequence diagram.
+- [x] Create AI learning assistance and document Q&A sequence diagram.
+- [x] Create assessment creation and assignment sequence diagram.
+- [x] Create assessment submission, AI evaluation and teacher review sequence diagram.
+- [x] Create results and performance reporting sequence diagram.
+
+### Diagram Exports and Validation
+- [x] Prepare PlantUML source files for all six diagrams.
+- [x] Generate SVG exports for all six diagrams.
+- [x] Generate PNG exports for all six diagrams.
+- [x] Validate sequence diagram source content.
+- [x] Review all six rendered diagrams.
+
+### Supervisor Review
+- [ ] Submit sequence diagrams to project supervisor.
+- [ ] Record supervisor feedback.
+- [ ] Incorporate required corrections.
+- [ ] Obtain supervisor approval.

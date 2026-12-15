@@ -1,0 +1,158 @@
+@startuml
+title Note AI - Sequence Diagram 03\nAI Learning Assistance and Document Q&A
+
+autonumber
+hide footbox
+
+actor "Student / Teacher" as StudentTeacher
+
+boundary "React Frontend" as Frontend
+control "Node.js / Express Backend" as Backend
+database "MongoDB Atlas" as DB
+participant "AI Service" as AI
+
+== UC-004: Generate Summary ==
+
+StudentTeacher -> Frontend: Select processed document
+StudentTeacher -> Frontend: Request document summary
+
+Frontend -> Backend: Send summary request
+Backend -> Backend: Verify document access permission
+
+alt User is not authorised
+    Backend --> Frontend: Return access denied error
+    Frontend --> StudentTeacher: Display access denied message
+
+else User is authorised
+    Backend -> DB: Retrieve extracted document content
+    DB --> Backend: Return document content
+
+    alt Extracted text is missing
+        Backend --> Frontend: Return missing text error
+        Frontend --> StudentTeacher: Display processing required message
+
+    else Extracted text is available
+        Backend -> Backend: Check content limits
+
+        alt Content exceeds permitted limit
+            Backend --> Frontend: Return content limit error
+            Frontend --> StudentTeacher: Display content limit message
+
+        else Content is suitable
+            Backend -> AI: Send document content for summarisation
+            AI -> AI: Generate summary
+
+            alt AI service unavailable or generation fails
+                AI --> Backend: Return generation error
+                Backend --> Frontend: Return summary failure
+                Frontend --> StudentTeacher: Display summary error
+
+            else Summary generated
+                AI --> Backend: Return generated summary
+                Backend --> Frontend: Return AI-generated summary
+                Frontend --> StudentTeacher: Display summary
+            end
+        end
+    end
+end
+
+== UC-005: Extract Keywords and Concepts ==
+
+StudentTeacher -> Frontend: Request keywords and concepts
+
+Frontend -> Backend: Send extraction request
+Backend -> Backend: Verify document access
+
+alt User is not authorised
+    Backend --> Frontend: Return access denied error
+    Frontend --> StudentTeacher: Display access denied message
+
+else User is authorised
+    Backend -> DB: Retrieve processed document content
+    DB --> Backend: Return document content
+
+    Backend -> AI: Send content for keyword and concept extraction
+    AI -> AI: Identify keywords and concepts
+
+    alt Insufficient content or processing failure
+        AI --> Backend: Return extraction error
+        Backend --> Frontend: Return extraction failure
+        Frontend --> StudentTeacher: Display extraction error
+
+    else Extraction successful
+        AI --> Backend: Return keywords and concepts
+        Backend --> Frontend: Return extracted items
+        Frontend --> StudentTeacher: Display keywords and concepts
+    end
+end
+
+== UC-006: Generate Practice Questions ==
+
+StudentTeacher -> Frontend: Select document and question type
+StudentTeacher -> Frontend: Submit question generation request
+
+Frontend -> Backend: Send question generation request
+Backend -> Backend: Verify document access and validate request
+
+alt Unsupported question type
+    Backend --> Frontend: Return unsupported type error
+    Frontend --> StudentTeacher: Display validation message
+
+else Request is valid
+    Backend -> DB: Retrieve processed document content
+    DB --> Backend: Return document content
+
+    Backend -> AI: Send content and question type
+    AI -> AI: Generate practice questions
+
+    alt Insufficient content or generation failure
+        AI --> Backend: Return generation error
+        Backend --> Frontend: Return question generation failure
+        Frontend --> StudentTeacher: Display generation error
+
+    else Questions generated
+        AI --> Backend: Return questions and supported answer information
+        Backend --> Frontend: Return generated questions
+        Frontend --> StudentTeacher: Display practice questions
+    end
+end
+
+== UC-007: Ask Document-Based Question ==
+
+StudentTeacher -> Frontend: Select document and enter question
+
+Frontend -> Backend: Submit document-based question
+Backend -> Backend: Verify document access permission
+
+alt User is not authorised
+    Backend --> Frontend: Return access denied error
+    Frontend --> StudentTeacher: Display access denied message
+
+else User is authorised
+    Backend -> DB: Retrieve processed document content
+    DB --> Backend: Return document content
+
+    Backend -> Backend: Retrieve relevant passages for the question
+
+    alt Document is unprocessed or no relevant passages found
+        Backend --> Frontend: Return insufficient evidence response
+        Frontend --> StudentTeacher: Display insufficient evidence message
+
+    else Relevant passages found
+        Backend -> AI: Send question and retrieved context
+        AI -> AI: Generate answer using retrieved context
+
+        alt AI service failure
+            AI --> Backend: Return service error
+            Backend --> Frontend: Return answer generation failure
+            Frontend --> StudentTeacher: Display service error
+
+        else Answer generated
+            AI --> Backend: Return grounded answer
+            Backend --> Frontend: Return answer and available source references
+            Frontend --> StudentTeacher: Display answer and source references
+        end
+    end
+end
+
+@enduml

@@ -472,3 +472,48 @@ This document records actual project activities, decisions, challenges, and prog
 - Commit and push the Process 6.0 documentation.
 - Continue system architecture, database design and remaining UML documentation.
 - Prepare the DFDs for supervisor review.
+
+---
+
+## Entry 013 - 15 December 2026
+
+### Work Completed
+- Created six sequence diagrams for the Note AI system.
+- Diagram 01 - Authentication and User Management.
+- Diagram 02 - Document Upload and Processing.
+- Diagram 03 - AI Learning Assistance and Document Q&A.
+- Diagram 04 - Assessment Creation and Assignment.
+- Diagram 05 - Assessment Submission, AI Evaluation and Teacher Review.
+- Diagram 06 - Results and Performance Reporting.
+- Prepared PlantUML source files for all six diagrams.
+- Generated SVG and PNG exports for all six diagrams.
+- Reviewed the rendered diagrams for readability, participant clarity and workflow representation.
+- Validated the source content using PowerShell checks.
+
+### Design Decisions
+- Used React Frontend, Node.js / Express Backend and MongoDB Atlas as the main application participants where applicable.
+- Included the AI Service in workflows involving AI-powered learning and evaluation.
+- Represented Student, Teacher and Admin as separate actors where their permissions and responsibilities differ.
+- Kept AI-generated evaluation estimates separate from teacher-finalised marks.
+- Included authentication, authorisation, validation and failure-handling flows.
+- Preserved student result ownership and result-release restrictions.
+- Preserved teacher access restrictions for student performance information.
+
+### Verification
+- Confirmed six PlantUML source files exist.
+- Confirmed six SVG exports exist.
+- Confirmed six PNG exports exist.
+- Confirmed all six diagrams passed their respective PowerShell content-validation checks.
+- Reviewed all six rendered PNG diagrams.
+
+### Current Status
+- All six sequence diagrams completed as initial drafts.
+- All source and exported diagram files are available in docs/diagrams/sequence/.
+- Sequence diagrams remain subject to supervisor review and approval.
+- No formal supervisor approval has been recorded.
+
+### Next Activities
+- Review the sequence diagrams with the project supervisor.
+- Incorporate any supervisor feedback.
+- Continue system architecture and database design documentation.
+- Commit and push the sequence diagram documentation and project-management updates.

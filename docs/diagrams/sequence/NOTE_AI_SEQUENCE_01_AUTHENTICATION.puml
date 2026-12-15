@@ -1,0 +1,112 @@
+@startuml
+title Note AI - Sequence Diagram 01\nAuthentication and User Management
+
+autonumber
+hide footbox
+
+actor "Student / Teacher" as StudentTeacher
+actor Admin
+
+boundary "React Frontend" as Frontend
+control "Node.js / Express Backend" as Backend
+database "MongoDB Atlas" as DB
+
+== UC-001: Register Account ==
+
+StudentTeacher -> Frontend: Open registration page
+StudentTeacher -> Frontend: Submit registration details
+
+Frontend -> Backend: Send registration request
+Backend -> Backend: Validate registration fields
+
+alt Invalid registration details
+    Backend --> Frontend: Return validation errors
+    Frontend --> StudentTeacher: Display validation errors
+
+else Valid registration details
+    Backend -> DB: Check for existing account
+    DB --> Backend: Return account lookup result
+
+    alt Account already exists
+        Backend --> Frontend: Return duplicate account error
+        Frontend --> StudentTeacher: Display duplicate account message
+
+    else Account does not exist
+        Backend -> Backend: Securely process credentials
+        Backend -> DB: Store new user account
+        DB --> Backend: Confirm account creation
+        Backend --> Frontend: Return registration result
+        Frontend --> StudentTeacher: Display registration confirmation
+
+        note over Backend,DB
+          Account activation follows
+          the configured activation policy.
+        end note
+    end
+end
+
+== UC-002: Log In ==
+
+StudentTeacher -> Frontend: Enter login credentials
+Admin -> Frontend: Enter login credentials
+
+Frontend -> Backend: Send login request
+Backend -> DB: Retrieve account information
+DB --> Backend: Return account information
+
+Backend -> Backend: Validate credentials and account status
+
+alt Invalid credentials or account not permitted
+    Backend --> Frontend: Return authentication error
+    Frontend --> StudentTeacher: Display login error
+    Frontend --> Admin: Display login error
+
+else Authentication successful
+    Backend -> Backend: Identify user role
+    Backend -> Backend: Establish authenticated session/token
+    Backend --> Frontend: Return authentication result and role
+
+    alt Student account
+        Frontend --> StudentTeacher: Display student dashboard
+
+    else Teacher account
+        Frontend --> StudentTeacher: Display teacher dashboard
+
+    else Admin account
+        Frontend --> Admin: Display admin dashboard
+    end
+end
+
+== UC-016: Admin User Management ==
+
+Admin -> Frontend: Open user management
+Frontend -> Backend: Request user management access
+Backend -> Backend: Verify admin permissions
+
+alt Access denied
+    Backend --> Frontend: Return authorization error
+    Frontend --> Admin: Display access denied message
+
+else Access permitted
+    Backend -> DB: Retrieve permitted user records
+    DB --> Backend: Return user records
+    Backend --> Frontend: Return user list
+    Frontend --> Admin: Display user records
+
+    Admin -> Frontend: Submit account or role update
+    Frontend -> Backend: Send user management request
+    Backend -> Backend: Validate request and permissions
+
+    alt Invalid or unauthorized update
+        Backend --> Frontend: Return update error
+        Frontend --> Admin: Display error message
+
+    else Update permitted
+        Backend -> DB: Update authorized account fields
+        DB --> Backend: Confirm update
+        Backend --> Frontend: Return update result
+        Frontend --> Admin: Display update confirmation
+    end
+end
+
+@enduml

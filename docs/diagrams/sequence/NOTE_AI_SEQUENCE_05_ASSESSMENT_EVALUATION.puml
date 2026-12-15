@@ -1,0 +1,147 @@
+@startuml
+title Note AI - Sequence Diagram 05\nAssessment Submission, AI Evaluation and Teacher Review
+
+autonumber
+hide footbox
+
+actor Student
+actor Teacher
+
+boundary "React Frontend" as Frontend
+control "Node.js / Express Backend" as Backend
+database "MongoDB Atlas" as DB
+participant "AI Service" as AI
+
+== UC-010: Attempt Assessment ==
+
+Student -> Frontend: Open assigned assessment
+Frontend -> Backend: Request assessment details
+Backend -> Backend: Verify student authentication and permissions
+
+alt Student is not authorised or assessment is unavailable
+    Backend --> Frontend: Return access or availability error
+    Frontend --> Student: Display appropriate error
+
+else Student is authorised and assessment is available
+    Backend -> DB: Retrieve assigned assessment and questions
+    DB --> Backend: Return assessment details
+    Backend --> Frontend: Return assessment instructions and questions
+    Frontend --> Student: Display assessment
+
+    Student -> Frontend: Enter answers
+    Student -> Frontend: Review responses
+
+    == UC-011: Submit Assessment ==
+
+    Student -> Frontend: Submit assessment
+    Frontend -> Backend: Send answers and submission request
+
+    Backend -> Backend: Validate submission and mandatory responses
+
+    alt Mandatory responses are missing
+        Backend --> Frontend: Return submission validation error
+        Frontend --> Student: Display missing response message
+
+    else Submission is valid
+        Backend -> DB: Store answers and submission timestamp
+        DB --> Backend: Return submission save result
+
+        alt Submission storage fails
+            Backend --> Frontend: Return submission failure
+            Frontend --> Student: Display submission failure message
+
+        else Submission stored successfully
+            Backend --> Frontend: Return submission confirmation
+            Frontend --> Student: Confirm successful submission
+
+            == UC-012: Generate AI Evaluation Estimate ==
+
+            Backend -> DB: Retrieve submitted answer, reference answer, maximum marks and rubric
+            DB --> Backend: Return evaluation inputs
+
+            alt Reference answer or rubric is missing
+                Backend -> DB: Record evaluation as pending or failed
+                DB --> Backend: Confirm evaluation status
+
+                note over Backend
+                  Evaluation cannot proceed
+                  without required reference information.
+                end note
+
+            else Evaluation inputs are available
+                Backend -> AI: Send answer, reference answer, maximum marks and rubric
+                AI -> AI: Analyse submitted answer
+                AI -> AI: Generate estimated marks and feedback
+
+                alt AI service failure or incomplete result
+                    AI --> Backend: Return evaluation failure
+                    Backend -> DB: Record evaluation as failed or pending
+                    DB --> Backend: Confirm evaluation status
+
+                else Evaluation result generated
+                    AI --> Backend: Return estimated marks and feedback
+                    Backend -> Backend: Validate estimated mark range
+
+                    alt Estimated marks are invalid
+                        Backend -> DB: Record evaluation as failed or pending
+                        DB --> Backend: Confirm evaluation status
+
+                    else Estimated marks are valid
+                        Backend -> DB: Store AI estimate separately from final mark
+                        DB --> Backend: Confirm estimate storage
+                        Backend --> Frontend: Make estimate available to authorised teacher
+                    end
+                end
+            end
+        end
+    end
+end
+
+== UC-013: Review and Finalise Marks ==
+
+Teacher -> Frontend: Open submission review page
+Frontend -> Backend: Request submission and evaluation details
+Backend -> Backend: Verify teacher authentication and submission access permissions
+
+alt Teacher is not authorised
+    Backend --> Frontend: Return access denied error
+    Frontend --> Teacher: Display access denied message
+
+else Teacher is authorised
+    Backend -> DB: Retrieve answer, reference answer, rubric and AI estimate
+    DB --> Backend: Return available review information
+    Backend --> Frontend: Return submission review details
+    Frontend --> Teacher: Display answer, reference, rubric and AI estimate
+
+    Teacher -> Frontend: Enter or adjust final marks
+
+    alt Teacher cancels finalisation
+        Teacher -> Frontend: Cancel finalisation
+        Frontend --> Teacher: Display result remains unfinalised
+
+    else Teacher confirms final marks
+        Teacher -> Frontend: Confirm final marks
+        Frontend -> Backend: Send teacher-finalised marks
+        Backend -> Backend: Validate final mark against permitted range
+
+        alt Final mark is outside permitted range
+            Backend --> Frontend: Return mark validation error
+            Frontend --> Teacher: Display invalid mark message
+
+        else Final marks are valid
+            Backend -> DB: Store teacher-finalised marks separately from AI estimate
+            DB --> Backend: Return final mark save result
+
+            alt Final mark storage fails
+                Backend --> Frontend: Return finalisation failure
+                Frontend --> Teacher: Display save failure message
+
+            else Final marks saved successfully
+                Backend --> Frontend: Return finalisation confirmation
+                Frontend --> Teacher: Display final marks confirmation
+            end
+        end
+    end
+end
+
+@enduml
