@@ -1,0 +1,69 @@
+digraph NoteAI_Process5 {
+  graph [layout=neato, splines=polyline, overlap=false, outputorder=edgesfirst,
+         bgcolor="#F4F7FB", pad=0.35, margin=0.1,
+         label="NOTE AI | LEVEL 1 DATA FLOW DIAGRAM\nProcess 5.0 – AI Evaluation and Teacher Review",
+         labelloc="t", labeljust="c", fontsize=20, fontname="Arial", fontcolor="#1B2F49",
+         nodesep=0.45, ranksep=0.7];
+  node [fontname="Arial", fontsize=9, color="#173B63", fontcolor="#1F3044",
+        penwidth=1.6, style=filled, margin="0.14,0.10", pin=true];
+  edge [fontname="Arial", fontsize=7, color="#557493", fontcolor="#1F3044",
+        penwidth=1.15, arrowsize=0.7];
+
+  // External entity, processes and data stores. Positions follow the approved PNG layout.
+  Teacher [label="TEACHER", shape=box, fillcolor="#DDF1FF", pos="1.25,8.45!", width=1.55, height=0.70];
+  P51 [label="5.1\nRECEIVE EVALUATION\n& REVIEW REQUEST", shape=ellipse, fillcolor="#E5F0FF", pos="3.75,8.45!", width=2.05, height=0.95];
+  P52 [label="5.2\nVALIDATE EVALUATION\n& REVIEW PERMISSIONS", shape=ellipse, fillcolor="#E5F0FF", pos="3.75,6.15!", width=2.05, height=0.95];
+  D4 [label="D4\nASSESSMENTS, QUESTIONS\n& RUBRICS", shape=cylinder, fillcolor="#FFF1C5", pos="1.15,6.15!", width=2.0, height=0.95];
+  P53 [label="5.3\nRETRIEVE SUBMITTED\nANSWERS", shape=ellipse, fillcolor="#E5F0FF", pos="1.55,3.20!", width=2.05, height=0.95];
+  P54 [label="5.4\nRETRIEVE EVALUATION\nCRITERIA", shape=ellipse, fillcolor="#E5F0FF", pos="4.70,3.20!", width=2.05, height=0.95];
+  D5 [label="D5\nSUBMISSIONS\n& EVALUATIONS", shape=cylinder, fillcolor="#FFF1C5", pos="8.00,5.25!", width=2.0, height=0.95];
+  P55 [label="5.5\nGENERATE AI EVALUATION\nESTIMATE", shape=ellipse, fillcolor="#E5F0FF", pos="9.10,8.05!", width=2.05, height=0.95];
+  P56 [label="5.6\nVALIDATE & STORE\nAI EVALUATION", shape=ellipse, fillcolor="#E5F0FF", pos="12.05,5.95!", width=2.05, height=0.95];
+  P57 [label="5.7\nREVIEW & FINALISE\nMARKS", shape=ellipse, fillcolor="#E5F0FF", pos="16.00,7.55!", width=2.05, height=0.95];
+  P58 [label="5.8\nSTORE FINAL EVALUATION\n& REVIEW STATUS", shape=ellipse, fillcolor="#E5F0FF", pos="16.00,2.55!", width=2.05, height=0.95];
+
+  // Numbered data flows. The matching descriptions appear in the key below.
+  Teacher -> P51 [xlabel="01", tooltip="Teacher review request / review decision / adjusted marks"];
+  P51 -> Teacher [xlabel="02", tooltip="Submission / AI estimate / feedback / evaluation status / finalisation result"];
+  P51 -> P52 [xlabel="03", tooltip="Request details / teacher identity / submission ID / operation"];
+  P52 -> P51 [xlabel="04", tooltip="Permission decision / validation status"];
+  P52 -> D4 [xlabel="05", tooltip="Assessment ownership / teacher association lookup"];
+  D4 -> P52 [xlabel="06", tooltip="Assessment / teacher association data"];
+  P52 -> D5 [xlabel="07", tooltip="Submission identity / status lookup"];
+  D5 -> P52 [xlabel="08", tooltip="Submission record / status"];
+  P52 -> P53 [xlabel="09", tooltip="Authorised answer retrieval request / submission ID"];
+  P52 -> P54 [xlabel="10", tooltip="Authorised criteria retrieval request / assessment and question IDs"];
+  P53 -> D5 [xlabel="11", tooltip="Submitted answer retrieval request"];
+  D5 -> P53 [xlabel="12", tooltip="Submitted answers / submission details"];
+  P54 -> D4 [xlabel="13", tooltip="Reference answer / maximum marks / rubric retrieval request"];
+  D4 -> P54 [xlabel="14", tooltip="Reference answers / maximum marks / rubrics"];
+  P55 -> P56 [xlabel="15", tooltip="Estimated marks / feedback / evaluation method metadata"];
+  P56 -> P57 [xlabel="16", tooltip="Validated AI estimate / feedback / evaluation status"];
+  P56 -> D5 [xlabel="17", tooltip="AI estimates / feedback / evaluation status"];
+  D5 -> P56 [xlabel="18", tooltip="Stored AI evaluation record / storage status"];
+  P57 -> P58 [xlabel="19", tooltip="Confirmed teacher-finalised mark / review details"];
+  P58 -> D5 [xlabel="20", tooltip="Teacher-finalised marks / review status / reviewer details"];
+  P53 -> P55 [xlabel="21", tooltip="Submitted descriptive answers / question details"];
+  P54 -> P55 [xlabel="22", tooltip="Reference answers / maximum marks / rubric criteria"];
+  P53 -> P57 [xlabel="23", tooltip="Submitted answers / question details for teacher review"];
+  P54 -> P57 [xlabel="24", tooltip="Reference answers / rubric criteria for teacher review"];
+  P51 -> P57 [xlabel="25", tooltip="Authorised teacher review request / review decision / adjusted mark"];
+  P57 -> P51 [xlabel="26", tooltip="Review validation result / invalid mark or cancellation"];
+  P58 -> P51 [xlabel="27", tooltip="Finalisation result / storage confirmation or failure"];
+
+  // Data-flow key (27 entries), retained in the source for traceability.
+  FlowKey [shape=plain, style=filled, color="#F4F7FB", fillcolor="#F4F7FB", fontcolor="#1F3044", pos="9.0,-1.0!", label=<
+    <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="3" CELLPADDING="2">
+      <TR><TD COLSPAN="3"><FONT FACE="Arial" COLOR="#536B85" POINT-SIZE="12"><B>DATA-FLOW KEY</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>01</B>  Teacher review request / review decision / adjusted marks</FONT></TD><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>02</B>  Submission / AI estimate / feedback / evaluation status / finalisation result</FONT></TD><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>03</B>  Request details / teacher identity / submission ID / operation</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>04</B>  Permission decision / validation status</FONT></TD><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>05</B>  Assessment ownership / teacher association lookup</FONT></TD><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>06</B>  Assessment / teacher association data</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>07</B>  Submission identity / status lookup</FONT></TD><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>08</B>  Submission record / status</FONT></TD><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>09</B>  Authorised answer retrieval request / submission ID</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>10</B>  Authorised criteria retrieval request / assessment and question IDs</FONT></TD><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>11</B>  Submitted answer retrieval request</FONT></TD><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>12</B>  Submitted answers / submission details</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>13</B>  Reference answer / maximum marks / rubric retrieval request</FONT></TD><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>14</B>  Reference answers / maximum marks / rubrics</FONT></TD><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>15</B>  Estimated marks / feedback / evaluation method metadata</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>16</B>  Validated AI estimate / feedback / evaluation status</FONT></TD><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>17</B>  AI estimates / feedback / evaluation status</FONT></TD><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>18</B>  Stored AI evaluation record / storage status</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>19</B>  Confirmed teacher-finalised mark / review details</FONT></TD><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>20</B>  Teacher-finalised marks / review status / reviewer details</FONT></TD><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>21</B>  Submitted descriptive answers / question details</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>22</B>  Reference answers / maximum marks / rubric criteria</FONT></TD><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>23</B>  Submitted answers / question details for teacher review</FONT></TD><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>24</B>  Reference answers / rubric criteria for teacher review</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>25</B>  Authorised teacher review request / review decision / adjusted mark</FONT></TD><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>26</B>  Review validation result / invalid mark or cancellation</FONT></TD><TD ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="7" COLOR="#1F3044"><B>27</B>  Finalisation result / storage confirmation or failure</FONT></TD></TR>
+    </TABLE>>];
+  // Shape convention: ellipses = processes; cylinders = data stores; rectangle = external entity.
+}

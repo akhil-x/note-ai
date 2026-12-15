@@ -1,0 +1,103 @@
+@startuml
+top to bottom direction
+skinparam backgroundColor #F4F7FB
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam ArrowColor #557493
+skinparam ArrowThickness 1.2
+skinparam packageStyle rectangle
+skinparam rectangle {
+  BackgroundColor #E5F0FF
+  BorderColor #173B63
+  FontColor #1F3044
+}
+skinparam database {
+  BackgroundColor #FFF1C5
+  BorderColor #98752D
+  FontColor #1F3044
+}
+skinparam actor {
+  BorderColor #173B63
+  BackgroundColor #DDF1FF
+}
+title NOTE AI | LEVEL 1 DATA FLOW DIAGRAM\nProcess 5.0 – AI Evaluation and Teacher Review
+
+actor "TEACHER" as Teacher
+
+package "A. REQUEST, PERMISSIONS & DATA RETRIEVAL" {
+  usecase "5.1\nRECEIVE EVALUATION\n& REVIEW REQUEST" as P51
+  usecase "5.2\nVALIDATE EVALUATION\n& REVIEW PERMISSIONS" as P52
+  database "D4\nASSESSMENTS, QUESTIONS\n& RUBRICS" as D4
+  usecase "5.3\nRETRIEVE SUBMITTED\nANSWERS" as P53
+  usecase "5.4\nRETRIEVE EVALUATION\nCRITERIA" as P54
+}
+package "B. AI EVALUATION & TEACHER REVIEW" {
+  database "D5\nSUBMISSIONS\n& EVALUATIONS" as D5
+  usecase "5.5\nGENERATE AI EVALUATION\nESTIMATE" as P55
+  usecase "5.6\nVALIDATE & STORE\nAI EVALUATION" as P56
+  usecase "5.7\nREVIEW & FINALISE\nMARKS" as P57
+  usecase "5.8\nSTORE FINAL EVALUATION\n& REVIEW STATUS" as P58
+}
+
+Teacher -right-> P51 : 01
+P51 -left-> Teacher : 02
+P51 -down-> P52 : 03
+P52 -up-> P51 : 04
+P52 -left-> D4 : 05
+D4 -right-> P52 : 06
+P52 -right-> D5 : 07
+D5 -left-> P52 : 08
+P52 -left-> P53 : 09
+P52 -down-> P54 : 10
+P53 -right-> D5 : 11
+D5 -left-> P53 : 12
+P54 -left-> D4 : 13
+D4 -right-> P54 : 14
+P55 -down-> P56 : 15
+P56 -right-> P57 : 16
+P56 -left-> D5 : 17
+D5 -right-> P56 : 18
+P57 -down-> P58 : 19
+P58 -left-> D5 : 20
+P53 -up-> P55 : 21
+P54 -up-> P55 : 22
+P53 -right-> P57 : 23
+P54 -right-> P57 : 24
+P51 -right-> P57 : 25
+P57 -left-> P51 : 26
+P58 -up-> P51 : 27
+
+note bottom
+DATA-FLOW KEY
+
+01  Teacher review request / review decision / adjusted marks
+02  Submission / AI estimate / feedback / evaluation status / finalisation result
+03  Request details / teacher identity / submission ID / operation
+04  Permission decision / validation status
+05  Assessment ownership / teacher association lookup
+06  Assessment / teacher association data
+07  Submission identity / status lookup
+08  Submission record / status
+09  Authorised answer retrieval request / submission ID
+10  Authorised criteria retrieval request / assessment and question IDs
+11  Submitted answer retrieval request
+12  Submitted answers / submission details
+13  Reference answer / maximum marks / rubric retrieval request
+14  Reference answers / maximum marks / rubrics
+15  Estimated marks / feedback / evaluation method metadata
+16  Validated AI estimate / feedback / evaluation status
+17  AI estimates / feedback / evaluation status
+18  Stored AI evaluation record / storage status
+19  Confirmed teacher-finalised mark / review details
+20  Teacher-finalised marks / review status / reviewer details
+21  Submitted descriptive answers / question details
+22  Reference answers / maximum marks / rubric criteria
+23  Submitted answers / question details for teacher review
+24  Reference answers / rubric criteria for teacher review
+25  Authorised teacher review request / review decision / adjusted mark
+26  Review validation result / invalid mark or cancellation
+27  Finalisation result / storage confirmation or failure
+
+end note
+
+@enduml

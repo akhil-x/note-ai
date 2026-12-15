@@ -102,10 +102,11 @@ All notable project changes will be recorded here.
 - Initial use-case diagram completed as a draft.
 - Initial Context Diagram completed as a draft.
 - Level 0 DFD completed as an initial draft.
-- Level 1 DFDs for Processes 1.0, 2.0, and 3.0 completed as initial drafts.
-- Level 1 DFDs for Processes 4.0, 5.0, and 6.0 remain pending.
+
+- Level 1 DFDs for Processes 1.0, 2.0, 3.0, 4.0, and 5.0 completed as initial drafts.
+- Level 1 DFD for Process 6.0 remains pending.
 - Additional UML diagrams, system architecture, database design, and API/UI design remain pending.
-- SRS and diagrams remain subject to supervisor review and app
+- SRS and diagrams remain subject to supervisor review and approval.
 
 ### Level 1 DFD – Process 4.0
 
@@ -122,6 +123,20 @@ All notable project changes will be recorded here.
 - Excluded draft saving from the initial design.
 - Kept AI evaluation and teacher review within Process 5.0.
 
+### Level 1 DFD - Process 5.0
+
+- Added Level 1 DFD for Process 5.0 - AI Evaluation and Teacher Review.
+- Defined eight subprocesses covering evaluation requests, permission validation, submitted-answer retrieval, evaluation-criteria retrieval, AI evaluation, validation, teacher review and finalisation.
+- Included D4 - Assessments, Questions and Rubrics.
+- Included D5 - Submissions and Evaluations.
+- Represented AI-generated evaluation estimates separately from teacher-finalised marks.
+- Included validation and storage of AI evaluation records.
+- Included teacher review, mark adjustment and finalisation flows.
+- Created Graphviz DOT and PlantUML source files.
+- Generated SVG and PNG diagram outputs.
+- Reviewed the rendered diagram and verified all eight subprocesses.
+- Validated the generated SVG XML.
+- Retained the diagram as an initial draft pending supervisor review and approval.
 ## [0.5.0] — Planned
 - Core frontend, backend, and database implementation.
 

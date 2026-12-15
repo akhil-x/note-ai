@@ -378,3 +378,49 @@ This document records actual project activities, decisions, challenges, and prog
 ### Next Activities
 - Update the project changelog and task tracker.
 - Continue with Level 1 DFD for Process 5.0 — AI Evaluation and Teacher Review.
+
+---
+
+## Entry 011 - 15 December 2026
+
+### Work Completed
+- Reviewed the SRS requirements related to AI Evaluation and Teacher Review.
+- Created the Level 1 DFD for Process 5.0 - AI Evaluation and Teacher Review.
+- Decomposed Process 5.0 into eight subprocesses:
+  - 5.1 Receive Evaluation and Review Request.
+  - 5.2 Validate Evaluation and Review Permissions.
+  - 5.3 Retrieve Submitted Answers.
+  - 5.4 Retrieve Evaluation Criteria.
+  - 5.5 Generate AI Evaluation Estimate.
+  - 5.6 Validate and Store AI Evaluation.
+  - 5.7 Review and Finalise Marks.
+  - 5.8 Store Final Evaluation and Review Status.
+- Included D4 - Assessments, Questions and Rubrics.
+- Included D5 - Submissions and Evaluations.
+- Represented the teacher review and finalisation of AI-generated evaluation estimates.
+- Prepared Graphviz DOT and PlantUML source files.
+- Generated the SVG and PNG diagram outputs.
+
+### Decisions
+- Retained eight subprocesses for Process 5.0.
+- Kept AI-generated marks as estimates subject to teacher review.
+- Included validation before storing AI evaluation records.
+- Represented teacher-finalised marks and review status in D5.
+- Kept the SRS and DFD as drafts pending supervisor review and approval.
+
+### Verification
+- Verified the presence of all eight subprocesses.
+- Verified D4 and D5 data-store references.
+- Reviewed the rendered Process 5.0 PNG.
+- Confirmed all four diagram files exist and have non-zero file sizes.
+- Validated the generated SVG as XML.
+
+### Current Status
+- Level 1 Process 5.0 - AI Evaluation and Teacher Review completed as an initial draft.
+- Process 6.0 - Results and Performance Reporting remains to be documented.
+- All DFDs remain subject to supervisor review and approval.
+
+### Next Activities
+- Update the project changelog.
+- Commit and push the Process 5.0 documentation.
+- Complete and document Level 1 DFD for Process 6.0 - Results and Performance Reporting.
