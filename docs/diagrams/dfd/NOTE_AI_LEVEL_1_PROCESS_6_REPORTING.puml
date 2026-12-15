@@ -1,0 +1,80 @@
+@startuml NOTE_AI_LEVEL_1_PROCESS_6_REPORTING
+title NOTE AI | LEVEL 1 DATA FLOW DIAGRAM\nProcess 6.0 - Results and Performance Reporting
+
+left to right direction
+skinparam backgroundColor #F2F6FB
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam shadowing false
+skinparam ArrowColor #557A9E
+skinparam ArrowFontColor #344F6B
+skinparam ArrowFontSize 9
+skinparam usecase {
+  BackgroundColor #E3EFFC
+  BorderColor #173B63
+  FontColor #1F3044
+}
+skinparam database {
+  BackgroundColor #FFF0BF
+  BorderColor #A47B28
+  FontColor #1F3044
+}
+skinparam rectangle {
+  BackgroundColor #DCEFFC
+  BorderColor #173B63
+  FontColor #1F3044
+}
+
+rectangle "STUDENT" as Student
+rectangle "TEACHER" as Teacher
+
+usecase "6.1\nRECEIVE RESULTS /\nREPORT REQUEST" as P61
+usecase "6.2\nVALIDATE ACCESS &\nREPORTING SCOPE" as P62
+usecase "6.3\nRETRIEVE EVALUATION\nRECORDS" as P63
+usecase "6.4\nRETRIEVE ASSESSMENT\nDETAILS" as P64
+usecase "6.5\nCALCULATE PERFORMANCE\nMETRICS" as P65
+usecase "6.6\nGENERATE RESULTS &\nPERFORMANCE REPORT" as P66
+usecase "6.7\nPRESENT RESULTS &\nREPORT" as P67
+
+database "D1\nUSER ACCOUNTS\n& ROLES" as D1
+database "D5\nSUBMISSIONS\n& EVALUATIONS" as D5
+database "D4\nASSESSMENTS, QUESTIONS\n& RUBRICS" as D4
+
+Student --> P61 : 01
+Teacher --> P61 : 02
+P61 --> P62 : 03
+P62 --> D1 : 04
+D1 --> P62 : 05
+P62 --> P63 : 06
+P63 --> D5 : 07
+D5 --> P63 : 08
+P63 --> P64 : 09
+P64 --> D4 : 10
+D4 --> P64 : 11
+D4 --> P65 : 12
+D5 --> P65 : 13
+P65 --> P66 : 14
+P66 --> P67 : 15
+P67 --> Student : 16
+P67 --> Teacher : 17
+
+legend bottom
+  01 Student results / progress report request
+  02 Teacher class results / performance report request
+  03 Request details / user identity / report type
+  04 User identity / role / access lookup
+  05 Account details / assigned role / permissions
+  06 Authorised results retrieval request / scope
+  07 Authorised submission / evaluation query
+  08 Released submission records / teacher-finalised marks / status
+  09 Evaluation records / assessment IDs
+  10 Assessment / question / grading details lookup
+  11 Assessment structure / maximum marks / criteria
+  12 Assessment details / maximum marks / grading context
+  13 Released marks / evaluation results / student IDs
+  14 Calculated scores / progress indicators / metrics
+  15 Generated report / results summary
+  16 Personal results / scores / progress summary
+  17 Authorised class performance / student results report
+endlegend
+@enduml

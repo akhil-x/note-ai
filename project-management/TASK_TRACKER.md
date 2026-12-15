@@ -90,7 +90,7 @@ Legend:
 - [x] Create Level 1 DFD for Process 3.0 — AI Learning Assistance and Document Q&A.
 - [x] Create Level 1 DFD for Process 4.0 — Assessment Management and Submission.
 - [x] Create Level 1 DFD for Process 5.0 — AI Evaluation and Teacher Review.
-- [ ] Create Level 1 DFD for Process 6.0 — Results and Performance Reporting.
+- [x] Create Level 1 DFD for Process 6.0 — Results and Performance Reporting.
 - [ ] Create remaining UML diagrams.
 - [ ] Define and validate major system workflows.
 - [!] Review and validate diagrams with the project supervisor.

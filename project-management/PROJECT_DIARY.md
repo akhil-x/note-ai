@@ -424,3 +424,51 @@ This document records actual project activities, decisions, challenges, and prog
 - Update the project changelog.
 - Commit and push the Process 5.0 documentation.
 - Complete and document Level 1 DFD for Process 6.0 - Results and Performance Reporting.
+---
+
+## Entry 012 - 15 December 2026
+
+### Work Completed
+- Reviewed the SRS requirements related to Results and Performance Reporting.
+- Created the Level 1 DFD for Process 6.0 - Results and Performance Reporting.
+- Decomposed Process 6.0 into seven subprocesses:
+  - 6.1 Receive Results / Report Request.
+  - 6.2 Validate Access and Reporting Scope.
+  - 6.3 Retrieve Evaluation Records.
+  - 6.4 Retrieve Assessment Details.
+  - 6.5 Calculate Performance Metrics.
+  - 6.6 Generate Results and Performance Report.
+  - 6.7 Present Results and Report.
+- Included Student and Teacher as external entities.
+- Included D1 - User Accounts and Roles.
+- Included D4 - Assessments, Questions and Rubrics.
+- Included D5 - Submissions and Evaluations.
+- Represented student personal results and teacher class-performance reports.
+- Prepared Graphviz DOT and PlantUML source files.
+- Generated SVG and PNG diagram outputs.
+
+### Decisions
+- Retained seven subprocesses for Process 6.0.
+- Required access and reporting-scope validation before retrieving results.
+- Used D5 for evaluation and submission records.
+- Used D4 for assessment details and grading context.
+- Kept student personal results separate from teacher class-performance reports.
+- Retained the DFD as an initial draft pending supervisor review and approval.
+
+### Verification
+- Verified all seven subprocesses.
+- Verified Student and Teacher external entities.
+- Verified D1, D4 and D5 data-store references.
+- Reviewed the rendered Process 6.0 PNG.
+- Confirmed all four diagram files exist and have non-zero file sizes.
+- Validated the generated SVG as XML.
+
+### Current Status
+- Level 1 Process 6.0 - Results and Performance Reporting completed as an initial draft.
+- Level 1 DFDs for all six major processes have initial drafts.
+- All DFDs remain subject to supervisor review and approval.
+
+### Next Activities
+- Commit and push the Process 6.0 documentation.
+- Continue system architecture, database design and remaining UML documentation.
+- Prepare the DFDs for supervisor review.

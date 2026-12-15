@@ -1,0 +1,83 @@
+digraph NoteAI_Level1_Process6 {
+    graph [
+        layout=neato,
+        label="NOTE AI | LEVEL 1 DATA FLOW DIAGRAM\nProcess 6.0 - Results and Performance Reporting",
+        labelloc="t",
+        labeljust="c",
+        fontsize=19,
+        fontname="Arial",
+        fontcolor="#1B2F49",
+        splines=ortho,
+        overlap=false,
+        sep="+12",
+        pad=0.35,
+        bgcolor="#F2F6FB",
+        outputorder=edgesfirst,
+        forcelabels=true
+    ];
+
+    node [
+        pin=true,
+        fontname="Arial",
+        fontsize=10,
+        color="#173B63",
+        fontcolor="#1F3044",
+        penwidth=1.6,
+        style="filled",
+        margin="0.16,0.10"
+    ];
+
+    edge [
+        fontname="Arial",
+        fontsize=8,
+        color="#557A9E",
+        fontcolor="#344F6B",
+        penwidth=1.15,
+        arrowsize=0.75
+    ];
+
+    Student [label="STUDENT", shape=box, fillcolor="#DCEFFC", width=1.45, height=0.68, pos="1.1,8.0!"];
+    Teacher [label="TEACHER", shape=box, fillcolor="#DCEFFC", width=1.45, height=0.68, pos="1.1,4.45!"];
+
+    D1 [label="D1\nUSER ACCOUNTS\n& ROLES", shape=cylinder, fillcolor="#FFF0BF", color="#A47B28", width=1.95, height=0.86, pos="6.7,6.15!"];
+    D5 [label="D5\nSUBMISSIONS\n& EVALUATIONS", shape=cylinder, fillcolor="#FFF0BF", color="#A47B28", width=1.95, height=0.86, pos="10.0,6.15!"];
+    D4 [label="D4\nASSESSMENTS, QUESTIONS\n& RUBRICS", shape=cylinder, fillcolor="#FFF0BF", color="#A47B28", width=2.20, height=0.86, pos="13.3,6.15!"];
+
+    P61 [label="6.1\nRECEIVE RESULTS /\nREPORT REQUEST", shape=ellipse, fillcolor="#E3EFFC", width=1.95, height=0.92, pos="3.8,8.0!"];
+    P62 [label="6.2\nVALIDATE ACCESS &\nREPORTING SCOPE", shape=ellipse, fillcolor="#E3EFFC", width=1.95, height=0.92, pos="6.7,8.0!"];
+    P63 [label="6.3\nRETRIEVE EVALUATION\nRECORDS", shape=ellipse, fillcolor="#E3EFFC", width=1.95, height=0.92, pos="10.0,8.0!"];
+    P64 [label="6.4\nRETRIEVE ASSESSMENT\nDETAILS", shape=ellipse, fillcolor="#E3EFFC", width=1.95, height=0.92, pos="13.3,8.0!"];
+    P65 [label="6.5\nCALCULATE PERFORMANCE\nMETRICS", shape=ellipse, fillcolor="#E3EFFC", width=2.15, height=0.92, pos="13.3,4.45!"];
+    P66 [label="6.6\nGENERATE RESULTS &\nPERFORMANCE REPORT", shape=ellipse, fillcolor="#E3EFFC", width=2.20, height=0.92, pos="10.0,4.45!"];
+    P67 [label="6.7\nPRESENT RESULTS &\nREPORT", shape=ellipse, fillcolor="#E3EFFC", width=2.00, height=0.92, pos="6.7,4.45!"];
+
+    // Data-flow numbering is shown on connectors; full descriptions appear in the key.
+    Student -> P61 [xlabel="01"];
+    Teacher -> P61 [xlabel="02", constraint=false];
+    P61 -> P62 [xlabel="03"];
+    P62 -> D1 [xlabel="04"];
+    D1 -> P62 [xlabel="05", constraint=false];
+    P62 -> P63 [xlabel="06"];
+    P63 -> D5 [xlabel="07"];
+    D5 -> P63 [xlabel="08", constraint=false];
+    P63 -> P64 [xlabel="09"];
+    P64 -> D4 [xlabel="10"];
+    D4 -> P64 [xlabel="11", constraint=false];
+    D4 -> P65 [xlabel="12"];
+    D5 -> P65 [xlabel="13", constraint=false];
+    P65 -> P66 [xlabel="14"];
+    P66 -> P67 [xlabel="15"];
+    P67 -> Student [xlabel="16", constraint=false];
+    P67 -> Teacher [xlabel="17", constraint=false];
+
+    Key [shape=plain, pin=true, pos="8.2,1.75!", style=filled, fillcolor="#F2F6FB", color="#F2F6FB", fontcolor="#1F3044", label=<
+      <TABLE BGCOLOR="#F2F6FB" BORDER="0" CELLBORDER="0" CELLSPACING="24" CELLPADDING="6">
+        <TR><TD COLSPAN="3"><FONT FACE="Arial" POINT-SIZE="12" COLOR="#526F8E"><B>DATA-FLOW KEY</B></FONT></TD></TR>
+        <TR>
+          <TD WIDTH="470" ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="10.5" COLOR="#1F3044">01  Student results / progress report request<BR ALIGN="LEFT"/>02  Teacher class results / performance report request<BR ALIGN="LEFT"/>03  Request details / user identity / report type<BR ALIGN="LEFT"/>04  User identity / role / access lookup<BR ALIGN="LEFT"/>05  Account details / assigned role / permissions<BR ALIGN="LEFT"/>06  Authorised results retrieval request / scope</FONT></TD>
+          <TD WIDTH="470" ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="10.5" COLOR="#1F3044">07  Authorised submission / evaluation query<BR ALIGN="LEFT"/>08  Released submission records / teacher-finalised marks / status<BR ALIGN="LEFT"/>09  Evaluation records / assessment IDs<BR ALIGN="LEFT"/>10  Assessment / question / grading details lookup<BR ALIGN="LEFT"/>11  Assessment structure / maximum marks / criteria<BR ALIGN="LEFT"/>12  Assessment details / maximum marks / grading context</FONT></TD>
+          <TD WIDTH="470" ALIGN="LEFT"><FONT FACE="Arial" POINT-SIZE="10.5" COLOR="#1F3044">13  Released marks / evaluation results / student IDs<BR ALIGN="LEFT"/>14  Calculated scores / progress indicators / metrics<BR ALIGN="LEFT"/>15  Generated report / results summary<BR ALIGN="LEFT"/>16  Personal results / scores / progress summary<BR ALIGN="LEFT"/>17  Authorised class performance / student results report</FONT></TD>
+        </TR>
+      </TABLE>
+    >];
+}

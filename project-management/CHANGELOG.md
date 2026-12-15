@@ -103,8 +103,7 @@ All notable project changes will be recorded here.
 - Initial Context Diagram completed as a draft.
 - Level 0 DFD completed as an initial draft.
 
-- Level 1 DFDs for Processes 1.0, 2.0, 3.0, 4.0, and 5.0 completed as initial drafts.
-- Level 1 DFD for Process 6.0 remains pending.
+- Level 1 DFDs for Processes 1.0, 2.0, 3.0, 4.0, 5.0, and 6.0 completed as initial drafts.
 - Additional UML diagrams, system architecture, database design, and API/UI design remain pending.
 - SRS and diagrams remain subject to supervisor review and approval.
 
@@ -135,6 +134,21 @@ All notable project changes will be recorded here.
 - Created Graphviz DOT and PlantUML source files.
 - Generated SVG and PNG diagram outputs.
 - Reviewed the rendered diagram and verified all eight subprocesses.
+- Validated the generated SVG XML.
+- Retained the diagram as an initial draft pending supervisor review and approval.
+
+### Level 1 DFD - Process 6.0
+
+- Added Level 1 DFD for Process 6.0 - Results and Performance Reporting.
+- Defined seven subprocesses covering report requests, access validation, evaluation retrieval, assessment retrieval, performance calculation, report generation and presentation.
+- Included Student and Teacher as external entities.
+- Included D1 - User Accounts and Roles.
+- Included D4 - Assessments, Questions and Rubrics.
+- Included D5 - Submissions and Evaluations.
+- Represented student personal results and teacher class-performance reports.
+- Created Graphviz DOT and PlantUML source files.
+- Generated SVG and PNG diagram outputs.
+- Reviewed the rendered diagram and verified all seven subprocesses.
 - Validated the generated SVG XML.
 - Retained the diagram as an initial draft pending supervisor review and approval.
 ## [0.5.0] — Planned
