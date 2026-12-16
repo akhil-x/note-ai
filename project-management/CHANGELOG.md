@@ -192,3 +192,17 @@ All notable project changes will be recorded here.
 - Reviewed all six rendered diagrams for readability and workflow representation.
 - Validated the PlantUML source content using PowerShell checks.
 - Retained all six diagrams as initial drafts pending supervisor review and approval.
+
+### Database Design - Initial Draft
+
+- Added the initial Note AI Database Design document under docs/database-design/.
+- Defined a proposed ten-collection MongoDB design.
+- Documented collection fields, relationships, indexes and validation rules.
+- Added business rules for authentication, document ownership, assessment assignments, submissions, evaluation and result release.
+- Documented AI evaluation estimates separately from teacher-finalised marks.
+- Defined a separate evaluation review-history collection.
+- Documented security, data ownership, access control and backend validation requirements.
+- Added data workflow descriptions, DFD traceability, Mongoose implementation guidance and open design decisions.
+- Validated the document structure and consistency using eight PowerShell checks.
+- Retained the database design as an initial proposal pending supervisor review and approval.
+- Database schemas and collections have not yet been implemented.

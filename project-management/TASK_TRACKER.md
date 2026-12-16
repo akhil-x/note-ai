@@ -100,8 +100,8 @@ Legend:
 - [x] Prepare initial system architecture design and high-level diagram (pending supervisor review).
 - [!] Review and obtain supervisor approval for the system architecture.
 - [ ] Create Entity Relationship (ER) diagram.
-- [ ] Identify database entities and relationships.
-- [ ] Design MongoDB collections.
+- [x] Identify database entities and relationships.
+- [x] Prepare the proposed MongoDB collection design.
 - [ ] Define API endpoints.
 - [ ] Design frontend component structure.
 - [ ] Design UI/UX screens.
@@ -113,7 +113,8 @@ Legend:
 - [ ] Review and approve SRS.
 - [x] Prepare initial system architecture documentation (pending supervisor review).
 - [!] Review and approve system architecture documentation with the project supervisor.
-- [ ] Complete database design documentation.
+- [x] Prepare the initial database design documentation (pending supervisor review).
+- [!] Review and obtain supervisor approval for the database design.
 - [ ] Complete API design documentation.
 - [ ] Complete UML and DFD documentation.
 - [ ] Review and update project documentation.

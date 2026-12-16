@@ -561,3 +561,56 @@ This document records actual project activities, decisions, challenges, and prog
 - Incorporate supervisor feedback and resolve relevant open technical decisions.
 - Continue database design, API design and remaining technical documentation.
 - Commit and push the reviewed Phase 1 documentation when ready.
+
+## Entry 015 - 16 December 2026
+
+### Work Completed
+- Prepared the initial Note AI Database Design document at docs/database-design/NOTE_AI_DATABASE_DESIGN.md.
+- Defined a proposed MongoDB database design consisting of ten collections.
+- Documented collection fields, relationships, indexes, validation rules and security considerations.
+- Mapped the proposed database collections to the six major processes represented in the Level 0 and Level 1 DFDs.
+- Documented the main data workflows and Mongoose implementation guidance.
+- Recorded assumptions, limitations and open design decisions.
+- Reviewed the document for consistency across its collection specifications, business rules, workflows and design decisions.
+
+### Proposed Collections
+- users
+- documents
+- processedContents
+- documentChunks
+- generatedMaterials
+- assessments
+- assessmentAssignments
+- submissions
+- evaluations
+- evaluationReviews
+
+### Design Decisions
+- Enforced a single submission attempt per assessment assignment.
+- Kept AI-estimated marks separate from teacher-finalised marks.
+- Maintained a separate evaluation review-history collection.
+- Retained manual teacher-controlled result release.
+- Defined overdue assignment status as dynamically calculated rather than stored.
+- Kept uploaded files and sensitive document access under backend control.
+- Retained unresolved technical choices as documented open design decisions.
+
+### Verification
+- Verified that all 14 main document sections are present.
+- Verified all ten collection subsections.
+- Checked that the duplicate evaluationStatus schema field is absent.
+- Verified the overdue assignment and teacher-finalisation rules.
+- Confirmed that outdated wording from reviewed design decisions was removed.
+- Passed all eight final PowerShell validation checks.
+
+### Current Status
+- Initial Database Design document completed as a proposal.
+- Document is pending supervisor review and approval.
+- Database schemas and collections have not yet been implemented.
+- Entity Relationship Diagram (ERD) remains pending.
+- No formal supervisor approval has been recorded.
+
+### Next Activities
+- Commit and push the initial database design documentation and project-management updates.
+- Create and visually review the proposed ERD.
+- Review the database design and ERD with the project supervisor.
+- Incorporate supervisor feedback before implementation.
