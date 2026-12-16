@@ -614,3 +614,37 @@ This document records actual project activities, decisions, challenges, and prog
 - Create and visually review the proposed ERD.
 - Review the database design and ERD with the project supervisor.
 - Incorporate supervisor feedback before implementation.
+
+## Entry 016 - 17 December 2026
+
+### Work Completed
+- Completed the initial Entity Relationship Diagram (ERD) for Note AI.
+- Created the ERD using the proposed ten-collection MongoDB logical data model.
+- Represented the Document and AI Learning domain and the Assessment and Evaluation domain.
+- Included the users collection and its six user-reference relationships.
+- Represented primary user relationships using solid connectors and additional user references using dashed connectors.
+- Included primary keys, foreign-key references, embedded questions and answers, and relationship cardinalities.
+- Added the cardinality legend and explanatory footer.
+- Created the Graphviz DOT source and generated SVG and PNG exports under docs/diagrams/erd/.
+- Reviewed the corresponding PlantUML source and checked that it represents the same ten collections and user-reference relationships.
+- Used Graphviz for the final rendered exports; the PlantUML source has not been independently rendered or validated using PlantUML.
+- Validated the DOT source using Graphviz.
+- Reviewed the final rendered PNG for readability, relationship representation and layout consistency.
+
+### Design Decisions
+- Kept the ERD as a logical representation of the proposed MongoDB collections.
+- Represented questions[] within assessments and answers[] within submissions as embedded data rather than separate collections.
+- Used solid connectors for primary user relationships and dashed connectors for additional user references.
+- Retained backend validation of ObjectId references.
+
+### Current Status
+- Initial ERD draft completed.
+- ERD is consistent with the proposed ten-collection database design.
+- ERD and database design remain pending supervisor review and approval.
+- Database schemas and collections have not yet been implemented.
+- No formal supervisor approval has been recorded.
+
+### Next Activities
+- Review the database design and ERD with the project supervisor.
+- Incorporate supervisor feedback and resolve relevant design decisions.
+- Continue the remaining Phase 1 technical design documentation.

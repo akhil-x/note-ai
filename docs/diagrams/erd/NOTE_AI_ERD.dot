@@ -1,0 +1,159 @@
+// Note AI — Entity Relationship Diagram
+// Proposed MongoDB logical data model — 10 collections, 14 relationships.
+// Render: dot -Tsvg NOTE_AI_ERD_FINAL.dot -o NOTE_AI_ERD_FINAL.svg
+//         dot -Tpng -Gdpi=180 NOTE_AI_ERD_FINAL.dot -o NOTE_AI_ERD_FINAL.png
+
+digraph NOTE_AI_ERD {
+  graph [
+    rankdir=TB,
+    splines=ortho,
+    nodesep=0.55,
+    ranksep=0.78,
+    pad=0.28,
+    margin=0.10,
+    bgcolor="#f6f8fc",
+    outputorder=edgesfirst,
+    concentrate=false,
+    compound=true,
+    fontname="Arial",
+    labelloc="t",
+    label=<
+      <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="3">
+        <TR><TD><FONT FACE="Arial" POINT-SIZE="25" COLOR="#14213d"><B>NOTE AI — ENTITY RELATIONSHIP DIAGRAM</B></FONT></TD></TR>
+        <TR><TD><FONT FACE="Arial" POINT-SIZE="11" COLOR="#5d6b82">Proposed MongoDB logical data model • 10 collections • ObjectId references</FONT></TD></TR>
+      </TABLE>
+    >,
+    fontsize=11
+  ];
+
+  node [shape=plain, fontname="Arial"];
+  edge [fontname="Arial", fontsize=8, penwidth=1.25, arrowsize=0.65, color="#a45a32"];
+
+
+  diagramTitle [shape=plain, label=<
+    <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="2">
+      <TR><TD><FONT FACE="Arial" POINT-SIZE="25" COLOR="#14213d"><B>NOTE AI — ENTITY RELATIONSHIP DIAGRAM</B></FONT></TD></TR>
+      <TR><TD><FONT FACE="Arial" POINT-SIZE="11" COLOR="#5d6b82">Proposed MongoDB logical data model • 10 collections • ObjectId references</FONT></TD></TR>
+    </TABLE>
+  >];
+
+  users [label=<
+    <TABLE BORDER="1" COLOR="#294f83" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD WIDTH="270" BGCOLOR="#294f83" ALIGN="LEFT"><FONT COLOR="white" POINT-SIZE="11"><B>users</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#24324a" POINT-SIZE="9">PK  _id: ObjectId<BR ALIGN="LEFT"/>email: unique • role • status<BR ALIGN="LEFT"/>name • passwordHash</FONT></TD></TR>
+    </TABLE>
+  >];
+
+  subgraph cluster_learning {
+    label=<<FONT FACE="Arial" POINT-SIZE="13" COLOR="#245f66"><B>DOCUMENT &amp; AI LEARNING</B></FONT>>;
+    labelloc="t"; labeljust="l";
+    style="rounded,filled"; color="#8bbfc0"; fillcolor="#eaf4f3"; penwidth=1.25; margin=22;
+
+    documents [label=<
+      <TABLE BORDER="1" COLOR="#247a83" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+        <TR><TD WIDTH="270" BGCOLOR="#247a83" ALIGN="LEFT"><FONT COLOR="white" POINT-SIZE="10"><B>documents</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#24324a" POINT-SIZE="9">PK  _id: ObjectId<BR ALIGN="LEFT"/>FK  ownerId → users<BR ALIGN="LEFT"/>fileName • fileType • storageReference<BR ALIGN="LEFT"/>processingStatus • isDeleted</FONT></TD></TR>
+      </TABLE>
+    >];
+    processedContents [label=<
+      <TABLE BORDER="1" COLOR="#247a83" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+        <TR><TD WIDTH="270" BGCOLOR="#247a83" ALIGN="LEFT"><FONT COLOR="white" POINT-SIZE="10"><B>processedContents</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#24324a" POINT-SIZE="9">PK  _id: ObjectId<BR ALIGN="LEFT"/>FK  documentId → documents (unique)<BR ALIGN="LEFT"/>extractedText / textStorageReference<BR ALIGN="LEFT"/>processingStatus • processedAt</FONT></TD></TR>
+      </TABLE>
+    >];
+    generatedMaterials [label=<
+      <TABLE BORDER="1" COLOR="#247a83" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+        <TR><TD WIDTH="270" BGCOLOR="#247a83" ALIGN="LEFT"><FONT COLOR="white" POINT-SIZE="10"><B>generatedMaterials</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#24324a" POINT-SIZE="9">PK  _id: ObjectId<BR ALIGN="LEFT"/>FK  documentId → documents<BR ALIGN="LEFT"/>FK  userId → users<BR ALIGN="LEFT"/>materialType • content • sourceReferences</FONT></TD></TR>
+      </TABLE>
+    >];
+    documentChunks [label=<
+      <TABLE BORDER="1" COLOR="#247a83" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+        <TR><TD WIDTH="270" BGCOLOR="#247a83" ALIGN="LEFT"><FONT COLOR="white" POINT-SIZE="10"><B>documentChunks</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#24324a" POINT-SIZE="9">PK  _id: ObjectId<BR ALIGN="LEFT"/>FK  processedContentId → processedContents<BR ALIGN="LEFT"/>FK  documentId → documents<BR ALIGN="LEFT"/>chunkIndex • text • pageNumber</FONT></TD></TR>
+      </TABLE>
+    >];
+
+    documents -> processedContents [color="#247a83", tailport=sw, headport=nw];
+    documents -> generatedMaterials [color="#247a83", xlabel="1 : N • documentId", tailport=se, headport=n];
+    generatedMaterials -> processedContents [style=invis, weight=12, minlen=1];
+    processedContents -> documentChunks [color="#247a83", xlabel="1 : N", tailport=s, headport=n];
+  }
+
+  subgraph cluster_assessment {
+    label=<<FONT FACE="Arial" POINT-SIZE="13" COLOR="#8c4d2b"><B>ASSESSMENT &amp; EVALUATION</B></FONT>>;
+    labelloc="t"; labeljust="l";
+    style="rounded,filled"; color="#d0a184"; fillcolor="#f8eee7"; penwidth=1.25; margin=22;
+
+    assessments [label=<
+      <TABLE BORDER="1" COLOR="#a45a32" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+        <TR><TD WIDTH="270" BGCOLOR="#a45a32" ALIGN="LEFT"><FONT COLOR="white" POINT-SIZE="10"><B>assessments</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#24324a" POINT-SIZE="9">PK  _id: ObjectId<BR ALIGN="LEFT"/>FK  teacherId → users<BR ALIGN="LEFT"/>title • questions[] (embedded)<BR ALIGN="LEFT"/>totalMarks • availability • status</FONT></TD></TR>
+      </TABLE>
+    >];
+    assessmentAssignments [label=<
+      <TABLE BORDER="1" COLOR="#a45a32" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+        <TR><TD WIDTH="270" BGCOLOR="#a45a32" ALIGN="LEFT"><FONT COLOR="white" POINT-SIZE="10"><B>assessmentAssignments</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#24324a" POINT-SIZE="9">PK  _id: ObjectId<BR ALIGN="LEFT"/>FK  assessmentId → assessments<BR ALIGN="LEFT"/>FK  studentId → users<BR ALIGN="LEFT"/>dueDate • status • assignedAt</FONT></TD></TR>
+      </TABLE>
+    >];
+    submissions [label=<
+      <TABLE BORDER="1" COLOR="#a45a32" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+        <TR><TD WIDTH="270" BGCOLOR="#a45a32" ALIGN="LEFT"><FONT COLOR="white" POINT-SIZE="10"><B>submissions</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#24324a" POINT-SIZE="9">PK  _id: ObjectId<BR ALIGN="LEFT"/>FK  assignmentId → assessmentAssignments (unique)<BR ALIGN="LEFT"/>FK  assessmentId → assessments • studentId → users<BR ALIGN="LEFT"/>answers[] (embedded) • resultStatus</FONT></TD></TR>
+      </TABLE>
+    >];
+    evaluations [label=<
+      <TABLE BORDER="1" COLOR="#a45a32" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+        <TR><TD WIDTH="270" BGCOLOR="#a45a32" ALIGN="LEFT"><FONT COLOR="white" POINT-SIZE="10"><B>evaluations</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#24324a" POINT-SIZE="9">PK  _id: ObjectId<BR ALIGN="LEFT"/>FK  submissionId → submissions<BR ALIGN="LEFT"/>questionId → embedded assessment question<BR ALIGN="LEFT"/>aiEstimatedMarks • finalMarks • reviewStatus</FONT></TD></TR>
+      </TABLE>
+    >];
+    evaluationReviews [label=<
+      <TABLE BORDER="1" COLOR="#a45a32" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+        <TR><TD WIDTH="270" BGCOLOR="#a45a32" ALIGN="LEFT"><FONT COLOR="white" POINT-SIZE="10"><B>evaluationReviews</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT" BGCOLOR="white"><FONT COLOR="#24324a" POINT-SIZE="9">PK  _id: ObjectId<BR ALIGN="LEFT"/>FK  evaluationId → evaluations<BR ALIGN="LEFT"/>FK  reviewedBy → users<BR ALIGN="LEFT"/>reviewAction • revisedMarks • reviewedAt</FONT></TD></TR>
+      </TABLE>
+    >];
+
+    assessments -> assessmentAssignments [color="#a45a32", xlabel="1 : N", tailport=s, headport=n];
+    assessmentAssignments -> submissions [color="#a45a32", xlabel="1 : 0..1 • unique assignmentId", tailport=s, headport=n];
+    submissions -> evaluations [color="#a45a32", xlabel="1 : N • submissionId", tailport=e, headport=w];
+    evaluations -> evaluationReviews [color="#a45a32", xlabel="1 : N • evaluationId", tailport=s, headport=n];
+  }
+
+  // Shared users collection sits above both domain clusters.
+  { rank=min; diagramTitle; }
+  diagramTitle -> users [style=invis, weight=100];
+  // Solid connectors show primary ownership and teacher relationships.
+  // Dashed connectors show the remaining user-reference relationships.
+  users -> documents [color="#247a83", xlabel="1 : N - ownerId", tailport=sw, headport=n, minlen=2];
+  users -> assessments [color="#a45a32", xlabel="1 : N - teacherId", tailport=se, headport=n, minlen=2];
+
+  users -> generatedMaterials [
+    color="#247a83", style=dashed, penwidth=1.0,
+    constraint=false, tailport=sw, headport=n
+  ];
+  users -> assessmentAssignments [
+    color="#a45a32", style=dashed, penwidth=1.0,
+    constraint=false, tailport=se, headport=n
+  ];
+  users -> submissions [
+    color="#a45a32", style=dashed, penwidth=1.0,
+    constraint=false, tailport=se, headport=n
+  ];
+  users -> evaluationReviews [
+    color="#a45a32", style=dashed, penwidth=1.0,
+    constraint=false, tailport=se, headport=n
+  ];
+
+  // Compact explanatory footer; keeping it in the graph label avoids a floating footer row.
+  graph [labelloc="b", label=<
+    <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="3">
+      <TR><TD><FONT POINT-SIZE="8" COLOR="#344563">Embedded: questions[] in assessments; answers[] in submissions. Solid lines show primary user relationships; dashed lines show additional user references.</FONT></TD></TR>
+      <TR><TD><FONT POINT-SIZE="8" COLOR="#5d6b82">1 = one • 0..1 = zero or one • N = many • documents to processedContents is 1:1 (unique documentId).</FONT></TD></TR>
+      <TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#247a83">■ Document &amp; AI learning</FONT><FONT POINT-SIZE="8" COLOR="#a45a32">   ■ Assessment &amp; evaluation</FONT></TD></TR>
+      <TR><TD><FONT POINT-SIZE="8" COLOR="#5d6b82">Logical ERD • ObjectId references are validated by the backend • Proposed, pending supervisor review</FONT></TD></TR>
+    </TABLE>
+  >];
+}

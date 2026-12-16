@@ -99,7 +99,7 @@ Legend:
 ## 1.3 System Design
 - [x] Prepare initial system architecture design and high-level diagram (pending supervisor review).
 - [!] Review and obtain supervisor approval for the system architecture.
-- [ ] Create Entity Relationship (ER) diagram.
+- [x] Create initial Entity Relationship (ER) diagram (pending supervisor review).
 - [x] Identify database entities and relationships.
 - [x] Prepare the proposed MongoDB collection design.
 - [ ] Define API endpoints.

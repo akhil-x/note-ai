@@ -206,3 +206,18 @@ All notable project changes will be recorded here.
 - Validated the document structure and consistency using eight PowerShell checks.
 - Retained the database design as an initial proposal pending supervisor review and approval.
 - Database schemas and collections have not yet been implemented.
+
+### Entity Relationship Diagram - Initial Draft
+
+- Added the initial Note AI Entity Relationship Diagram under docs/diagrams/erd/.
+- Represented the proposed ten MongoDB collections across the Document and AI Learning and Assessment and Evaluation domains.
+- Included primary keys, foreign-key references and relationship cardinalities.
+- Represented all six user-reference relationships, using solid and dashed connectors to distinguish the relationship groups.
+- Represented questions[] in assessments and answers[] in submissions as embedded data.
+- Added the cardinality legend and explanatory footer.
+- Created the Graphviz DOT source and generated SVG and PNG exports.
+- Retained the corresponding PlantUML source describing the same ten collections and relationships; final visual exports were generated using Graphviz.
+- Validated the DOT source using Graphviz.
+- Reviewed the final PNG for readability, layout and relationship representation.
+- Retained the ERD as an initial draft pending supervisor review and approval.
+- Database schemas and collections have not yet been implemented.

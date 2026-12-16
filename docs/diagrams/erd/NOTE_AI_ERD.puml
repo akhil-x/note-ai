@@ -1,0 +1,139 @@
+@startuml NOTE_AI_ERD
+' Note AI — Entity Relationship Diagram
+' Logical MongoDB model matching approved visual draft V6.
+' This source documents the same 10 collections and ObjectId references.
+left to right direction
+skinparam backgroundColor #F6F8FC
+skinparam shadowing true
+skinparam linetype ortho
+skinparam roundcorner 8
+skinparam defaultFontName DejaVu Sans
+skinparam ArrowColor #5D6B82
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam nodesep 35
+skinparam ranksep 45
+
+title <size:24><color:#14213D>NOTE AI — ENTITY RELATIONSHIP DIAGRAM</color></size>\n<size:12><color:#5D6B82>Proposed MongoDB logical data model • 10 collections • ObjectId references</color></size>
+
+class users #FFFFFF {
+  <color:#294F83>PK</color> _id: ObjectId
+  email: unique
+  role
+  status
+  name
+  passwordHash
+}
+
+package "DOCUMENT & AI LEARNING" #EEF2F8 {
+  class documents #FFFFFF {
+    <color:#247A83>PK</color> _id: ObjectId
+    <color:#247A83>FK</color> ownerId → users
+    fileName
+    fileType
+    storageReference
+    processingStatus
+    isDeleted
+  }
+
+  class processedContents #FFFFFF {
+    <color:#247A83>PK</color> _id: ObjectId
+    <color:#247A83>FK</color> documentId → documents (unique)
+    extractedText / textStorageReference
+    processingStatus
+    processedAt
+  }
+
+  class documentChunks #FFFFFF {
+    <color:#247A83>PK</color> _id: ObjectId
+    <color:#247A83>FK</color> processedContentId → processedContents
+    <color:#247A83>FK</color> documentId → documents
+    chunkIndex
+    text
+    pageNumber
+  }
+
+  class generatedMaterials #FFFFFF {
+    <color:#247A83>PK</color> _id: ObjectId
+    <color:#247A83>FK</color> documentId → documents
+    <color:#247A83>FK</color> userId → users
+    materialType
+    content
+    sourceReferences
+  }
+}
+
+package "ASSESSMENT & EVALUATION" #EEF2F8 {
+  class assessments #FFFFFF {
+    <color:#A45A32>PK</color> _id: ObjectId
+    <color:#A45A32>FK</color> teacherId → users
+    title
+    questions[] (embedded)
+    totalMarks
+    availability
+    status
+  }
+
+  class assessmentAssignments #FFFFFF {
+    <color:#A45A32>PK</color> _id: ObjectId
+    <color:#A45A32>FK</color> assessmentId → assessments
+    <color:#A45A32>FK</color> studentId → users
+    dueDate
+    status
+    assignedAt
+  }
+
+  class submissions #FFFFFF {
+    <color:#A45A32>PK</color> _id: ObjectId
+    <color:#A45A32>FK</color> assignmentId → assessmentAssignments (unique)
+    <color:#A45A32>FK</color> assessmentId → assessments
+    <color:#A45A32>FK</color> studentId → users
+    answers[] (embedded)
+    resultStatus
+  }
+
+  class evaluations #FFFFFF {
+    <color:#A45A32>PK</color> _id: ObjectId
+    <color:#A45A32>FK</color> submissionId → submissions
+    questionId → embedded assessment question
+    aiEstimatedMarks
+    finalMarks
+    reviewStatus
+  }
+
+  class evaluationReviews #FFFFFF {
+    <color:#A45A32>PK</color> _id: ObjectId
+    <color:#A45A32>FK</color> evaluationId → evaluations
+    <color:#A45A32>FK</color> reviewedBy → users
+    reviewAction
+    revisedMarks
+    reviewedAt
+  }
+}
+
+' Document & AI learning links
+users "1" -- "0..*" documents : ownerId
+users "1" -- "0..*" generatedMaterials : userId
+documents "1" -- "0..1" processedContents : documentId (unique)
+processedContents "1" -- "0..*" documentChunks
+documents "1" -- "0..*" documentChunks : documentId
+documents "1" -- "0..*" generatedMaterials : documentId
+
+' Assessment & evaluation links
+users "1" -- "0..*" assessments : teacherId
+assessments "1" -- "0..*" assessmentAssignments
+users "1" -- "0..*" assessmentAssignments : studentId
+assessmentAssignments "1" -- "0..1" submissions : unique assignmentId
+submissions "1" -- "0..*" evaluations : submissionId
+evaluations "1" -- "0..*" evaluationReviews : evaluationId
+users "1" -- "0..*" submissions : studentId
+users "1" -- "0..*" evaluationReviews : reviewedBy
+
+note bottom
+  Embedded (not separate collections): questions[] inside assessments; answers[] inside submissions.
+  1 = one • 0..1 = zero or one • N = many.
+  One-to-one documents → processedContents because processedContents.documentId is unique.
+  ObjectId references are validated by the backend. Proposed, pending supervisor review.
+end note
+
+@enduml
