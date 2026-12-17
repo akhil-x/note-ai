@@ -1,0 +1,107 @@
+digraph NoteAIClassDiagram {
+  graph [rankdir=TB, splines=ortho, nodesep=0.85, ranksep=1.35, pad=0.5, newrank=true, bgcolor="white", fontname="Arial", labelloc=t, label="NOTE AI â€” UML CLASS DIAGRAM\nProposed domain model | Based on SRS v1.0 and Database Design v1.0", fontsize=22];
+  node [shape=plain, fontname="Arial", fontsize=10, margin=0.08];
+  edge [fontname="Arial", fontsize=9, color="#374151", arrowsize=0.8, penwidth=1.0, labelfloat=true];
+
+  User [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#1D4ED8">
+      <TR><TD BGCOLOR="#DBEAFE"><B>&lt;&lt;entity&gt;&gt; User</B></TD></TR>
+      <TR><TD ALIGN="LEFT">- _id: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- name: String</TD></TR><TR><TD ALIGN="LEFT">- email: String</TD></TR><TR><TD ALIGN="LEFT">- passwordHash: String</TD></TR><TR><TD ALIGN="LEFT">- role: UserRole</TD></TR><TR><TD ALIGN="LEFT">- status: UserStatus</TD></TR><TR><TD ALIGN="LEFT">- lastLoginAt: Date [0..1]</TD></TR><TR><TD ALIGN="LEFT">- createdAt: Date</TD></TR><TR><TD ALIGN="LEFT">- updatedAt: Date</TD></TR>
+    </TABLE>>];
+  Document [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#1D4ED8">
+      <TR><TD BGCOLOR="#DBEAFE"><B>&lt;&lt;entity&gt;&gt; Document</B></TD></TR>
+      <TR><TD ALIGN="LEFT">- _id: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- ownerId: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- fileName: String</TD></TR><TR><TD ALIGN="LEFT">- fileType: DocumentType</TD></TR><TR><TD ALIGN="LEFT">- fileSize: Number</TD></TR><TR><TD ALIGN="LEFT">- storageReference: String</TD></TR><TR><TD ALIGN="LEFT">- processingStatus: ProcessingStatus</TD></TR><TR><TD ALIGN="LEFT">- isDeleted: Boolean</TD></TR><TR><TD ALIGN="LEFT">- uploadedAt: Date</TD></TR>
+    </TABLE>>];
+  ProcessedContent [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#1D4ED8">
+      <TR><TD BGCOLOR="#DBEAFE"><B>&lt;&lt;entity&gt;&gt; ProcessedContent</B></TD></TR>
+      <TR><TD ALIGN="LEFT">- _id: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- documentId: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- extractedText: String [0..1]</TD></TR><TR><TD ALIGN="LEFT">- textStorageReference: String [0..1]</TD></TR><TR><TD ALIGN="LEFT">- processingMethod: String</TD></TR><TR><TD ALIGN="LEFT">- processingStatus: ProcessingStatus</TD></TR><TR><TD ALIGN="LEFT">- pageCount: Number [0..1]</TD></TR><TR><TD ALIGN="LEFT">- processedAt: Date [0..1]</TD></TR>
+    </TABLE>>];
+  DocumentChunk [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#1D4ED8">
+      <TR><TD BGCOLOR="#DBEAFE"><B>&lt;&lt;entity&gt;&gt; DocumentChunk</B></TD></TR>
+      <TR><TD ALIGN="LEFT">- _id: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- documentId: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- processedContentId: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- chunkIndex: Number</TD></TR><TR><TD ALIGN="LEFT">- text: String</TD></TR><TR><TD ALIGN="LEFT">- pageNumber: Number [0..1]</TD></TR><TR><TD ALIGN="LEFT">- startOffset: Number [0..1]</TD></TR><TR><TD ALIGN="LEFT">- endOffset: Number [0..1]</TD></TR><TR><TD ALIGN="LEFT">- embeddingReference: String [0..1]</TD></TR>
+    </TABLE>>];
+  GeneratedMaterial [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#1D4ED8">
+      <TR><TD BGCOLOR="#DBEAFE"><B>&lt;&lt;entity&gt;&gt; GeneratedMaterial</B></TD></TR>
+      <TR><TD ALIGN="LEFT">- _id: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- documentId: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- userId: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- materialType: MaterialType</TD></TR><TR><TD ALIGN="LEFT">- content: Mixed</TD></TR><TR><TD ALIGN="LEFT">- sourceReferences: Array [0..1]</TD></TR><TR><TD ALIGN="LEFT">- generationStatus: GenerationStatus</TD></TR><TR><TD ALIGN="LEFT">- modelMetadata: Object [0..1]</TD></TR>
+    </TABLE>>];
+  Assessment [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#047857">
+      <TR><TD BGCOLOR="#D1FAE5"><B>&lt;&lt;entity&gt;&gt; Assessment</B></TD></TR>
+      <TR><TD ALIGN="LEFT">- _id: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- teacherId: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- title: String</TD></TR><TR><TD ALIGN="LEFT">- description: String [0..1]</TD></TR><TR><TD ALIGN="LEFT">- instructions: String [0..1]</TD></TR><TR><TD ALIGN="LEFT">- questions: Question[1..*] {embedded}</TD></TR><TR><TD ALIGN="LEFT">- totalMarks: Number</TD></TR><TR><TD ALIGN="LEFT">- availability: AvailabilityWindow</TD></TR><TR><TD ALIGN="LEFT">- status: AssessmentStatus</TD></TR>
+    </TABLE>>];
+  Question [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#047857">
+      <TR><TD BGCOLOR="#ECFDF5"><B>&lt;&lt;embedded value object&gt;&gt; Question</B></TD></TR>
+      <TR><TD ALIGN="LEFT">- _id: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- questionText: String</TD></TR><TR><TD ALIGN="LEFT">- questionType: QuestionType</TD></TR><TR><TD ALIGN="LEFT">- options: Option[0..*]</TD></TR><TR><TD ALIGN="LEFT">- correctAnswer: Mixed [0..1]</TD></TR><TR><TD ALIGN="LEFT">- referenceAnswer: String [0..1]</TD></TR><TR><TD ALIGN="LEFT">- maximumMarks: Number</TD></TR><TR><TD ALIGN="LEFT">- rubric: RubricCriterion[0..*]</TD></TR><TR><TD ALIGN="LEFT">- order: Number</TD></TR>
+    </TABLE>>];
+  AvailabilityWindow [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#047857">
+      <TR><TD BGCOLOR="#ECFDF5"><B>&lt;&lt;value object&gt;&gt; AvailabilityWindow</B></TD></TR>
+      <TR><TD ALIGN="LEFT">- availableFrom: Date</TD></TR><TR><TD ALIGN="LEFT">- availableUntil: Date [0..1]</TD></TR>
+    </TABLE>>];
+  Option [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#047857">
+      <TR><TD BGCOLOR="#ECFDF5"><B>&lt;&lt;embedded value object&gt;&gt; Option</B></TD></TR>
+      <TR><TD ALIGN="LEFT">- optionId: String</TD></TR><TR><TD ALIGN="LEFT">- optionText: String</TD></TR><TR><TD ALIGN="LEFT">- displayOrder: Number</TD></TR>
+    </TABLE>>];
+  RubricCriterion [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#047857">
+      <TR><TD BGCOLOR="#ECFDF5"><B>&lt;&lt;embedded value object&gt;&gt; RubricCriterion</B></TD></TR>
+      <TR><TD ALIGN="LEFT">- criterion: String</TD></TR><TR><TD ALIGN="LEFT">- description: String</TD></TR><TR><TD ALIGN="LEFT">- marksWeight: Number</TD></TR>
+    </TABLE>>];
+  AssessmentAssignment [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#047857">
+      <TR><TD BGCOLOR="#D1FAE5"><B>&lt;&lt;entity&gt;&gt; AssessmentAssignment</B></TD></TR>
+      <TR><TD ALIGN="LEFT">- _id: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- assessmentId: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- studentId: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- assignedBy: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- assignedAt: Date</TD></TR><TR><TD ALIGN="LEFT">- dueDate: Date [0..1]</TD></TR><TR><TD ALIGN="LEFT">- status: AssignmentStatus</TD></TR>
+    </TABLE>>];
+  Submission [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#047857">
+      <TR><TD BGCOLOR="#D1FAE5"><B>&lt;&lt;entity&gt;&gt; Submission</B></TD></TR>
+      <TR><TD ALIGN="LEFT">- _id: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- assessmentId: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- studentId: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- assignmentId: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- answers: Answer[1..*] {embedded}</TD></TR><TR><TD ALIGN="LEFT">- status: SubmissionStatus</TD></TR><TR><TD ALIGN="LEFT">- evaluationStatus: EvaluationStatus</TD></TR><TR><TD ALIGN="LEFT">- resultStatus: ResultStatus</TD></TR><TR><TD ALIGN="LEFT">- submittedAt: Date</TD></TR><TR><TD ALIGN="LEFT">- releasedAt: Date [0..1]</TD></TR><TR><TD ALIGN="LEFT">- releasedBy: ObjectId [0..1]</TD></TR>
+    </TABLE>>];
+  Answer [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#047857">
+      <TR><TD BGCOLOR="#ECFDF5"><B>&lt;&lt;embedded value object&gt;&gt; Answer</B></TD></TR>
+      <TR><TD ALIGN="LEFT">- questionId: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- answerText: String [0..1]</TD></TR><TR><TD ALIGN="LEFT">- selectedOption: String [0..1]</TD></TR><TR><TD ALIGN="LEFT">- answeredAt: Date [0..1]</TD></TR>
+    </TABLE>>];
+  Evaluation [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#047857">
+      <TR><TD BGCOLOR="#D1FAE5"><B>&lt;&lt;entity&gt;&gt; Evaluation</B></TD></TR>
+      <TR><TD ALIGN="LEFT">- _id: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- submissionId: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- questionId: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- aiEstimatedMarks: Number [0..1]</TD></TR><TR><TD ALIGN="LEFT">- aiFeedback: String [0..1]</TD></TR><TR><TD ALIGN="LEFT">- evaluationMethod: String [0..1]</TD></TR><TR><TD ALIGN="LEFT">- modelMetadata: Object [0..1]</TD></TR><TR><TD ALIGN="LEFT">- finalMarks: Number [0..1]</TD></TR><TR><TD ALIGN="LEFT">- teacherFeedback: String [0..1]</TD></TR><TR><TD ALIGN="LEFT">- reviewStatus: ReviewStatus</TD></TR><TR><TD ALIGN="LEFT">- reviewedBy: ObjectId [0..1]</TD></TR><TR><TD ALIGN="LEFT">- reviewedAt: Date [0..1]</TD></TR>
+    </TABLE>>];
+  EvaluationReview [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#047857">
+      <TR><TD BGCOLOR="#D1FAE5"><B>&lt;&lt;entity&gt;&gt; EvaluationReview</B></TD></TR>
+      <TR><TD ALIGN="LEFT">- _id: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- evaluationId: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- reviewedBy: ObjectId</TD></TR><TR><TD ALIGN="LEFT">- previousMarks: Number [0..1]</TD></TR><TR><TD ALIGN="LEFT">- revisedMarks: Number [0..1]</TD></TR><TR><TD ALIGN="LEFT">- feedback: String [0..1]</TD></TR><TR><TD ALIGN="LEFT">- reviewAction: ReviewAction</TD></TR><TR><TD ALIGN="LEFT">- reviewedAt: Date</TD></TR>
+    </TABLE>>];
+
+  {rank=same; User; Document; ProcessedContent; DocumentChunk; GeneratedMaterial;}
+  {rank=same; Assessment; Question; AvailabilityWindow; Option; RubricCriterion;}
+  {rank=same; AssessmentAssignment; Submission; Answer; Evaluation; EvaluationReview;}
+
+  User -> Document [dir=both, arrowtail=none, arrowhead=none, taillabel="1", headlabel="0..*", label=" owns ", labeldistance=1.8];
+  Document -> ProcessedContent [dir=both, arrowtail=none, arrowhead=none, taillabel="1", headlabel="1", label=" processed as ", labeldistance=1.8];
+  ProcessedContent -> DocumentChunk [dir=both, arrowtail=none, arrowhead=none, taillabel="1", headlabel="0..*", label=" split into ", labeldistance=1.8];
+  Document -> DocumentChunk [style=dashed, dir=both, arrowtail=none, arrowhead=none, taillabel="1", headlabel="0..*", label=" source document "];
+  Document -> GeneratedMaterial [dir=both, arrowtail=none, arrowhead=none, taillabel="1", headlabel="0..*", label=" generates "];
+  User -> GeneratedMaterial [style=dashed, dir=both, arrowtail=none, arrowhead=none, taillabel="1", headlabel="0..*", label=" requests "];
+  User -> Assessment [dir=both, arrowtail=none, arrowhead=none, taillabel="1 teacher", headlabel="0..*", label=" creates "];
+  Assessment -> Question [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="1..*", label=" contains (embedded) "];
+  Assessment -> AvailabilityWindow [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="1", label=" has (embedded) "];
+  Question -> Option [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="0..*", label=" options (embedded) "];
+  Question -> RubricCriterion [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="0..*", label=" rubric (embedded) "];
+  Assessment -> AssessmentAssignment [dir=both, arrowtail=none, arrowhead=none, taillabel="1", headlabel="0..*", label=" assigned through "];
+  User -> AssessmentAssignment [style=dashed, dir=both, arrowtail=none, arrowhead=none, taillabel="1 student", headlabel="0..*", label=" receives "];
+  AssessmentAssignment -> Submission [dir=both, arrowtail=none, arrowhead=none, taillabel="1", headlabel="0..1", label=" permits one submission "];
+  Submission -> Answer [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="1..*", label=" contains (embedded) "];
+  Submission -> Evaluation [dir=both, arrowtail=none, arrowhead=none, taillabel="1", headlabel="0..*", label=" evaluated by "];
+  Evaluation -> EvaluationReview [dir=both, arrowtail=none, arrowhead=none, taillabel="1", headlabel="0..*", label=" review history "];
+  User -> EvaluationReview [style=dashed, dir=both, arrowtail=none, arrowhead=none, taillabel="1 teacher", headlabel="0..*", label=" performs "];
+
+  Legend [shape=note, style=filled, fillcolor="#F3F4F6", color="#9CA3AF", fontsize=9, label="Legend\nBlue: persistent account/document/learning entities\nGreen: assessment and evaluation entities\nDiamond: embedded composition\nDashed association: additional user reference\n[0..1] optional attribute; [0..*] many; [1..*] one or more\nUser roles are represented by User.role (Student, Teacher, Admin), not subclasses."];
+  {rank=max; Legend;}
+}

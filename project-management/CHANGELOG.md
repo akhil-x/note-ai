@@ -234,3 +234,17 @@ All notable project changes will be recorded here.
 - Recorded unresolved design decisions and implementation considerations.
 - Retained the API design as an initial draft pending supervisor review and approval.
 - API endpoints have not yet been implemented or tested.
+
+### UML Class Diagram - Initial Draft
+
+- Added the initial Note AI UML Class Diagram under docs/diagrams/class/.
+- Based the proposed domain model on SRS v1.0 and Database Design v1.0.
+- Represented persistent entities, embedded value objects, attributes and relationships.
+- Included relationship multiplicities and optional attributes.
+- Created the Graphviz DOT source.
+- Generated PNG and SVG exports.
+- Copied the three files into the repository and regenerated the exports locally.
+- Validated the DOT source and successful export generation.
+- Identified remaining visual layout and title-encoding issues during PNG inspection.
+- Retained the diagram as an initial draft pending supervisor review.
+- No application models or database collections have been implemented yet.

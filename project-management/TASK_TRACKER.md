@@ -91,8 +91,9 @@ Legend:
 - [x] Create Level 1 DFD for Process 4.0 — Assessment Management and Submission.
 - [x] Create Level 1 DFD for Process 5.0 — AI Evaluation and Teacher Review.
 - [x] Create Level 1 DFD for Process 6.0 — Results and Performance Reporting.
-- [ ] Create remaining UML diagrams.
+- [!] Confirm whether any additional UML diagrams are explicitly required by the syllabus; do not create unrequired diagrams.
 - [ ] Define and validate major system workflows.
+- [x] Create initial UML Class Diagram based on the proposed SRS and database design (pending visual refinement and supervisor review).
 - [!] Review and validate diagrams with the project supervisor.
 
 
@@ -116,7 +117,7 @@ Legend:
 - [x] Prepare the initial database design documentation (pending supervisor review).
 - [!] Review and obtain supervisor approval for the database design.
 - [x] Complete API design documentation.
-- [ ] Complete UML and DFD documentation.
+- [!] Initial use-case, Context, DFD, sequence and class diagram drafts prepared; confirm syllabus requirements and obtain supervisor review.
 - [ ] Review and update project documentation.
 - [x] Update project diary and changelog.
 - [ ] Commit and push Phase 1 deliverables to GitHub.

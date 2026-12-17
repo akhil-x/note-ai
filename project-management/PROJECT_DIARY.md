@@ -680,3 +680,33 @@ This document records actual project activities, decisions, challenges, and prog
 - Resolve relevant open API and technical design decisions.
 - Incorporate supervisor feedback and make required corrections.
 - Continue the remaining Phase 1 technical design documentation.
+
+## Entry 018 - 17 December 2026
+
+### Work Completed
+- Prepared the initial UML Class Diagram for Note AI using the SRS v1.0 and proposed Database Design v1.0.
+- Represented the proposed domain entities and embedded value objects.
+- Included attributes, data types, optionality, relationships and multiplicities.
+- Represented User roles through the User.role attribute rather than separate subclasses.
+- Included embedded Question, Answer, Option, RubricCriterion and AvailabilityWindow structures.
+- Created the Graphviz DOT source under docs/diagrams/class/.
+- Generated PNG and SVG exports.
+- Copied the three diagram files into the repository and regenerated the exports locally using Graphviz.
+- Validated the DOT source and confirmed successful local PNG and SVG generation.
+- Reviewed the rendered diagram and identified layout and title-encoding issues for possible later refinement.
+
+### Design Decisions
+- Kept the class diagram aligned with the proposed ten-collection database design.
+- Preserved the distinction between persistent entities and embedded value objects.
+- Did not introduce additional classes or features beyond the existing proposed design.
+
+### Current Status
+- Initial UML Class Diagram draft completed.
+- DOT, PNG and SVG files are present under docs/diagrams/class/.
+- Visual refinement remains optional and is not blocking the start of application development.
+- Diagram remains pending supervisor review and approval.
+- No application implementation was performed as part of this activity.
+
+### Next Activities
+- Begin backend development using the proposed architecture, API design and database design.
+- Incorporate supervisor feedback into the design documents when received.
