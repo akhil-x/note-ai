@@ -648,3 +648,35 @@ This document records actual project activities, decisions, challenges, and prog
 - Review the database design and ERD with the project supervisor.
 - Incorporate supervisor feedback and resolve relevant design decisions.
 - Continue the remaining Phase 1 technical design documentation.
+## Entry 017 - 17 December 2026
+
+### Work Completed
+- Prepared the initial Note AI API Design document at docs/api-documentation/NOTE_AI_API_DESIGN.md.
+- Defined the proposed REST API conventions and endpoint structure.
+- Documented authentication and role-based authorisation requirements.
+- Prepared the endpoint catalogue and detailed API contracts.
+- Documented request validation, business rules, response formats and error handling.
+- Described the proposed document upload, processing, learning assistance and document-grounded Q&A workflows.
+- Documented assessment creation, assignment, submission, evaluation, teacher review and reporting workflows.
+- Mapped the proposed API operations to the database design.
+- Documented API security considerations and requirements traceability.
+- Recorded open design decisions and implementation considerations.
+- Reviewed the document as an initial API design proposal.
+
+### Design Decisions
+- Kept the API design aligned with the proposed Note AI system architecture and database design.
+- Documented backend-controlled authentication, authorisation and access validation.
+- Retained the API contracts as proposed specifications rather than implemented endpoints.
+- Kept unresolved design decisions documented for supervisor review.
+
+### Current Status
+- Initial API Design document completed.
+- API design is pending supervisor review and approval.
+- API endpoints have not yet been implemented or tested.
+- No formal supervisor approval has been recorded.
+
+### Next Activities
+- Review the API Design document with the project supervisor.
+- Resolve relevant open API and technical design decisions.
+- Incorporate supervisor feedback and make required corrections.
+- Continue the remaining Phase 1 technical design documentation.

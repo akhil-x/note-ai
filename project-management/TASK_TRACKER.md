@@ -102,10 +102,10 @@ Legend:
 - [x] Create initial Entity Relationship (ER) diagram (pending supervisor review).
 - [x] Identify database entities and relationships.
 - [x] Prepare the proposed MongoDB collection design.
-- [ ] Define API endpoints.
+- [x] Define API endpoints.
 - [ ] Design frontend component structure.
 - [ ] Design UI/UX screens.
-- [ ] Define authentication and authorisation design.
+- [x] Define authentication and authorisation design.
 - [ ] Complete technical design documentation.
 
 ## 1.4 Phase 1 Documentation
@@ -115,7 +115,7 @@ Legend:
 - [!] Review and approve system architecture documentation with the project supervisor.
 - [x] Prepare the initial database design documentation (pending supervisor review).
 - [!] Review and obtain supervisor approval for the database design.
-- [ ] Complete API design documentation.
+- [x] Complete API design documentation.
 - [ ] Complete UML and DFD documentation.
 - [ ] Review and update project documentation.
 - [x] Update project diary and changelog.

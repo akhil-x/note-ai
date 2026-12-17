@@ -221,3 +221,16 @@ All notable project changes will be recorded here.
 - Reviewed the final PNG for readability, layout and relationship representation.
 - Retained the ERD as an initial draft pending supervisor review and approval.
 - Database schemas and collections have not yet been implemented.
+### API Design - Initial Draft
+
+- Added the initial Note AI API Design document under docs/api-documentation/.
+- Documented proposed REST API conventions, endpoint groups and detailed API contracts.
+- Defined authentication and role-based authorisation requirements.
+- Documented request validation, business rules, response formats and error handling.
+- Described proposed document processing, AI learning assistance and document-grounded Q&A workflows.
+- Documented assessment creation, assignment, submission, evaluation, teacher review and reporting workflows.
+- Mapped proposed API operations to the database design.
+- Included API security considerations and requirements traceability.
+- Recorded unresolved design decisions and implementation considerations.
+- Retained the API design as an initial draft pending supervisor review and approval.
+- API endpoints have not yet been implemented or tested.
