@@ -173,9 +173,45 @@ const generatePracticeQuestions = async ({ text }) => {
   return result;
 };
 
+// --------------------------------------------------
+// DOCUMENT-GROUNDED QUESTION ANSWERING
+// --------------------------------------------------
+
+const answerDocumentQuestion = async ({
+  text,
+  question,
+  topK = 3,
+}) => {
+  const result = await sendAIRequest({
+    endpoint: "/api/v1/answer-question",
+    body: {
+      text,
+      question,
+      top_k: topK,
+    },
+    timeout: 60000,
+    operation: "document question answering",
+  });
+
+  if (
+    typeof result?.answer !== "string" ||
+    typeof result?.answerable !== "boolean" ||
+    !Array.isArray(result?.sourceReferences)
+  ) {
+    const serviceError = new Error(
+      "AI service returned invalid question-answer data."
+    );
+
+    serviceError.statusCode = 502;
+    throw serviceError;
+  }
+
+  return result;
+};
 
 module.exports = {
   generateSummary,
   extractKeywords,
   generatePracticeQuestions,
+  answerDocumentQuestion,
 };

@@ -248,3 +248,17 @@ All notable project changes will be recorded here.
 - Identified remaining visual layout and title-encoding issues during PNG inspection.
 - Retained the diagram as an initial draft pending supervisor review.
 - No application models or database collections have been implemented yet.
+### Document Processing and AI Learning - Implementation Milestone
+
+- Implemented backend integration for document-grounded question answering.
+- Added BM25-based extractive retrieval for specific document questions.
+- Added question-term expansion using configured synonyms.
+- Added document overview retrieval for broad document-level questions.
+- Improved passage extraction to exclude standalone section headings.
+- Preserved passage offsets and source-reference metadata.
+- Added answerability handling for questions unsupported by the uploaded document.
+- Stored generated Q&A materials and source references in MongoDB.
+- Verified document overview, algorithm and database questions through the API.
+- Verified rejection of an unrelated photosynthesis question.
+- Confirmed successful generation status and relevant source references for tested requests.
+- Frontend integration and broader system testing remain pending.

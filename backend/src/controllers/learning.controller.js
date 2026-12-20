@@ -13,6 +13,7 @@ const {
   generateSummary,
   extractKeywords,
   generatePracticeQuestions,
+  answerDocumentQuestion,
 } = require("../services/ai.service");
 
 
@@ -506,6 +507,149 @@ const generateDocumentPracticeQuestions = async (req, res) => {
   }
 };
 
+
+// --------------------------------------------------
+// DOCUMENT-GROUNDED QUESTION ANSWERING
+// --------------------------------------------------
+
+const answerDocumentQuestionController = async (req, res) => {
+  let material = null;
+
+  try {
+    const { documentId } = req.params;
+    const question = req.body?.question?.trim();
+
+    if (
+      typeof question !== "string" ||
+      question.length < 5 ||
+      question.length > 1000
+    ) {
+      return res.status(400).json({
+        success: false,
+        message:
+          "Question must contain between 5 and 1000 characters.",
+      });
+    }
+
+    // Verify document ownership.
+    const ownership = await getOwnedDocument(
+      documentId,
+      req.user._id
+    );
+
+    if (ownership.error) {
+      return res.status(ownership.error.status).json({
+        success: false,
+        message: ownership.error.message,
+      });
+    }
+
+    // Retrieve processed document content.
+    const textResult = await getProcessedDocumentText(
+      ownership.document
+    );
+
+    if (textResult.error) {
+      return res.status(textResult.error.status).json({
+        success: false,
+        message: textResult.error.message,
+      });
+    }
+
+    const extractedText = textResult.extractedText;
+
+    // Create pending Q&A material.
+    material = await GeneratedMaterial.create({
+      documentId: ownership.document._id,
+      userId: req.user._id,
+      materialType: "qa_answer",
+      generationStatus: "pending",
+      content: {
+        question,
+        answer: null,
+        answerable: false,
+      },
+      sourceReferences: [],
+      modelMetadata: {
+        provider: "BM25",
+        method: "Extractive retrieval",
+      },
+    });
+
+    try {
+      const result = await answerDocumentQuestion({
+        text: extractedText,
+        question,
+        topK: 3,
+      });
+
+      material.content = {
+        question: result.question,
+        answer: result.answer,
+        answerable: result.answerable,
+      };
+
+      material.sourceReferences = result.sourceReferences;
+
+      material.generationStatus = "completed";
+
+      material.modelMetadata = {
+        provider: result.provider,
+        method: result.method,
+        inputCharacters: result.inputCharacters,
+        sourceCount: result.sourceCount,
+      };
+
+      await material.save();
+
+      return res.status(201).json({
+        success: true,
+        message: result.answerable
+          ? "Document-grounded answer generated successfully."
+          : "No relevant answer was found in the document.",
+        data: {
+          material: {
+            id: material._id,
+            documentId: material.documentId,
+            materialType: material.materialType,
+            content: material.content,
+            sourceReferences: material.sourceReferences,
+            generationStatus: material.generationStatus,
+            modelMetadata: material.modelMetadata,
+            createdAt: material.createdAt,
+          },
+        },
+      });
+
+    } catch (aiError) {
+      material.generationStatus = "failed";
+
+      material.modelMetadata = {
+        provider: "BM25",
+        method: "Extractive retrieval",
+        error: aiError.message,
+      };
+
+      await material.save();
+
+      throw aiError;
+    }
+
+  } catch (error) {
+    console.error(
+      "Document question answering error:",
+      error.message
+    );
+
+    return res.status(error.statusCode || 500).json({
+      success: false,
+      message: error.statusCode
+        ? error.message
+        : "Unable to answer the document question.",
+    });
+  }
+};
+
 // --------------------------------------------------
 // RETRIEVE GENERATED LEARNING MATERIALS
 // --------------------------------------------------
@@ -561,5 +705,6 @@ module.exports = {
   generateDocumentSummary,
   generateDocumentKeywords,
   generateDocumentPracticeQuestions,
+  answerDocumentQuestionController,
   getDocumentMaterials,
 };

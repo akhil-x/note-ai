@@ -13,6 +13,7 @@ const {
   generateDocumentSummary,
   generateDocumentKeywords,
   generateDocumentPracticeQuestions,
+  answerDocumentQuestionController,
   getDocumentMaterials,
 } = require("../controllers/learning.controller");
 
@@ -57,6 +58,12 @@ router.post(
 router.post(
   "/:documentId/practice-questions",
   generateDocumentPracticeQuestions
+);
+
+// Ask a question about an uploaded document.
+router.post(
+  "/:documentId/qa",
+  answerDocumentQuestionController
 );
 
 // Retrieve generated learning materials.

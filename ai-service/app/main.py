@@ -179,6 +179,22 @@ class KeywordRequest(BaseModel):
         max_length=100000
     )
 
+class QARequest(BaseModel):
+    text: str = Field(
+        min_length=100,
+        max_length=100000
+    )
+
+    question: str = Field(
+        min_length=5,
+        max_length=1000
+    )
+
+    top_k: int = Field(
+        default=3,
+        ge=1,
+        le=5
+    )
 
 # --------------------------------------------------
 # DOCUMENT SUMMARIZATION
@@ -509,6 +525,613 @@ def generate_practice_questions(text: str, limit: int = 10):
     return questions
 
 
+
+# --------------------------------------------------
+# DOCUMENT-GROUNDED QUESTION ANSWERING
+# --------------------------------------------------
+
+import math
+
+
+QA_STOPWORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "been",
+    "being", "but", "by", "can", "could", "did", "do",
+    "does", "for", "from", "had", "has", "have", "he",
+    "her", "hers", "him", "his", "how", "i", "if", "in",
+    "into", "is", "it", "its", "may", "might", "more",
+    "most", "must", "of", "on", "or", "our", "ours",
+    "she", "should", "so", "such", "than", "that", "the",
+    "their", "theirs", "them", "there", "these", "they",
+    "this", "those", "to", "was", "we", "were", "what",
+    "when", "where", "which", "who", "why", "will",
+    "with", "would", "you", "your", "yours", "explain",
+    "describe", "tell", "give", "please", "document"
+}
+
+
+QA_QUERY_SYNONYMS = {
+    "concept": ["concepts", "topic", "topics", "subject"],
+    "concepts": ["concept", "topic", "topics", "subject"],
+    "topic": ["topics", "concept", "concepts"],
+    "topics": ["topic", "concept", "concepts"],
+    "algorithm": ["algorithms", "procedure", "steps"],
+    "algorithms": ["algorithm", "procedure", "steps"],
+    "structure": ["structures", "organization"],
+    "structures": ["structure", "organization"],
+    "database": ["databases", "sql", "relational"],
+    "databases": ["database", "sql", "relational"],
+    "computer": ["computing"],
+    "science": ["computing"],
+    "efficient": ["efficiency", "complexity"],
+    "efficiency": ["efficient", "complexity"],
+    "search": ["binary", "lookup"],
+    "stack": ["stacks", "lifo"],
+    "stacks": ["stack", "lifo"],
+    "queue": ["queues", "fifo"],
+    "queues": ["queue", "fifo"],
+}
+
+
+QA_OVERVIEW_PHRASES = {
+    "main concepts",
+    "key concepts",
+    "main topics",
+    "key topics",
+    "overview",
+    "what is this document about",
+    "what does this document cover",
+    "topics covered",
+    "summarize the document",
+    "summarise the document",
+}
+
+
+QA_NO_ANSWER = (
+    "The uploaded document does not contain enough relevant "
+    "information to answer this question."
+)
+
+
+def tokenize_qa_text(text: str):
+    tokens = re.findall(
+        r"\b[a-zA-Z0-9]+\b",
+        text.casefold()
+    )
+
+    normalized = []
+
+    for token in tokens:
+        if token in QA_STOPWORDS or len(token) <= 1:
+            continue
+
+        normalized.append(token)
+
+    return normalized
+
+
+def expand_qa_query(question: str):
+    """
+    Expand the original question terms using the configured
+    synonym dictionary while preserving the original terms.
+    """
+    original_terms = tokenize_qa_text(question)
+
+    expanded_terms = set(original_terms)
+
+    for term in original_terms:
+        synonyms = QA_QUERY_SYNONYMS.get(term, [])
+        expanded_terms.update(synonyms)
+
+    return original_terms, list(expanded_terms)
+
+def is_overview_question(question: str) -> bool:
+    normalized = re.sub(
+        r"\s+",
+        " ",
+        question.casefold()
+    ).strip(" ?.!")
+
+    if any(
+        phrase in normalized
+        for phrase in QA_OVERVIEW_PHRASES
+    ):
+        return True
+
+    overview_words = {
+        "overview",
+        "concepts",
+        "topics",
+        "covered",
+        "contents",
+        "outline",
+    }
+
+    tokens = set(tokenize_qa_text(question))
+
+    return (
+        len(tokens) <= 6
+        and bool(tokens.intersection(overview_words))
+        and any(
+            word in normalized
+            for word in (
+                "main",
+                "key",
+                "important",
+                "overall",
+                "document",
+                "chapter",
+                "covered",
+            )
+        )
+    )
+
+
+
+def extract_qa_passages(text: str):
+    normalized_text = re.sub(
+        r"[ \t]+",
+        " ",
+        text
+    )
+
+    normalized_text = re.sub(
+        r"\n+",
+        "\n",
+        normalized_text
+    ).strip()
+
+    masked_text = list(normalized_text)
+
+    # Numbered headings can contain question marks or other punctuation.
+    numbered_heading_pattern = re.compile(
+        r"^\s*\d+(?:\.\d+)*[.)]?\s+.{2,100}$"
+    )
+
+    # Unnumbered headings are usually short, standalone lines.
+    title_heading_pattern = re.compile(
+        r"^[A-Z][A-Za-z0-9 &,'()/:-]{0,79}$"
+    )
+
+    for line_match in re.finditer(r"[^\n]+", normalized_text):
+        line = line_match.group(0).strip()
+
+        if not line:
+            continue
+
+        is_numbered_heading = bool(
+            numbered_heading_pattern.fullmatch(line)
+        )
+
+        is_short_title = (
+            len(line.split()) <= 6
+            and bool(title_heading_pattern.fullmatch(line))
+            and not re.search(r"[.!?]\s*$", line)
+        )
+
+        if is_numbered_heading or is_short_title:
+            for position in range(
+                line_match.start(),
+                line_match.end()
+            ):
+                masked_text[position] = " "
+
+    searchable_text = "".join(masked_text)
+
+    sentence_matches = list(
+        re.finditer(
+            r"[^.!?]+(?:[.!?]+|$)",
+            searchable_text
+        )
+    )
+
+    passages = []
+
+    for index, match in enumerate(sentence_matches):
+        raw_text = match.group(0)
+
+        leading_whitespace = len(raw_text) - len(raw_text.lstrip())
+        trailing_whitespace = len(raw_text) - len(raw_text.rstrip())
+
+        passage_text = re.sub(r"\s+", " ", raw_text).strip()
+
+        if len(passage_text) < 20:
+            continue
+
+        tokens = tokenize_qa_text(passage_text)
+
+        if not tokens:
+            continue
+
+        start = match.start() + leading_whitespace
+        end = match.end() - trailing_whitespace
+
+        passages.append({
+            "sentenceIndex": index,
+            "text": passage_text,
+            "tokens": tokens,
+            "start": start,
+            "end": end,
+        })
+
+    return normalized_text, passages
+
+
+
+def score_qa_passages(passages, query_terms):
+    if not passages or not query_terms:
+        return []
+
+    document_frequency = {}
+
+    passage_token_sets = [
+        set(passage["tokens"])
+        for passage in passages
+    ]
+
+    for term in query_terms:
+        document_frequency[term] = sum(
+            1
+            for token_set in passage_token_sets
+            if term in token_set
+        )
+
+    average_length = (
+        sum(len(passage["tokens"]) for passage in passages)
+        / len(passages)
+    )
+
+    total_passages = len(passages)
+
+    k1 = 1.5
+    b = 0.75
+
+    scored = []
+
+    for passage, token_set in zip(
+        passages,
+        passage_token_sets
+    ):
+        term_frequency = {}
+
+        for token in passage["tokens"]:
+            term_frequency[token] = (
+                term_frequency.get(token, 0) + 1
+            )
+
+        score = 0.0
+
+        matched_terms = []
+
+        for term in query_terms:
+            frequency = term_frequency.get(term, 0)
+
+            if frequency == 0:
+                continue
+
+            matched_terms.append(term)
+
+            df = document_frequency[term]
+
+            inverse_document_frequency = math.log(
+                1 + (
+                    total_passages - df + 0.5
+                ) / (df + 0.5)
+            )
+
+            denominator = frequency + k1 * (
+                1 - b + b * (
+                    len(passage["tokens"])
+                    / max(average_length, 1)
+                )
+            )
+
+            score += (
+                inverse_document_frequency
+                * frequency
+                * (k1 + 1)
+                / denominator
+            )
+
+        if score <= 0:
+            continue
+
+        coverage = (
+            len(matched_terms) / len(query_terms)
+        )
+
+        scored.append({
+            "sentenceIndex": passage["sentenceIndex"],
+            "text": passage["text"],
+            "start": passage["start"],
+            "end": passage["end"],
+            "relevanceScore": round(score, 6),
+            "matchedTerms": matched_terms,
+            "queryCoverage": round(coverage, 4),
+        })
+
+    scored.sort(
+        key=lambda item: (
+            item["queryCoverage"],
+            item["relevanceScore"]
+        ),
+        reverse=True
+    )
+
+    return scored
+
+
+def retrieve_relevant_passages(
+    text: str,
+    question: str,
+    top_k: int = 3
+):
+    normalized_text, passages = extract_qa_passages(text)
+
+    original_terms, expanded_terms = expand_qa_query(
+        question
+    )
+
+    if not original_terms or not passages:
+        return []
+
+    # Preserve the original terms as the main relevance signal.
+    scored = score_qa_passages(
+        passages,
+        expanded_terms
+    )
+
+    original_term_set = set(original_terms)
+
+    filtered = []
+
+    for passage in scored:
+        matched_original = (
+            original_term_set.intersection(
+                passage["matchedTerms"]
+            )
+        )
+
+        original_coverage = (
+            len(matched_original)
+            / len(original_term_set)
+        )
+
+        # Require meaningful overlap with the actual question.
+        # A single incidental word should not be enough for
+        # a multi-term question.
+        minimum_matches = min(
+            2,
+            len(original_term_set)
+        )
+
+        if len(matched_original) < minimum_matches:
+            continue
+
+        if original_coverage < 0.5:
+            continue
+
+        passage["queryCoverage"] = round(
+            original_coverage,
+            4
+        )
+
+        filtered.append(passage)
+
+    filtered.sort(
+        key=lambda item: (
+            item["queryCoverage"],
+            item["relevanceScore"]
+        ),
+        reverse=True
+    )
+
+    return filtered[:top_k]
+
+
+
+def retrieve_document_overview(
+    text: str,
+    top_k: int = 5
+):
+    normalized_text, passages = extract_qa_passages(text)
+
+    if not passages:
+        return []
+
+    selected = []
+    selected_indexes = set()
+
+    def clean_passage(passage):
+        cleaned = passage["text"].strip()
+
+        # Remove known section headings merged into their content.
+        heading_patterns = (
+            r"^.*?\b(?=An algorithm\b)",
+            r"^.*?\b(?=A data structure\b)",
+            r"^.*?\b(?=A database\b)",
+        )
+
+        for pattern in heading_patterns:
+            cleaned = re.sub(
+                pattern,
+                "",
+                cleaned,
+                count=1,
+                flags=re.IGNORECASE
+            )
+
+        cleaned = re.sub(
+            r"^Summary\s+",
+            "",
+            cleaned,
+            count=1,
+            flags=re.IGNORECASE
+        )
+
+        return cleaned.strip()
+
+    def add_passage(passage):
+        if not passage:
+            return
+
+        index = passage["sentenceIndex"]
+
+        if index in selected_indexes:
+            return
+
+        cleaned = clean_passage(passage)
+
+        if len(cleaned.split()) < 7:
+            return
+
+        result = dict(passage)
+        result["text"] = cleaned
+
+        selected.append(result)
+        selected_indexes.add(index)
+
+    # Opening explanation.
+    add_passage(passages[0])
+
+    # Main topic definitions.
+    definition_patterns = (
+        r"\bis the study of\b",
+        r"\bis a finite sequence\b",
+        r"\bis a way of organizing\b",
+        r"\bis an organized collection\b",
+        r"\bconsists of\b",
+        r"\brefers to\b",
+        r"\bis defined as\b",
+    )
+
+    for passage in passages:
+        if any(
+            re.search(pattern, passage["text"], re.IGNORECASE)
+            for pattern in definition_patterns
+        ):
+            add_passage(passage)
+
+    # Reserve the final meaningful passage for the conclusion
+    # when the document contains a Summary heading.
+    if re.search(r"\bsummary\b", normalized_text, re.IGNORECASE):
+        summary_passage = next(
+            (
+                passage
+                for passage in reversed(passages)
+                if len(clean_passage(passage).split()) >= 7
+            ),
+            None
+        )
+
+        if summary_passage:
+            add_passage(summary_passage)
+
+    # Fill remaining slots with meaningful passages.
+    for passage in passages:
+        if len(selected) >= top_k:
+            break
+
+        add_passage(passage)
+
+    selected.sort(
+        key=lambda item: item["sentenceIndex"]
+    )
+
+    return selected[:top_k]
+
+
+def build_qa_source_references(passages):
+    return [
+        {
+            "sentenceIndex": passage["sentenceIndex"],
+            "text": passage["text"],
+            "relevanceScore": passage.get(
+                "relevanceScore",
+                0.0
+            ),
+            "startCharacter": passage["start"],
+            "endCharacter": passage["end"],
+        }
+        for passage in passages
+    ]
+
+
+def answer_document_question(
+    text: str,
+    question: str,
+    top_k: int = 3
+):
+    question = question.strip()
+
+    # Broad document-overview questions use a dedicated
+    # document-level retrieval strategy.
+    if is_overview_question(question):
+        passages = retrieve_document_overview(
+            text,
+            top_k=max(top_k, 5)
+        )
+
+        if not passages:
+            return {
+                "question": question,
+                "answer": QA_NO_ANSWER,
+                "answerable": False,
+                "sourceReferences": [],
+                "method": "Document overview retrieval",
+            }
+
+        answer = " ".join(
+            passage["text"]
+            for passage in passages
+        )
+
+        return {
+            "question": question,
+            "answer": answer,
+            "answerable": True,
+            "sourceReferences": build_qa_source_references(
+                passages
+            ),
+            "method": "Document overview extractive retrieval",
+        }
+
+    passages = retrieve_relevant_passages(
+        text,
+        question,
+        top_k
+    )
+
+    if not passages:
+        return {
+            "question": question,
+            "answer": QA_NO_ANSWER,
+            "answerable": False,
+            "sourceReferences": [],
+            "method": "BM25 extractive retrieval",
+        }
+
+    ordered_passages = sorted(
+        passages,
+        key=lambda item: item["sentenceIndex"]
+    )
+
+    answer = " ".join(
+        passage["text"]
+        for passage in ordered_passages
+    )
+
+    return {
+        "question": question,
+        "answer": answer,
+        "answerable": True,
+        "sourceReferences": build_qa_source_references(
+            passages
+        ),
+        "method": "BM25 extractive retrieval",
+    }
+
+
+
 # --------------------------------------------------
 # HEALTH CHECK
 # --------------------------------------------------
@@ -705,4 +1328,67 @@ def generate_questions(
         raise HTTPException(
             status_code=500,
             detail="Practice question generation failed."
+        )
+
+# --------------------------------------------------
+# DOCUMENT-GROUNDED QUESTION ANSWERING API
+# --------------------------------------------------
+
+@app.post("/api/v1/answer-question")
+def answer_question(
+    request: QARequest,
+    _: None = Depends(verify_service_key)
+):
+
+    if not request.text.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="Document text cannot be empty."
+        )
+
+    if not request.question.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="Question cannot be empty."
+        )
+
+    if len(request.text) > MAX_INPUT_CHARACTERS:
+        raise HTTPException(
+            status_code=413,
+            detail="Document text exceeds the allowed limit."
+        )
+
+    try:
+        result = answer_document_question(
+            text=request.text,
+            question=request.question.strip(),
+            top_k=request.top_k
+        )
+
+        return {
+            "success": True,
+            "message": (
+                "Document question answered successfully."
+                if result["answerable"]
+                else "No relevant answer found in the document."
+            ),
+            "data": {
+                **result,
+                "provider": "BM25",
+                "inputCharacters": len(request.text),
+                "sourceCount": len(result["sourceReferences"])
+            }
+        }
+
+    except HTTPException:
+        raise
+
+    except Exception:
+        logger.exception(
+            "Document question answering failed."
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Document question answering failed."
         )

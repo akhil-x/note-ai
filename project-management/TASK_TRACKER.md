@@ -1,5 +1,5 @@
-
-# Note AI — Task Tracker
+﻿
+# Note AI â€” Task Tracker
 
 **Project:** AI-Powered Smart Learning and Automated Assessment System
 
@@ -9,7 +9,7 @@
 
 **Course:** Bachelor of Computer Applications (BCA)
 
-**Academic Year:** 2026–2027
+**Academic Year:** 2026â€“2027
 
 Legend:
 - [x] Completed
@@ -19,7 +19,7 @@ Legend:
 
 ---
 
-# Phase 0 — Domain Study and Proposal
+# Phase 0 â€” Domain Study and Proposal
 
 ## 0.1 Project Setup
 - [x] Finalise project name and academic title.
@@ -34,7 +34,7 @@ Legend:
 - [x] Complete detailed literature review of Paper 1.
 - [x] Complete detailed literature review of Paper 2.
 - [!] Obtain and verify full texts of Papers 3 and 10.
-- [x] Complete literature reviews for Papers 3–10 using available sources.
+- [x] Complete literature reviews for Papers 3â€“10 using available sources.
 - [x] Compare research methodologies and findings.
 - [x] Identify limitations in existing research.
 - [x] Identify and document the research gap.
@@ -65,7 +65,7 @@ Legend:
 
 ---
 
-# Phase 1 — Requirement Engineering and System Design
+# Phase 1 â€” Requirement Engineering and System Design
 
 ## 1.1 Requirements Engineering
 - [ ] Identify and document all project stakeholders.
@@ -85,12 +85,12 @@ Legend:
 - [x] Create initial use-case diagram (16 use cases).
 - [x] Create initial Context Diagram.
 - [x] Create Level 0 Data Flow Diagram.
-- [x] Create Level 1 DFD for Process 1.0 — Authentication and User Management.
-- [x] Create Level 1 DFD for Process 2.0 — Document Management and Text Extraction.
-- [x] Create Level 1 DFD for Process 3.0 — AI Learning Assistance and Document Q&A.
-- [x] Create Level 1 DFD for Process 4.0 — Assessment Management and Submission.
-- [x] Create Level 1 DFD for Process 5.0 — AI Evaluation and Teacher Review.
-- [x] Create Level 1 DFD for Process 6.0 — Results and Performance Reporting.
+- [x] Create Level 1 DFD for Process 1.0 â€” Authentication and User Management.
+- [x] Create Level 1 DFD for Process 2.0 â€” Document Management and Text Extraction.
+- [x] Create Level 1 DFD for Process 3.0 â€” AI Learning Assistance and Document Q&A.
+- [x] Create Level 1 DFD for Process 4.0 â€” Assessment Management and Submission.
+- [x] Create Level 1 DFD for Process 5.0 â€” AI Evaluation and Teacher Review.
+- [x] Create Level 1 DFD for Process 6.0 â€” Results and Performance Reporting.
 - [!] Confirm whether any additional UML diagrams are explicitly required by the syllabus; do not create unrequired diagrams.
 - [ ] Define and validate major system workflows.
 - [x] Create initial UML Class Diagram based on the proposed SRS and database design (pending visual refinement and supervisor review).
@@ -124,15 +124,15 @@ Legend:
 
 ---
 
-# Phase 2 — Development and Implementation
+# Phase 2 â€” Development and Implementation
 
 ## 2.1 Development Environment
 - [ ] Configure frontend environment.
-- [ ] Configure backend environment.
-- [ ] Configure MongoDB Atlas connection.
-- [ ] Set up Python AI service environment.
-- [ ] Configure environment variables.
-- [ ] Establish development and testing workflow.
+- [x] Configure backend environment.
+- [x] Configure MongoDB Atlas connection.
+- [x] Set up Python AI service environment.
+- [x] Configure environment variables.
+- [x] Establish development and testing workflow.
 
 ## 2.2 Frontend Development
 - [ ] Create responsive application layout.
@@ -145,43 +145,43 @@ Legend:
 
 ## 2.3 Backend Development
 - [ ] Configure Express server.
-- [ ] Implement authentication and authorisation.
-- [ ] Create database schemas and models.
-- [ ] Implement user management.
-- [ ] Implement document management.
+- [x] Implement authentication and authorisation.
+- [x] Create database schemas and models.
+- [x] Implement user management.
+- [x] Implement document management.
 - [ ] Implement assessment management.
 - [ ] Develop required REST APIs.
 
 ## 2.4 AI Service Development
-- [ ] Configure Python AI service.
-- [ ] Implement document text extraction.
-- [ ] Implement text summarisation.
-- [ ] Implement keyword and concept extraction.
-- [ ] Implement question generation.
-- [ ] Implement document retrieval.
+- [x] Configure Python AI service.
+- [x] Implement document text extraction.
+- [x] Implement text summarisation.
+- [x] Implement keyword and concept extraction.
+- [x] Implement question generation.
+- [x] Implement document retrieval.
 - [ ] Implement RAG-based question answering.
 - [ ] Implement semantic similarity.
 - [ ] Develop AI-assisted answer evaluation.
 
 ## 2.5 Integration
 - [ ] Integrate frontend and backend.
-- [ ] Integrate backend and database.
-- [ ] Integrate backend and AI service.
+- [x] Integrate backend and database.
+- [x] Integrate backend and AI service.
 - [ ] Integrate learning modules.
 - [ ] Integrate assessment modules.
 - [ ] Verify complete application workflows.
 
 ---
 
-# Phase 3 — Testing, Validation and Evaluation
+# Phase 3 â€” Testing, Validation and Evaluation
 
 ## 3.1 Functional Testing
-- [ ] Test user authentication.
-- [ ] Test role-based access.
-- [ ] Test document uploads and extraction.
-- [ ] Test summarisation.
-- [ ] Test question generation.
-- [ ] Test document-grounded Q&A.
+- [x] Test user authentication.
+- [x] Test role-based access.
+- [x] Test document uploads and extraction.
+- [x] Test summarisation.
+- [x] Test question generation.
+- [x] Test document-grounded Q&A.
 - [ ] Test assessment creation and submission.
 - [ ] Test answer evaluation.
 - [ ] Test teacher review and mark adjustment.
@@ -203,7 +203,7 @@ Legend:
 
 ---
 
-# Final Phase — Documentation and Submission
+# Final Phase â€” Documentation and Submission
 
 - [ ] Prepare final project report.
 - [ ] Prepare testing documentation.
@@ -254,3 +254,5 @@ Legend:
 - [ ] Record supervisor feedback.
 - [ ] Incorporate required corrections.
 - [ ] Obtain supervisor approval.
+
+

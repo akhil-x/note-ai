@@ -710,3 +710,33 @@ This document records actual project activities, decisions, challenges, and prog
 ### Next Activities
 - Begin backend development using the proposed architecture, API design and database design.
 - Incorporate supervisor feedback into the design documents when received.
+## Entry 019 - 20 December 2026
+
+### Work Completed
+- Implemented document-grounded question answering in the Note AI Python AI service.
+- Implemented BM25-based extractive passage retrieval and question-term expansion using a configured synonym dictionary.
+- Implemented document overview retrieval for broad questions about document contents.
+- Implemented source references containing passage text, sentence indexes, relevance scores and character offsets.
+- Implemented answerability checks to reject questions that cannot be answered using the uploaded document.
+- Improved passage extraction to exclude standalone document section headings while preserving source offsets.
+- Integrated the question-answering functionality with the Node.js backend and generated-material storage.
+- Tested document overview questions, algorithm questions and database questions using the uploaded sample PDF.
+- Tested an unrelated photosynthesis question and verified that the system correctly rejected it.
+- Verified successful API responses, completed generation status and relevant source references.
+
+### Design Decisions
+- Used BM25 extractive retrieval rather than introducing an external generative language model for document-grounded answers.
+- Preserved document-grounded answers and source references to support traceability.
+- Returned an explicit insufficient-information response when relevant document passages could not be retrieved.
+- Kept the document overview retrieval strategy separate from specific-question BM25 retrieval.
+
+### Current Status
+- Document-grounded Q&A implementation completed and functionally tested.
+- Overview, specific-question retrieval and unrelated-question rejection verified.
+- Frontend integration and broader application testing remain pending.
+- This milestone is ready for Git commit and push.
+
+### Next Activities
+- Continue frontend development and integrate the completed learning APIs.
+- Proceed with the remaining assessment and evaluation functionality.
+- Perform broader integration, security and usability testing.
