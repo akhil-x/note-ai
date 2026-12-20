@@ -1,0 +1,10 @@
+
+--extra-index-url https://download.pytorch.org/whl/cu130
+
+torch==2.14.1+cu130
+transformers==5.27.1
+fastapi==0.168.1
+uvicorn[standard]==0.58.0
+python-dotenv==1.2.4
+sentencepiece==0.2.3
+yake==0.7.3

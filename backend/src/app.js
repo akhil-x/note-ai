@@ -3,9 +3,11 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 const { rateLimit } = require("express-rate-limit");
-const authRoutes = require("./routes/auth.routes");
 
 const healthRoutes = require("./routes/health.routes");
+const authRoutes = require("./routes/auth.routes");
+const documentRoutes = require("./routes/document.routes");
+
 const {
   notFound,
   errorHandler,
@@ -13,21 +15,17 @@ const {
 
 const app = express();
 
-// Security headers
 app.use(helmet());
 
-// Cross-origin resource sharing
 app.use(
   cors({
     origin: process.env.CLIENT_URL || "http://localhost:5173",
   })
 );
 
-// Request body parsing
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
 
-// API rate limiting
 app.use(
   "/api",
   rateLimit({
@@ -41,6 +39,7 @@ app.use(
 // API routes
 app.use("/api/v1/health", healthRoutes);
 app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/documents", documentRoutes);
 
 // Error handling
 app.use(notFound);

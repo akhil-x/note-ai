@@ -49,3 +49,9 @@ htmlcov/
 # Generated files
 outputs/
 uploads/
+
+# Private uploaded documents and extracted content
+/backend/private-storage/
+
+
+/ai-service/.venv/
