@@ -6,7 +6,18 @@ const evaluationSchema = new mongoose.Schema({
   maxMarks: { type: Number, required: true, min: 0 },
   feedback: { type: String, default: "" },
   keywordCoverage: { type: Number, min: 0, max: 100 },
-  method: { type: String, default: "reference-answer keyword coverage heuristic" },
+  method: { type: String, default: "Gemini rubric-based semantic evaluation" },
+  provider: { type: String, default: "Google Gemini" },
+  model: { type: String, default: "" },
+  strengths: { type: [String], default: [] },
+  missingConcepts: { type: [String], default: [] },
+  inaccuracies: { type: [String], default: [] },
+  criteria: [{
+    criterion: { type: String, required: true },
+    awarded_marks: { type: Number, min: 0, required: true },
+    max_marks: { type: Number, min: 0, required: true },
+    explanation: { type: String, default: "" }
+  }],
 }, { _id: false });
 const submissionSchema = new mongoose.Schema({
   assessmentId: { type: mongoose.Schema.Types.ObjectId, ref: "Assessment", required: true, index: true },

@@ -311,3 +311,29 @@ All notable project changes will be recorded here.
 - The tested cross-student and unassigned-assessment API access checks passed; broader security testing remains pending.
 - Broader security, integration and usability testing remain pending.
 - The SRS and design documents remain drafts unless and until formally reviewed and approved by the supervisor.
+
+## Process 5.0 — AI Evaluation and Teacher Review Implementation
+
+### Implemented
+- Integrated Google Gemini API for rubric-based semantic assessment evaluation.
+- Added structured question-level evaluation results.
+- Added criterion-level marks and explanations.
+- Added strengths, missing concepts, factual inaccuracies and detailed feedback.
+- Stored AI estimates separately from teacher-final marks.
+- Updated the teacher review interface to display complete evaluation evidence.
+- Preserved teacher-controlled mark adjustment, finalisation and result release.
+- Preserved the existing assessment and submission access controls.
+
+### Verification
+- Successfully evaluated two synthetic student answers.
+- Verified semantic evaluation of both technical and alternative wording.
+- Verified rubric-level scoring and detailed feedback.
+- Verified teacher adjustment of a provisional 9/10 estimate to 8.5/10.
+- Verified the released student result displayed the teacher-final 8.5/10.
+- Verified the frontend production build.
+
+### Limitations
+- Gemini availability can be affected by temporary service errors and free-tier quotas.
+- No paid model fallback is configured.
+- Free-tier Gemini privacy restrictions must be considered before processing real student information.
+- Broader evaluation-quality and security testing remains necessary.

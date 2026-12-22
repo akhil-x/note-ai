@@ -257,4 +257,21 @@ Legend:
 - [ ] Incorporate required corrections.
 - [ ] Obtain supervisor approval.
 
+## Process 5.0 — AI Evaluation and Teacher Review Implementation
 
+- [x] Integrate Gemini API with the Python AI service.
+- [x] Implement rubric-based semantic assessment evaluation.
+- [x] Return structured criterion-level marks and explanations.
+- [x] Identify strengths, missing concepts and factual inaccuracies.
+- [x] Generate detailed AI feedback.
+- [x] Store AI estimates separately from teacher-final marks.
+- [x] Integrate AI evaluation with the Node.js assessment controller.
+- [x] Display detailed Gemini evaluation evidence in the teacher interface.
+- [x] Preserve teacher-controlled mark adjustment and finalisation.
+- [x] Verify teacher-controlled result release.
+- [x] Verify student receives the teacher-final mark.
+- [x] Verify frontend production build.
+- [ ] Test evaluation quality across additional question types and answer styles.
+- [ ] Test Gemini quota exhaustion, temporary service failures and retry behaviour.
+- [ ] Complete broader assessment security and access-control testing.
+- [ ] Review student-data privacy implications before using Gemini with real submissions.

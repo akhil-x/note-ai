@@ -860,3 +860,37 @@ This document records actual project activities, decisions, challenges, and prog
 ### Next Activities
 - Continue the remaining assessment and system integration checks.
 - Review the Process 4.0 implementation and its documented limitations before committing the milestone.
+
+## Entry 023 — 22 December 2026
+
+### Work Completed
+- Integrated the Google Gemini API into the Python AI service for assessment evaluation.
+- Implemented rubric-based semantic evaluation of student answers.
+- Added structured evaluation output containing provisional marks, criterion-level scores, explanations, strengths, missing concepts, factual inaccuracies and feedback.
+- Integrated the Python evaluation endpoint with the Node.js assessment controller.
+- Extended submission evaluation storage to retain detailed evaluation evidence.
+- Updated the teacher review interface to display the complete Gemini evaluation.
+- Preserved the distinction between AI-generated provisional estimates and teacher-final marks.
+
+### Verification
+- Evaluated two synthetic student answers for the Stack and Queue assessment.
+- Verified that an answer using informal analogies could receive a meaningful evaluation without relying on exact technical wording.
+- Verified a technically complete answer received a 10/10 provisional estimate.
+- Verified rubric-level scoring and detailed feedback were displayed in the teacher interface.
+- Verified the teacher could override a provisional 9/10 estimate with a final mark of 8.5/10.
+- Verified the student-facing released result displayed the teacher-final 8.5/10.
+- Verified the frontend production build completed successfully.
+
+### Decisions and Limitations
+- Gemini estimates remain provisional and cannot independently finalise or release results.
+- Teacher review and approval remain mandatory.
+- No paid API fallback was introduced.
+- Temporary Gemini service unavailability and free-tier quota restrictions must be handled.
+- Synthetic answers were used for evaluation testing.
+- Real student information must not be sent through the unpaid Gemini tier without an appropriate privacy and data-processing arrangement.
+- Broader evaluation-quality testing across multiple question types remains pending.
+
+### Current Status
+- Process 5.0 AI evaluation integration and teacher review interface implemented and functionally tested.
+- Teacher-controlled finalisation and result release verified.
+- Further evaluation-quality, reliability and security testing remains pending.

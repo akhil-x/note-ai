@@ -106,39 +106,123 @@ exports.submitAssessment = async (req, res) => {
   } catch (e) { console.error("Submit assessment:", e); return fail(res, 500, "Unable to submit assessment."); }
 };
 
-// Transparent baseline evaluator: compares meaningful reference-answer terms. It is an estimate only, not semantic-model scoring.
-function scoreAnswer(answer, reference, rubric, max) {
-  const words = s => (String(s).toLowerCase().match(/[a-z0-9][a-z0-9-]{2,}/g) || []).filter(w => !new Set(["the","and","for","that","with","this","from","are","was","were","has","have","into","when","which","their","they","then","than","also","can","will","would","should","about","using","used","use","such","these","those","not","but","its","our","your"]).has(w));
-  const ref = [...new Set(words(reference + " " + rubric))];
-  const ans = new Set(words(answer));
-  const covered = ref.filter(w => ans.has(w)).length;
-  const coverage = ref.length ? covered / ref.length : 0;
-  const lengthFactor = Math.min(1, words(answer).length / Math.max(12, ref.length * 0.55));
-  const ratio = Math.max(0, Math.min(1, coverage * 0.8 + lengthFactor * 0.2));
-  const marks = Math.round(max * ratio * 2) / 2;
-  return { estimatedMarks: marks, maxMarks: max, keywordCoverage: Math.round(coverage * 100), feedback: coverage >= .75 ? "Strong reference-term coverage. Teacher review is still required." : coverage >= .4 ? "Some key reference terms are present. Review accuracy and completeness." : "Limited reference-term coverage. Check whether important concepts are missing." };
-}
-
 exports.evaluateSubmission = async (req, res) => {
   try {
-    if (!validId(req.params.submissionId)) return fail(res, 400, "Invalid submission ID.");
-    const s = await Submission.findById(req.params.submissionId);
-    if (!s) return fail(res, 404, "Submission not found.");
-    const a = await Assessment.findOne({ _id: s.assessmentId, teacherId: req.user._id });
-    if (!a) return fail(res, 404, "Submission not found for this teacher.");
-    if (s.status === "finalized" || s.status === "released") return fail(res, 409, "Finalized submissions cannot be re-evaluated.");
-    const evaluations = a.questions.map(q => {
-      const answer = s.answers.find(x => String(x.questionId) === String(q._id))?.answer || "";
-      return { questionId: q._id, ...scoreAnswer(answer, q.referenceAnswer, q.rubric, q.maxMarks) };
-    });
-    s.evaluations = evaluations;
-    s.estimatedTotal = evaluations.reduce((sum, x) => sum + x.estimatedMarks, 0);
-    s.status = "evaluated";
-    await s.save();
-    return res.json({ success: true, message: "Estimated marks generated. Teacher review is required.", data: { estimatedTotal: s.estimatedTotal, evaluations, status: s.status, evaluationNotice: "Baseline keyword-coverage heuristic; not semantic similarity or an official mark." } });
-  } catch (e) { console.error(e); return fail(res, 500, "Unable to evaluate submission."); }
-};
+    if (!validId(req.params.submissionId)) {
+      return fail(res, 400, "Invalid submission ID.");
+    }
 
+    const submission = await Submission.findById(req.params.submissionId);
+    if (!submission) return fail(res, 404, "Submission not found.");
+
+    const assessment = await Assessment.findOne({
+      _id: submission.assessmentId,
+      teacherId: req.user._id
+    });
+
+    if (!assessment) {
+      return fail(res, 404, "Submission not found for this teacher.");
+    }
+
+    if (["finalized", "released"].includes(submission.status)) {
+      return fail(res, 409, "Finalized submissions cannot be re-evaluated.");
+    }
+
+    const serviceUrl = (
+      process.env.AI_SERVICE_URL || "http://127.0.0.1:8000"
+    ).replace(/\/$/, "");
+
+    const serviceKey = process.env.AI_SERVICE_KEY;
+
+    if (!serviceKey) {
+      return fail(res, 503, "AI service authentication is not configured.");
+    }
+
+    const evaluations = [];
+
+    for (const question of assessment.questions) {
+      const answer = submission.answers.find(
+        item => String(item.questionId) === String(question._id)
+      )?.answer || "";
+
+      const response = await fetch(
+        `${serviceUrl}/api/v1/evaluate-assessment`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-AI-Service-Key": serviceKey
+          },
+          body: JSON.stringify({
+            question: question.prompt,
+            answer,
+            reference_answer: question.referenceAnswer,
+            rubric: question.rubric || "",
+            max_marks: question.maxMarks
+          }),
+          signal: AbortSignal.timeout(120000)
+        }
+      );
+
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok || !result.success || !result.data) {
+        const error = new Error(
+          result.detail || result.message || "AI evaluation failed."
+        );
+        error.statusCode = response.status || 502;
+        throw error;
+      }
+
+      const evaluation = result.data;
+
+      evaluations.push({
+        questionId: question._id,
+        estimatedMarks: evaluation.estimated_marks,
+        maxMarks: evaluation.max_marks,
+        feedback: evaluation.feedback,
+        strengths: evaluation.strengths || [],
+        missingConcepts: evaluation.missing_concepts || [],
+        inaccuracies: evaluation.inaccuracies || [],
+        criteria: evaluation.criteria || [],
+        provider: evaluation.provider,
+        model: evaluation.model,
+        method: evaluation.method
+      });
+    }
+
+    submission.evaluations = evaluations;
+    submission.estimatedTotal = evaluations.reduce(
+      (sum, item) => sum + item.estimatedMarks,
+      0
+    );
+    submission.status = "evaluated";
+
+    await submission.save();
+
+    return res.json({
+      success: true,
+      message: "AI evaluation completed. Teacher review is required.",
+      data: {
+        estimatedTotal: submission.estimatedTotal,
+        evaluations,
+        status: submission.status,
+        evaluationNotice:
+          "Gemini rubric-based semantic evaluation. This is a provisional estimate, not an official mark."
+      }
+    });
+  } catch (error) {
+    console.error("Assessment evaluation error:", error.message);
+
+    return fail(
+      res,
+      error.statusCode || 500,
+      error.statusCode
+        ? error.message
+        : "Unable to evaluate this submission."
+    );
+  }
+};
 exports.listAssessmentSubmissions = async (req, res) => {
   try {
     if (!validId(req.params.assessmentId)) return fail(res, 400, "Invalid assessment ID.");

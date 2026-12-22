@@ -1485,7 +1485,82 @@ function TeacherAssessments() {
       <Button disabled={busy}>Save draft</Button><p className="text-xs text-slate-500">Current form supports one descriptive question per assessment. You can add more questions in a later iteration.</p>
     </form></Panel>
     {loading?<Spinner/>:<div className="space-y-3">{items.map(a=><Panel key={a._id} className="p-4"><div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="font-semibold text-white">{a.title}</h3><p className="text-xs text-slate-400">{a.questions.length} question(s) · {a.totalMarks} marks · {a.submissionCount} submissions · {a.status}</p></div><div className="flex gap-2"><Button variant="secondary" onClick={()=>open(a)}>Review submissions</Button>{a.status==="draft"&&<Button disabled={busy||!a.assignedStudentIds?.length} onClick={()=>publish(a)}>Publish</Button>}</div></div></Panel>)}</div>}
-    {active&&<Panel className="mt-7 p-5"><div className="mb-4 flex justify-between"><h2 className="text-lg font-semibold text-white">Submissions: {active.title}</h2><Button variant="ghost" onClick={()=>setActive(null)}>Close</Button></div>{submissions.length===0?<p className="text-sm text-slate-400">No submissions yet.</p>:submissions.map(s=><div key={s._id} className="mb-4 rounded-xl border border-slate-800 p-4"><div className="flex flex-wrap justify-between gap-2"><div><b className="text-white">{s.student?.name}</b><p className="text-xs text-slate-400">{s.student?.email} · {s.status}</p></div><Button disabled={busy||s.status==="finalized"||s.status==="released"} onClick={()=>evaluate(s)}>Generate estimate</Button></div>{s.answers?.map((a,i)=><div className="mt-3" key={a.questionId}><p className="text-xs text-slate-500">Answer {i+1}</p><p className="whitespace-pre-wrap text-sm">{a.answer}</p></div>)}{s.evaluations?.map((v,i)=><p key={i} className="mt-2 text-xs text-indigo-300">Estimate Q{i+1}: {v.estimatedMarks}/{v.maxMarks} · coverage {v.keywordCoverage}%</p>)}{s.status==="evaluated"&&<form onSubmit={e=>{e.preventDefault();finalize(s,e.currentTarget);}} className="mt-4 grid gap-2 md:grid-cols-3"><input name="finalMarks" required type="number" min="0" max={active.totalMarks} step="0.5" defaultValue={s.estimatedTotal} placeholder="Teacher final marks" className="rounded-lg border border-slate-700 bg-slate-950 p-2 text-sm"/><input name="teacherFeedback" defaultValue={s.teacherFeedback} placeholder="Teacher feedback" className="rounded-lg border border-slate-700 bg-slate-950 p-2 text-sm"/><Button disabled={busy}>Save final marks</Button></form>}{s.status==="finalized"&&<Button className="mt-3" disabled={busy} onClick={()=>release(s)}>Release result</Button>}{s.status==="released"&&<p className="mt-2 text-xs text-emerald-400">Result released · Final: {s.finalMarks}</p>}</div>)}</Panel>}
+    {active&&<Panel className="mt-7 p-5"><div className="mb-4 flex justify-between"><h2 className="text-lg font-semibold text-white">Submissions: {active.title}</h2><Button variant="ghost" onClick={()=>setActive(null)}>Close</Button></div>{submissions.length===0?<p className="text-sm text-slate-400">No submissions yet.</p>:submissions.map(s=><div key={s._id} className="mb-4 rounded-xl border border-slate-800 p-4"><div className="flex flex-wrap justify-between gap-2"><div><b className="text-white">{s.student?.name}</b><p className="text-xs text-slate-400">{s.student?.email} · {s.status}</p></div><Button disabled={busy||s.status==="finalized"||s.status==="released"} onClick={()=>evaluate(s)}>Generate estimate</Button></div>{s.answers?.map((a,i)=><div className="mt-3" key={a.questionId}><p className="text-xs text-slate-500">Answer {i+1}</p><p className="whitespace-pre-wrap text-sm">{a.answer}</p></div>)}{s.evaluations?.map((v,i)=>{
+  const criteria = v.criteria || v.rubricCriteria || [];
+  const strengths = v.strengths || [];
+  const missing = v.missingConcepts || v.missing_concepts || [];
+  const inaccuracies = v.inaccuracies || [];
+  const feedback = v.feedback || "";
+  const provider = v.provider || "Google Gemini";
+  const model = v.model || "";
+  const method = v.method || "Rubric-based semantic evaluation";
+
+  return (
+    <section key={v.questionId || i} className="mt-4 space-y-4 rounded-xl border border-indigo-500/20 bg-slate-950/70 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="text-sm font-semibold text-white">AI evaluation — Question {i+1}</p>
+          <p className="mt-1 text-xs text-slate-500">{provider}{model ? ` · ${model}` : ""} · {method}</p>
+        </div>
+        <div className="rounded-xl bg-indigo-500/10 px-4 py-2 text-right">
+          <p className="text-xl font-bold text-indigo-300">{v.estimatedMarks}/{v.maxMarks}</p>
+          <p className="text-[10px] text-slate-400">Provisional estimate</p>
+        </div>
+      </div>
+
+      {criteria.length > 0 && (
+        <div>
+          <h4 className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">Rubric breakdown</h4>
+          <div className="space-y-2">
+            {criteria.map((criterion,j)=>{
+              const awarded = Number(criterion.awarded_marks ?? criterion.awardedMarks ?? 0);
+              const maximum = Number(criterion.max_marks ?? criterion.maxMarks ?? 0);
+              return (
+                <div key={j} className="rounded-lg border border-slate-800 bg-slate-900/70 p-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="text-sm font-medium text-slate-200">{criterion.criterion || criterion.name || `Criterion ${j+1}`}</p>
+                    <span className="shrink-0 text-sm font-semibold text-indigo-300">{awarded}/{maximum}</span>
+                  </div>
+                  {criterion.explanation && <p className="mt-2 text-xs leading-5 text-slate-400">{criterion.explanation}</p>}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      <div className="grid gap-3 md:grid-cols-2">
+        <div className="rounded-lg border border-emerald-500/15 bg-emerald-500/5 p-3">
+          <h4 className="mb-2 text-xs font-bold uppercase tracking-wider text-emerald-300">Strengths</h4>
+          {strengths.length ? <ul className="list-inside list-disc space-y-1 text-xs leading-5 text-slate-300">{strengths.map((item,j)=><li key={j}>{typeof item === "string" ? item : item.description || JSON.stringify(item)}</li>)}</ul> : <p className="text-xs text-slate-500">No strengths provided.</p>}
+        </div>
+
+        <div className="rounded-lg border border-amber-500/15 bg-amber-500/5 p-3">
+          <h4 className="mb-2 text-xs font-bold uppercase tracking-wider text-amber-300">Missing concepts</h4>
+          {missing.length ? <ul className="list-inside list-disc space-y-1 text-xs leading-5 text-slate-300">{missing.map((item,j)=><li key={j}>{typeof item === "string" ? item : item.description || JSON.stringify(item)}</li>)}</ul> : <p className="text-xs text-slate-500">No missing concepts identified.</p>}
+        </div>
+      </div>
+
+      <div className="rounded-lg border border-red-500/15 bg-red-500/5 p-3">
+        <h4 className="mb-2 text-xs font-bold uppercase tracking-wider text-red-300">Factual inaccuracies</h4>
+        {inaccuracies.length ? <ul className="list-inside list-disc space-y-1 text-xs leading-5 text-slate-300">{inaccuracies.map((item,j)=><li key={j}>{typeof item === "string" ? item : item.description || JSON.stringify(item)}</li>)}</ul> : <p className="text-xs text-slate-500">No factual inaccuracies identified.</p>}
+      </div>
+
+      {feedback && (
+        <div className="rounded-lg border border-slate-800 bg-slate-900/70 p-3">
+          <h4 className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">AI feedback</h4>
+          <p className="whitespace-pre-wrap text-sm leading-6 text-slate-300">{feedback}</p>
+        </div>
+      )}
+
+      {!criteria.length && (
+        <p className="text-xs text-amber-300">Criterion-level evaluation details were not returned for this saved evaluation.</p>
+      )}
+
+      <p className="text-[11px] text-slate-500">AI-generated provisional evaluation. Teacher review and approval are required.</p>
+    </section>
+  );
+})}{s.status==="evaluated"&&<form onSubmit={e=>{e.preventDefault();finalize(s,e.currentTarget);}} className="mt-4 grid gap-2 md:grid-cols-3"><input name="finalMarks" required type="number" min="0" max={active.totalMarks} step="0.5" defaultValue={s.estimatedTotal} placeholder="Teacher final marks" className="rounded-lg border border-slate-700 bg-slate-950 p-2 text-sm"/><input name="teacherFeedback" defaultValue={s.teacherFeedback} placeholder="Teacher feedback" className="rounded-lg border border-slate-700 bg-slate-950 p-2 text-sm"/><Button disabled={busy}>Save final marks</Button></form>}{s.status==="finalized"&&<Button className="mt-3" disabled={busy} onClick={()=>release(s)}>Release result</Button>}{s.status==="released"&&<p className="mt-2 text-xs text-emerald-400">Result released · Final: {s.finalMarks}</p>}</div>)}</Panel>}
   </div>;
 }
 

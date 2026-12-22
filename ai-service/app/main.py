@@ -1,4 +1,4 @@
-import re
+﻿import re
 import os
 import hmac
 import logging
@@ -1683,4 +1683,173 @@ def answer_question(
         raise HTTPException(
             status_code=500,
             detail="Document question answering failed."
+        )
+
+# --------------------------------------------------
+# GEMINI ASSESSMENT EVALUATION
+# --------------------------------------------------
+
+from google import genai
+from pydantic import BaseModel, Field
+import json
+
+
+class AssessmentEvaluationRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=5000)
+    answer: str = Field(min_length=1, max_length=12000)
+    reference_answer: str = Field(min_length=1, max_length=12000)
+    rubric: str = Field(default="", max_length=5000)
+    max_marks: float = Field(gt=0, le=1000)
+
+
+class AssessmentCriterion(BaseModel):
+    criterion: str
+    awarded_marks: float
+    max_marks: float
+    explanation: str
+
+
+class AssessmentEvaluationResponse(BaseModel):
+    estimated_marks: float
+    max_marks: float
+    strengths: list[str]
+    missing_concepts: list[str]
+    inaccuracies: list[str]
+    criteria: list[AssessmentCriterion]
+    feedback: str
+
+
+@app.post("/api/v1/evaluate-assessment")
+def evaluate_assessment(
+    request: AssessmentEvaluationRequest,
+    _: None = Depends(verify_service_key)
+):
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    gemini_model = os.getenv(
+        "GEMINI_MODEL",
+        "gemini-3.5-flash-lite"
+    ).strip()
+
+    if not api_key:
+        raise HTTPException(
+            status_code=503,
+            detail="Gemini API is not configured."
+        )
+
+    prompt = f"""
+You are an educational assessment assistant.
+Evaluate the student's answer against the question,
+reference answer and marking rubric.
+
+QUESTION:
+{request.question}
+
+REFERENCE ANSWER:
+{request.reference_answer}
+
+MARKING RUBRIC:
+{request.rubric or "Use the reference answer to assess correctness, completeness and clarity."}
+
+STUDENT ANSWER:
+{request.answer}
+
+MAXIMUM MARKS: {request.max_marks}
+
+Rules:
+1. Evaluate meaning and conceptual correctness, not exact wording.
+2. Accept technically correct alternative explanations.
+3. Do not award marks for concepts that are merely mentioned
+   without a correct explanation when explanation is required.
+4. Identify factual inaccuracies separately.
+5. Identify important missing concepts.
+6. Assess each rubric criterion and award marks within its limit.
+7. The sum of criterion marks must equal estimated_marks.
+8. Never exceed the maximum marks.
+9. Do not invent rubric criteria or facts.
+10. Feedback must be constructive and specific.
+11. This is a provisional estimate. A teacher makes the final decision.
+"""
+
+    try:
+        client = genai.Client(api_key=api_key)
+
+        response = client.models.generate_content(
+            model=gemini_model,
+            contents=prompt,
+            config={
+                "response_mime_type": "application/json",
+                "response_schema": AssessmentEvaluationResponse,
+                "temperature": 0.1,
+            },
+        )
+
+        if not response.parsed:
+            raise ValueError("Gemini returned no structured evaluation.")
+
+        result = response.parsed.model_dump()
+
+        # Validate and normalize model-generated marks.
+        maximum = float(request.max_marks)
+        estimated = float(result["estimated_marks"])
+
+        if not 0 <= estimated <= maximum:
+            raise ValueError("Gemini returned marks outside the allowed range.")
+
+        criteria = result.get("criteria", [])
+        criterion_total = sum(
+            float(item["awarded_marks"]) for item in criteria
+        )
+
+        if any(
+            float(item["awarded_marks"]) < 0
+            or float(item["awarded_marks"]) > float(item["max_marks"])
+            for item in criteria
+        ):
+            raise ValueError("Gemini returned invalid criterion marks.")
+
+        if criteria and abs(criterion_total - estimated) > 0.05:
+            raise ValueError("Criterion marks do not match the estimated total.")
+
+        result["estimated_marks"] = round(estimated * 2) / 2
+        result["max_marks"] = maximum
+        result["provider"] = "Google Gemini"
+        result["model"] = gemini_model
+        result["method"] = "Rubric-based semantic evaluation"
+        result["evaluation_notice"] = (
+            "AI-generated provisional estimate. Teacher review "
+            "and approval are required."
+        )
+
+        return {
+            "success": True,
+            "data": result
+        }
+
+    except HTTPException:
+        raise
+
+    except Exception as error:
+        logger.exception("Gemini assessment evaluation failed.")
+
+        error_text = str(error).lower()
+
+        if any(term in error_text for term in [
+            "quota", "resource_exhausted", "429"
+        ]):
+            raise HTTPException(
+                status_code=429,
+                detail="Gemini API quota exceeded. Try again when quota is available."
+            )
+
+        if any(term in error_text for term in [
+            "timeout", "deadline", "unavailable"
+        ]):
+            raise HTTPException(
+                status_code=503,
+                detail="Gemini evaluation service is temporarily unavailable."
+            )
+
+        raise HTTPException(
+            status_code=502,
+            detail="Gemini could not evaluate this submission. Please retry."
         )
