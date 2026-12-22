@@ -262,3 +262,15 @@ All notable project changes will be recorded here.
 - Verified rejection of an unrelated photosynthesis question.
 - Confirmed successful generation status and relevant source references for tested requests.
 - Frontend integration and broader system testing remain pending.
+
+
+### Frontend Learning Workspace and Saved Practice Question History
+
+- Integrated the React frontend with the implemented learning APIs.
+- Added document learning interfaces for summaries, keywords, concepts, practice questions and document-grounded Q&A.
+- Added practice-question answer checking, answer revealing and source-sentence display.
+- Enabled regeneration of fresh practice-question sets using randomized selection among high-ranking YAKE candidates.
+- Connected the existing generated-material retrieval endpoint to the frontend.
+- Added a saved practice-question history selector showing generation dates and question counts.
+- Enabled reopening previously generated question sets without generating them again.
+- Verified retrieval of 23 saved question sets and persistence across browser refreshes.

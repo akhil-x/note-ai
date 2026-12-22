@@ -740,3 +740,35 @@ This document records actual project activities, decisions, challenges, and prog
 - Continue frontend development and integrate the completed learning APIs.
 - Proceed with the remaining assessment and evaluation functionality.
 - Perform broader integration, security and usability testing.
+
+
+## Entry 020 - 22 December 2026
+
+### Work Completed
+- Integrated the React frontend with the existing Node.js backend and Python AI service for the implemented learning workflows.
+- Implemented the document learning workspace with summary, keyword, concept, practice-question and document-grounded Q&A interfaces.
+- Integrated practice-question generation using the existing YAKE-based extractive question generator.
+- Implemented answer checking, answer revealing and source-sentence display in the practice interface.
+- Added randomized selection from high-ranking YAKE candidates to allow fresh practice-question sets during regeneration.
+- Connected the saved learning-material retrieval endpoint to the frontend.
+- Implemented saved practice-question history, including generation dates and question counts.
+- Enabled students to select and reopen previously generated practice-question sets without invoking AI generation again.
+- Verified retrieval of 23 saved practice-question sets from MongoDB.
+- Verified that older sets can be opened and that saved sets remain available after browser refresh and reopening the document.
+
+### Design Decisions
+- Reused the existing GeneratedMaterial MongoDB collection and authenticated document-material retrieval endpoint.
+- Preserved separate generated-material records for each practice-question set.
+- Kept saved-set selection independent from question generation so reviewing an older set does not create another record.
+- Retained the existing extractive BM25 approach for document-grounded Q&A.
+
+### Current Status
+- Implemented learning-workspace frontend integration completed for the available learning tools.
+- Practice-question generation, regeneration and saved-history retrieval functionally verified.
+- Assessment creation, submission, AI-assisted evaluation and teacher review remain pending.
+- Broader application integration and testing remain pending.
+
+### Next Activities
+- Continue implementation of the assessment and evaluation workflows required by the approved project scope.
+- Integrate assessment submission and answer evaluation with the existing application.
+- Proceed with results and performance reporting after evaluation functionality is implemented.

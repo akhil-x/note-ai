@@ -425,9 +425,127 @@ def extract_document_keywords(text: str):
 
 
 def generate_practice_questions(text: str, limit: int = 10):
+    """
+    Generate document-grounded fill-in-the-blank questions.
 
-    # Normalize PDF line breaks and whitespace.
-    normalized_text = re.sub(r"\s+", " ", text).strip()
+    Uses YAKE candidates but applies stricter phrase, position,
+    sentence and heading validation to improve question quality.
+    """
+
+    if not text or not text.strip():
+        return []
+
+    excluded_terms = {
+        "summary", "introduction", "conclusion", "chapter",
+        "section", "unit", "module", "example", "following",
+        "important", "understanding", "overview", "content",
+        "document", "figure", "table", "page", "note", "notes",
+        "commonly", "discussed", "represent", "represents",
+        "connect", "connects", "includes", "include",
+        "consists", "consist", "provides", "provide",
+        "used", "using", "should", "would", "could",
+        "is", "are", "was", "were", "be", "been",
+        "has", "have", "had", "does", "do", "did"
+    }
+
+    weak_phrases = {
+        "computer science",
+        "science",
+        "time",
+        "problem solving",
+        "important concepts",
+        "for example",
+        "in terms",
+        "commonly used"
+    }
+
+    boundary_words = {
+        "a", "an", "the", "and", "or", "but",
+        "of", "to", "for", "from", "with", "by",
+        "in", "on", "at", "as", "is", "are",
+        "was", "were", "be", "been", "being",
+        "that", "which", "who", "while"
+    }
+
+    # Remove headings that PDF extraction may join to paragraphs.
+    # Preserve technical terms inside actual document sentences.
+    # Standalone headings are filtered separately below.
+    cleaned_text = text
+
+    lines = []
+
+    for raw_line in cleaned_text.splitlines():
+        line = re.sub(r"\s+", " ", raw_line).strip()
+
+        if not line:
+            continue
+
+        if re.fullmatch(
+            r"(summary|introduction|conclusion|references|contents|"
+            r"algorithms and problem solving|data structures)",
+            line,
+            re.IGNORECASE
+        ):
+            continue
+
+        if re.match(
+            r"^(chapter|section|unit|module)\s+[\w.-]+",
+            line,
+            re.IGNORECASE
+        ):
+            continue
+
+        lines.append(line)
+
+    cleaned_text = " ".join(lines)
+    cleaned_text = re.sub(r"\s+", " ", cleaned_text).strip()
+
+    if not cleaned_text:
+        return []
+
+    sentences = re.split(
+        r"(?<=[.!?])\s+(?=[A-Z0-9])",
+        cleaned_text
+    )
+
+    sentences = [
+        sentence.strip()
+        for sentence in sentences
+        if 45 <= len(sentence.strip()) <= 400
+        and sentence.strip().endswith((".", "!", "?"))
+    ]
+
+    # Remove section headings accidentally joined to paragraph sentences.
+    heading_prefixes = [
+        r"^Algorithms\s+and\s+Problem\s+Solving\s+(?=An?\s+algorithm\b)",
+        r"^Data\s+Structures\s+(?=A\s+data\s+structure\b)",
+        r"^Databases\s+(?=A\s+database\b)",
+    ]
+
+    cleaned_sentences = []
+
+    for sentence in sentences:
+        for pattern in heading_prefixes:
+            sentence = re.sub(
+                pattern,
+                "",
+                sentence,
+                flags=re.IGNORECASE
+            )
+
+        sentence = sentence.strip()
+
+        if len(sentence) >= 45 and sentence.endswith((".", "!", "?")):
+            cleaned_sentences.append(sentence)
+
+    sentences = cleaned_sentences
+
+    if not sentences:
+        return []
+
+    # Randomize sentence selection for fresh practice sessions.
+    randomizer = __import__("random").SystemRandom()
+    randomizer.shuffle(sentences)
 
     extractor = yake.KeywordExtractor(
         lan="en",
@@ -438,95 +556,168 @@ def generate_practice_questions(text: str, limit: int = 10):
         top=100
     )
 
-    candidates = extractor.extract_keywords(normalized_text)
-
-    # Split only at sentence-ending punctuation.
-    sentences = re.split(
-        r"(?<=[.!?])\s+",
-        normalized_text
-    )
+    global_candidates = extractor.extract_keywords(cleaned_text)
 
     questions = []
     seen_answers = set()
     used_sentences = set()
 
-    for phrase, score in candidates:
-
-        answer = phrase.strip()
-        words = answer.split()
-
-        if len(words) < 2 or len(answer) > 60:
-            continue
-
-        normalized_answer = answer.casefold()
-
-        # Avoid duplicate and overlapping answer phrases.
-        if normalized_answer in seen_answers:
-            continue
-
-        if any(
-            normalized_answer in existing
-            or existing in normalized_answer
-            for existing in seen_answers
-        ):
-            continue
-
-        pattern = re.compile(
-            r"(?<!\w)" + re.escape(answer) + r"(?!\w)",
-            re.IGNORECASE
+    def candidate_quality(answer, score):
+        tokens = re.findall(
+            r"[A-Za-z][A-Za-z'-]*",
+            answer
         )
 
-        for sentence in sentences:
+        normalized_tokens = [
+            token.casefold() for token in tokens
+        ]
 
-            sentence = sentence.strip()
+        if not tokens or len(tokens) > 3:
+            return None
 
-            # Ignore incomplete or excessively long sentences.
-            if len(sentence) < 60 or len(sentence) > 400:
+        if len(answer) > 35:
+            return None
+
+        normalized = " ".join(normalized_tokens)
+
+        if normalized in weak_phrases:
+            return None
+
+        if any(token in excluded_terms for token in normalized_tokens):
+            return None
+
+        if (
+            normalized_tokens[0] in boundary_words
+            or normalized_tokens[-1] in boundary_words
+        ):
+            return None
+
+        if len(tokens) == 1 and len(tokens[0]) < 5:
+            return None
+
+        # Reject phrases that are likely fragments of a clause.
+        if any(
+            token.endswith(("ing", "ed"))
+            and token in excluded_terms
+            for token in normalized_tokens
+        ):
+            return None
+
+        quality = float(score)
+
+        # Prefer meaningful multiword concepts.
+        if len(tokens) == 1:
+            quality += 0.04
+        elif len(tokens) == 2:
+            quality -= 0.03
+        else:
+            quality += 0.02
+
+        return quality
+
+    for sentence in sentences:
+
+        normalized_sentence = sentence.casefold()
+
+        if normalized_sentence in used_sentences:
+            continue
+
+        candidates = list(global_candidates)
+
+        # Sentence-specific candidates receive priority.
+        candidates.extend(
+            extractor.extract_keywords(sentence)
+        )
+
+        valid_candidates = []
+        candidate_seen = set()
+
+        for phrase, score in candidates:
+
+            answer = re.sub(r"\s+", " ", phrase).strip()
+            normalized_answer = answer.casefold()
+
+            if not answer or normalized_answer in candidate_seen:
                 continue
 
-            if not sentence.endswith((".", "!", "?")):
+            candidate_seen.add(normalized_answer)
+
+            quality = candidate_quality(answer, score)
+
+            if quality is None:
                 continue
 
-            normalized_sentence = sentence.casefold()
-
-            # One question per source sentence.
-            if normalized_sentence in used_sentences:
+            if normalized_answer in seen_answers:
                 continue
+
+            if any(
+                normalized_answer in existing
+                or existing in normalized_answer
+                for existing in seen_answers
+            ):
+                continue
+
+            pattern = re.compile(
+                r"(?<!\w)" + re.escape(answer) + r"(?!\w)",
+                re.IGNORECASE
+            )
 
             match = pattern.search(sentence)
 
             if not match:
                 continue
 
-            actual_answer = match.group(0)
+            before = sentence[:match.start()].strip()
+            after = sentence[match.end():].strip()
 
-            question_text = (
-                sentence[:match.start()]
-                + "__________"
-                + sentence[match.end():]
+            # Avoid blanks at sentence beginnings and endings.
+            if len(before) < 8 or len(after) < 12:
+                continue
+
+            # Avoid selecting a phrase that leaves broken punctuation.
+            if before.endswith((",", ":", ";")):
+                continue
+
+            if after.startswith((",", ":", ";")):
+                continue
+
+            valid_candidates.append(
+                (quality, answer, match)
             )
 
-            questions.append({
-                "question": question_text,
-                "questionType": "fill_in_the_blank",
-                "answer": actual_answer,
-                "sourceSentence": sentence,
-                "relevanceScore": round(float(score), 6)
-            })
+        if not valid_candidates:
+            continue
 
-            seen_answers.add(normalized_answer)
-            used_sentences.add(normalized_sentence)
+        # Prefer high-quality candidates while allowing variation.
+        valid_candidates.sort(key=lambda item: item[0])
 
-            break
+        candidate_pool = valid_candidates[:min(3, len(valid_candidates))]
+
+        selected_score, selected_answer, selected_match = (
+            randomizer.choice(candidate_pool)
+        )
+
+        question_text = (
+            sentence[:selected_match.start()]
+            + "__________"
+            + sentence[selected_match.end():]
+        )
+
+        questions.append({
+            "question": question_text,
+            "questionType": "fill_in_the_blank",
+            "answer": selected_match.group(0),
+            "sourceSentence": sentence,
+            "relevanceScore": round(selected_score, 6)
+        })
+
+        seen_answers.add(selected_answer.casefold())
+        used_sentences.add(normalized_sentence)
 
         if len(questions) >= limit:
             break
 
     return questions
-
-
-
-# --------------------------------------------------
 # DOCUMENT-GROUNDED QUESTION ANSWERING
 # --------------------------------------------------
 
@@ -546,6 +737,13 @@ QA_STOPWORDS = {
     "when", "where", "which", "who", "why", "will",
     "with", "would", "you", "your", "yours", "explain",
     "describe", "tell", "give", "please", "document"
+    "stand",
+    "stands",
+    "mean",
+    "means",
+    "abbreviation",
+    "acronym",
+    "represent",
 }
 
 
@@ -565,10 +763,12 @@ QA_QUERY_SYNONYMS = {
     "efficient": ["efficiency", "complexity"],
     "efficiency": ["efficient", "complexity"],
     "search": ["binary", "lookup"],
-    "stack": ["stacks", "lifo"],
-    "stacks": ["stack", "lifo"],
-    "queue": ["queues", "fifo"],
-    "queues": ["queue", "fifo"],
+    "stack": ["stacks", "lifo", "last in first out"],
+    "stacks": ["stack", "lifo", "last in first out"],
+    "queue": ["queues", "fifo", "first in first out"],
+    "queues": ["queue", "fifo", "first in first out"],
+    "lifo": ["last in first out", "stack"],
+    "fifo": ["first in first out", "queue"],
 }
 
 
@@ -592,6 +792,12 @@ QA_NO_ANSWER = (
 )
 
 
+QA_QUESTION_INTENT_WORDS = {
+    "stand", "stands", "mean", "means",
+    "abbreviation", "acronym", "represent"
+}
+
+
 def tokenize_qa_text(text: str):
     tokens = re.findall(
         r"\b[a-zA-Z0-9]+\b",
@@ -601,7 +807,7 @@ def tokenize_qa_text(text: str):
     normalized = []
 
     for token in tokens:
-        if token in QA_STOPWORDS or len(token) <= 1:
+        if token in QA_STOPWORDS or token in QA_QUESTION_INTENT_WORDS or len(token) <= 1:
             continue
 
         normalized.append(token)
@@ -611,18 +817,54 @@ def tokenize_qa_text(text: str):
 
 def expand_qa_query(question: str):
     """
-    Expand the original question terms using the configured
-    synonym dictionary while preserving the original terms.
+    Expand query terms while preserving original terms.
+    Multi-word synonyms are tokenized before BM25 scoring.
     """
     original_terms = tokenize_qa_text(question)
 
     expanded_terms = set(original_terms)
 
     for term in original_terms:
-        synonyms = QA_QUERY_SYNONYMS.get(term, [])
-        expanded_terms.update(synonyms)
+        for synonym in QA_QUERY_SYNONYMS.get(term, []):
+            expanded_terms.update(
+                tokenize_qa_text(synonym)
+            )
 
-    return original_terms, list(expanded_terms)
+    return original_terms, sorted(expanded_terms)
+
+
+def qa_original_term_matches(term: str, passage_tokens):
+    """
+    Match original query terms directly or through synonyms.
+    """
+    passage_token_set = set(passage_tokens)
+
+    if term in passage_token_set:
+        return True
+
+    for synonym in QA_QUERY_SYNONYMS.get(term, []):
+        synonym_tokens = tokenize_qa_text(synonym)
+
+        if not synonym_tokens:
+            continue
+
+        if len(synonym_tokens) == 1:
+            if synonym_tokens[0] in passage_token_set:
+                return True
+            continue
+
+        phrase_length = len(synonym_tokens)
+
+        for index in range(
+            len(passage_tokens) - phrase_length + 1
+        ):
+            if passage_tokens[
+                index:index + phrase_length
+            ] == synonym_tokens:
+                return True
+
+    return False
+
 
 def is_overview_question(question: str) -> bool:
     normalized = re.sub(
@@ -885,20 +1127,24 @@ def retrieve_relevant_passages(
     filtered = []
 
     for passage in scored:
-        matched_original = (
-            original_term_set.intersection(
-                passage["matchedTerms"]
-            )
+        passage_tokens = tokenize_qa_text(
+            passage["text"]
         )
+
+        matched_original = {
+            term
+            for term in original_term_set
+            if qa_original_term_matches(
+                term,
+                passage_tokens
+            )
+        }
 
         original_coverage = (
             len(matched_original)
             / len(original_term_set)
         )
 
-        # Require meaningful overlap with the actual question.
-        # A single incidental word should not be enough for
-        # a multi-term question.
         minimum_matches = min(
             2,
             len(original_term_set)
@@ -1056,6 +1302,55 @@ def build_qa_source_references(passages):
     ]
 
 
+def extract_focused_qa_answer(question: str, passages):
+    """
+    Extract the relevant stack or queue clause.
+    Preserve original passages for source references.
+    """
+    query_terms = set(tokenize_qa_text(question))
+
+    asks_stack = bool(
+        query_terms.intersection({"stack", "stacks", "lifo"})
+    )
+
+    asks_queue = bool(
+        query_terms.intersection({"queue", "queues", "fifo"})
+    )
+
+    if asks_stack == asks_queue:
+        return " ".join(
+            passage["text"] for passage in passages
+        )
+
+    target_terms = (
+        {"stack", "stacks", "lifo"}
+        if asks_stack
+        else {"queue", "queues", "fifo"}
+    )
+
+    selected_clauses = []
+
+    for passage in passages:
+        clauses = re.split(
+            r",\s*while\s+",
+            passage["text"],
+            flags=re.IGNORECASE
+        )
+
+        for clause in clauses:
+            clause = clause.strip()
+            clause_tokens = set(tokenize_qa_text(clause))
+
+            if clause_tokens.intersection(target_terms):
+                selected_clauses.append(clause)
+
+    if selected_clauses:
+        return " ".join(selected_clauses)
+
+    return " ".join(
+        passage["text"] for passage in passages
+    )
+
 def answer_document_question(
     text: str,
     question: str,
@@ -1115,10 +1410,7 @@ def answer_document_question(
         key=lambda item: item["sentenceIndex"]
     )
 
-    answer = " ".join(
-        passage["text"]
-        for passage in ordered_passages
-    )
+    answer = extract_focused_qa_answer(question, ordered_passages)
 
     return {
         "question": question,

@@ -127,7 +127,7 @@ Legend:
 # Phase 2 â€” Development and Implementation
 
 ## 2.1 Development Environment
-- [ ] Configure frontend environment.
+- [x] Configure frontend environment.
 - [x] Configure backend environment.
 - [x] Configure MongoDB Atlas connection.
 - [x] Set up Python AI service environment.
@@ -135,16 +135,16 @@ Legend:
 - [x] Establish development and testing workflow.
 
 ## 2.2 Frontend Development
-- [ ] Create responsive application layout.
-- [ ] Develop authentication screens.
-- [ ] Develop student dashboard.
+- [x] Create responsive application layout.
+- [x] Develop authentication screens.
+- [x] Develop student dashboard.
 - [ ] Develop teacher dashboard.
 - [ ] Develop admin interface.
-- [ ] Develop document upload interface.
+- [x] Develop document upload interface.
 - [ ] Develop learning and assessment interfaces.
 
 ## 2.3 Backend Development
-- [ ] Configure Express server.
+- [x] Configure Express server.
 - [x] Implement authentication and authorisation.
 - [x] Create database schemas and models.
 - [x] Implement user management.
@@ -164,10 +164,10 @@ Legend:
 - [ ] Develop AI-assisted answer evaluation.
 
 ## 2.5 Integration
-- [ ] Integrate frontend and backend.
+- [x] Integrate frontend and backend for implemented learning workflows.
 - [x] Integrate backend and database.
 - [x] Integrate backend and AI service.
-- [ ] Integrate learning modules.
+- [x] Integrate implemented learning modules.
 - [ ] Integrate assessment modules.
 - [ ] Verify complete application workflows.
 
@@ -181,6 +181,7 @@ Legend:
 - [x] Test document uploads and extraction.
 - [x] Test summarisation.
 - [x] Test question generation.
+- [x] Test practice-question regeneration and saved-set retrieval after revisiting a document.
 - [x] Test document-grounded Q&A.
 - [ ] Test assessment creation and submission.
 - [ ] Test answer evaluation.
