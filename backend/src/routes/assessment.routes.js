@@ -1,0 +1,18 @@
+const express = require("express");
+const { authenticate, authorizeRoles } = require("../middleware/auth.middleware");
+const c = require("../controllers/assessment.controller");
+const router = express.Router();
+router.use(authenticate);
+router.get("/teacher", authorizeRoles("teacher"), c.listTeacherAssessments);
+router.get("/teacher/students", authorizeRoles("teacher"), c.listAssignableStudents);
+router.post("/", authorizeRoles("teacher"), c.createAssessment);
+router.post("/:assessmentId/publish", authorizeRoles("teacher"), c.publishAssessment);
+router.get("/:assessmentId/submissions", authorizeRoles("teacher"), c.listAssessmentSubmissions);
+router.post("/submissions/:submissionId/evaluate", authorizeRoles("teacher"), c.evaluateSubmission);
+router.post("/submissions/:submissionId/finalize", authorizeRoles("teacher"), c.finalizeSubmission);
+router.post("/submissions/:submissionId/release", authorizeRoles("teacher"), c.releaseSubmission);
+router.get("/student", authorizeRoles("student"), c.listStudentAssessments);
+router.get("/student/:assessmentId", authorizeRoles("student"), c.getStudentAssessment);
+router.post("/student/:assessmentId/submit", authorizeRoles("student"), c.submitAssessment);
+router.get("/student/:assessmentId/result", authorizeRoles("student"), c.getStudentResult);
+module.exports = router;

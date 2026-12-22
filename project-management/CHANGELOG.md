@@ -274,3 +274,40 @@ All notable project changes will be recorded here.
 - Added a saved practice-question history selector showing generation dates and question counts.
 - Enabled reopening previously generated question sets without generating them again.
 - Verified retrieval of 23 saved question sets and persistence across browser refreshes.
+
+### Assessment Management and Teacher-Reviewed Evaluation — Implementation Milestone
+
+#### Added
+- Implemented teacher assessment creation, including instructions, descriptive question content, maximum marks, reference answers and optional marking guidance.
+- Implemented assignment and publication of assessments to selected student accounts.
+- Implemented student assessment retrieval, answer submission and submission-status display.
+- Implemented teacher submission review and provisional answer evaluation using reference-term coverage.
+- Implemented teacher editing and saving of final marks separately from the provisional estimate.
+- Implemented teacher-controlled result release and student access to released marks and feedback.
+- Provisioned a dedicated active teacher account through a one-time local account-creation script; public registration remains student-only.
+
+#### Verification
+- Confirmed the backend health endpoint returns a healthy response.
+- Confirmed the protected assessment API route rejects unauthenticated requests with HTTP 401.
+- Confirmed the frontend production build succeeds.
+- Tested assessment creation, assignment and publication using a teacher account.
+- Verified the assigned assessment appears in the student account.
+- Submitted a student answer and verified the submission appears in teacher review.
+- Generated a provisional estimate, changed the mark as teacher, saved the final mark and released the result.
+- Verified the student can view the released final mark (9/10) and teacher feedback.
+- Registered a second student account and verified that the original assessment was not visible in that student's assessment list.
+- Ran five authenticated API access-control checks using the second student account:
+  - Direct access to the first student's assessment returned HTTP 404.
+  - Attempted submission to the unassigned assessment returned HTTP 404.
+  - Access to the first student's released result returned HTTP 404.
+  - Access to the teacher-only submission-list endpoint returned HTTP 403.
+  - Access to the teacher-only assessment-list endpoint returned HTTP 403.
+- Confirmed that all five tested requests were rejected with the expected status codes.
+
+#### Limitations and Remaining Work
+- The current assessment creation interface supports one descriptive question per assessment; a multi-question builder remains outstanding.
+- The current provisional estimate is a reference-term coverage heuristic, not semantic similarity or a validated AI grading model.
+- Semantic similarity and robust AI-assisted answer evaluation remain pending.
+- The tested cross-student and unassigned-assessment API access checks passed; broader security testing remains pending.
+- Broader security, integration and usability testing remain pending.
+- The SRS and design documents remain drafts unless and until formally reviewed and approved by the supervisor.

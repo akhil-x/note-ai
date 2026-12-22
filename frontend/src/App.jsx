@@ -205,7 +205,8 @@ function AppLayout({ children }) {
 
   const links = [
     { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { to: "/documents", label: "My documents", icon: FileText }
+    { to: "/documents", label: "My documents", icon: FileText },
+    { to: "/assessments", label: "Assessments", icon: ClipboardList }
   ];
 
   return (
@@ -1450,6 +1451,57 @@ function DocumentWorkspace() {
   );
 }
 
+
+function AssessmentsPage() {
+  const { user } = useAuth();
+  return user?.role === "teacher" ? <TeacherAssessments /> : <StudentAssessments />;
+}
+
+function TeacherAssessments() {
+  const [items, setItems] = useState([]); const [students, setStudents] = useState([]);
+  const [loading, setLoading] = useState(true); const [error, setError] = useState("");
+  const [title, setTitle] = useState(""); const [instructions, setInstructions] = useState("");
+  const [question, setQuestion] = useState(""); const [reference, setReference] = useState("");
+  const [rubric, setRubric] = useState(""); const [marks, setMarks] = useState("10");
+  const [studentIds, setStudentIds] = useState([]); const [active, setActive] = useState(null);
+  const [submissions, setSubmissions] = useState([]); const [busy, setBusy] = useState(false);
+  const load = async () => { setLoading(true); try { const [r, sr]=await Promise.all([api.teacherAssessments(),api.assignableStudents()]); setItems(unwrap(r).assessments||[]); setStudents(unwrap(sr).students||[]); } catch(e){setError(getErrorMessage(e));} finally{setLoading(false);} };
+  useEffect(()=>{load();},[]);
+  const create = async (e) => { e.preventDefault(); setBusy(true); setError(""); try { await api.createAssessment({title,instructions,questions:[{prompt:question,maxMarks:Number(marks),referenceAnswer:reference,rubric}],studentIds}); setTitle("");setInstructions("");setQuestion("");setReference("");setRubric("");await load(); } catch(e){setError(getErrorMessage(e));} finally{setBusy(false);} };
+  const open = async (a) => { setActive(a); setError(""); try { const r=unwrap(await api.assessmentSubmissions(a._id));setSubmissions(r.submissions||[]); } catch(e){setError(getErrorMessage(e));} };
+  const publish = async a => { setBusy(true);try{await api.publishAssessment(a._id,a.assignedStudentIds||[]);await load();}catch(e){setError(getErrorMessage(e));}finally{setBusy(false);} };
+  const evaluate = async s => { setBusy(true);try{await api.evaluateSubmission(s._id);await open(active);}catch(e){setError(getErrorMessage(e));}finally{setBusy(false);} };
+  const finalize = async (s, form) => { const data=new FormData(form);setBusy(true);try{await api.finalizeSubmission(s._id,{finalMarks:Number(data.get("finalMarks")),teacherFeedback:data.get("teacherFeedback")});await open(active);}catch(e){setError(getErrorMessage(e));}finally{setBusy(false);} };
+  const release = async s => {setBusy(true);try{await api.releaseSubmission(s._id);await open(active);}catch(e){setError(getErrorMessage(e));}finally{setBusy(false);} };
+  return <div><PageHeading eyebrow="Assessment management" title="Assessments" description="Create assessments, review submissions and release teacher-final marks." />
+    <ErrorMessage>{error}</ErrorMessage>
+    <Panel className="mb-7 p-5"><h2 className="mb-4 text-lg font-semibold text-white">Create assessment</h2><form onSubmit={create} className="space-y-3">
+      <input required value={title} onChange={e=>setTitle(e.target.value)} placeholder="Assessment title" className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-sm" />
+      <textarea value={instructions} onChange={e=>setInstructions(e.target.value)} placeholder="Instructions" className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-sm" />
+      <textarea required value={question} onChange={e=>setQuestion(e.target.value)} placeholder="Question" className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-sm" />
+      <div className="grid gap-3 md:grid-cols-2"><input required type="number" min="0.5" step="0.5" value={marks} onChange={e=>setMarks(e.target.value)} placeholder="Maximum marks" className="rounded-xl border border-slate-700 bg-slate-950 p-3 text-sm" /><textarea required value={reference} onChange={e=>setReference(e.target.value)} placeholder="Teacher reference answer (private)" className="rounded-xl border border-slate-700 bg-slate-950 p-3 text-sm" /></div>
+      <textarea value={rubric} onChange={e=>setRubric(e.target.value)} placeholder="Rubric / marking guidance (optional)" className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-sm" />
+      <div className="rounded-xl border border-slate-800 p-3"><p className="mb-2 text-sm font-semibold text-white">Assign to students</p>{students.length ? <div className="grid gap-2 sm:grid-cols-2">{students.map(st=><label key={st._id} className="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" checked={studentIds.includes(st._id)} onChange={e=>setStudentIds(v=>e.target.checked?[...v,st._id]:v.filter(id=>id!==st._id))}/>{st.name} · {st.email}</label>)}</div> : <p className="text-xs text-slate-500">No active student accounts found.</p>}</div>
+      <Button disabled={busy}>Save draft</Button><p className="text-xs text-slate-500">Current form supports one descriptive question per assessment. You can add more questions in a later iteration.</p>
+    </form></Panel>
+    {loading?<Spinner/>:<div className="space-y-3">{items.map(a=><Panel key={a._id} className="p-4"><div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="font-semibold text-white">{a.title}</h3><p className="text-xs text-slate-400">{a.questions.length} question(s) · {a.totalMarks} marks · {a.submissionCount} submissions · {a.status}</p></div><div className="flex gap-2"><Button variant="secondary" onClick={()=>open(a)}>Review submissions</Button>{a.status==="draft"&&<Button disabled={busy||!a.assignedStudentIds?.length} onClick={()=>publish(a)}>Publish</Button>}</div></div></Panel>)}</div>}
+    {active&&<Panel className="mt-7 p-5"><div className="mb-4 flex justify-between"><h2 className="text-lg font-semibold text-white">Submissions: {active.title}</h2><Button variant="ghost" onClick={()=>setActive(null)}>Close</Button></div>{submissions.length===0?<p className="text-sm text-slate-400">No submissions yet.</p>:submissions.map(s=><div key={s._id} className="mb-4 rounded-xl border border-slate-800 p-4"><div className="flex flex-wrap justify-between gap-2"><div><b className="text-white">{s.student?.name}</b><p className="text-xs text-slate-400">{s.student?.email} · {s.status}</p></div><Button disabled={busy||s.status==="finalized"||s.status==="released"} onClick={()=>evaluate(s)}>Generate estimate</Button></div>{s.answers?.map((a,i)=><div className="mt-3" key={a.questionId}><p className="text-xs text-slate-500">Answer {i+1}</p><p className="whitespace-pre-wrap text-sm">{a.answer}</p></div>)}{s.evaluations?.map((v,i)=><p key={i} className="mt-2 text-xs text-indigo-300">Estimate Q{i+1}: {v.estimatedMarks}/{v.maxMarks} · coverage {v.keywordCoverage}%</p>)}{s.status==="evaluated"&&<form onSubmit={e=>{e.preventDefault();finalize(s,e.currentTarget);}} className="mt-4 grid gap-2 md:grid-cols-3"><input name="finalMarks" required type="number" min="0" max={active.totalMarks} step="0.5" defaultValue={s.estimatedTotal} placeholder="Teacher final marks" className="rounded-lg border border-slate-700 bg-slate-950 p-2 text-sm"/><input name="teacherFeedback" defaultValue={s.teacherFeedback} placeholder="Teacher feedback" className="rounded-lg border border-slate-700 bg-slate-950 p-2 text-sm"/><Button disabled={busy}>Save final marks</Button></form>}{s.status==="finalized"&&<Button className="mt-3" disabled={busy} onClick={()=>release(s)}>Release result</Button>}{s.status==="released"&&<p className="mt-2 text-xs text-emerald-400">Result released · Final: {s.finalMarks}</p>}</div>)}</Panel>}
+  </div>;
+}
+
+function StudentAssessments() {
+  const [items,setItems]=useState([]);const [active,setActive]=useState(null);const [answers,setAnswers]=useState({});const [result,setResult]=useState(null);const [error,setError]=useState("");const [busy,setBusy]=useState(false);
+  const load=async()=>{try{const r=unwrap(await api.studentAssessments());setItems(r.assessments||[]);}catch(e){setError(getErrorMessage(e));}};
+  useEffect(()=>{load();},[]);
+  const open=async a=>{setError("");setResult(null);try{const r=unwrap(await api.studentAssessment(a._id));setActive(r.assessment);setAnswers({});}catch(e){setError(getErrorMessage(e));}};
+  const submit=async e=>{e.preventDefault();setBusy(true);try{await api.submitAssessment(active._id,active.questions.map(q=>({questionId:q._id,answer:answers[q._id]||""})));setActive(null);await load();}catch(e){setError(getErrorMessage(e));}finally{setBusy(false);}};
+  const viewResult=async a=>{try{const r=unwrap(await api.studentResult(a._id));setResult(r.result);}catch(e){setError(getErrorMessage(e));}};
+  return <div><PageHeading eyebrow="Assessment workspace" title="My assessments" description="Complete assigned assessments and view results released by your teacher."/><ErrorMessage>{error}</ErrorMessage>
+    {result&&<Panel className="mb-5 p-5"><h2 className="font-semibold text-white">{result.title} — Result</h2><p className="mt-2 text-2xl font-bold text-emerald-400">{result.finalMarks} / {result.totalMarks}</p><p className="mt-2 text-sm text-slate-300">{result.teacherFeedback||"No additional feedback."}</p><Button variant="ghost" className="mt-3" onClick={()=>setResult(null)}>Close result</Button></Panel>}
+    {active?<Panel className="p-5"><h2 className="text-xl font-bold text-white">{active.title}</h2><p className="my-3 text-sm text-slate-400">{active.instructions}</p><form onSubmit={submit} className="space-y-5">{active.questions.map((q,i)=><div key={q._id}><label className="mb-2 block text-sm font-semibold text-white">{i+1}. {q.prompt} <span className="text-indigo-300">({q.maxMarks} marks)</span></label><textarea required value={answers[q._id]||""} onChange={e=>setAnswers(v=>({...v,[q._id]:e.target.value}))} rows={5} className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-sm" placeholder="Write your answer..."/></div>)}<div className="flex gap-2"><Button disabled={busy}>Submit assessment</Button><Button type="button" variant="secondary" onClick={()=>setActive(null)}>Cancel</Button></div></form></Panel>:<div className="space-y-3">{items.map(a=><Panel key={a._id} className="flex flex-wrap items-center justify-between gap-3 p-4"><div><h3 className="font-semibold text-white">{a.title}</h3><p className="text-xs text-slate-400">{a.questions.length} question(s) · {a.totalMarks} marks · {a.submission?.status||"Not submitted"}</p></div>{a.submission?.status==="released"?<Button variant="secondary" onClick={()=>viewResult(a)}>View result</Button>:a.submission?<span className="text-xs text-amber-300">Submitted — awaiting teacher review</span>:<Button onClick={()=>open(a)}>Start assessment</Button>}</Panel>)}{items.length===0&&<Panel className="p-8 text-center text-sm text-slate-400">No assessments have been assigned yet.</Panel>}</div>}
+  </div>;
+}
+
 function NotFound() {
   return (
     <div className="py-20 text-center">
@@ -1508,6 +1560,11 @@ export default function App() {
             <AppLayout><DocumentWorkspace /></AppLayout>
           </ProtectedRoute>
         }
+      />
+
+      <Route
+        path="/assessments"
+        element={<ProtectedRoute><AppLayout><AssessmentsPage /></AppLayout></ProtectedRoute>}
       />
 
       <Route path="*" element={<NotFound />} />

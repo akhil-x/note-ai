@@ -7,6 +7,7 @@ const { rateLimit } = require("express-rate-limit");
 const healthRoutes = require("./routes/health.routes");
 const authRoutes = require("./routes/auth.routes");
 const documentRoutes = require("./routes/document.routes");
+const assessmentRoutes = require("./routes/assessment.routes");
 
 const {
   notFound,
@@ -40,6 +41,7 @@ app.use(
 app.use("/api/v1/health", healthRoutes);
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/documents", documentRoutes);
+app.use("/api/v1/assessments", assessmentRoutes);
 
 // Error handling
 app.use(notFound);

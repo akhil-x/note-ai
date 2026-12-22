@@ -1,4 +1,4 @@
-﻿const API_URL = (
+const API_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:5000/api/v1"
 ).replace(/\/$/, "");
 
@@ -194,7 +194,20 @@ export const api = {
     request(`/documents/${id}/qa`, json("POST", { question })),
 
   materials: (id) =>
-    request(`/documents/${id}/materials`)
+    request(`/documents/${id}/materials`),
+
+  teacherAssessments: () => request("/assessments/teacher"),
+  assignableStudents: () => request("/assessments/teacher/students"),
+  createAssessment: (payload) => request("/assessments", json("POST", payload)),
+  publishAssessment: (id, studentIds) => request(`/assessments/${id}/publish`, json("POST", { studentIds })),
+  assessmentSubmissions: (id) => request(`/assessments/${id}/submissions`),
+  evaluateSubmission: (id) => request(`/assessments/submissions/${id}/evaluate`, json("POST", {})),
+  finalizeSubmission: (id, payload) => request(`/assessments/submissions/${id}/finalize`, json("POST", payload)),
+  releaseSubmission: (id) => request(`/assessments/submissions/${id}/release`, json("POST", {})),
+  studentAssessments: () => request("/assessments/student"),
+  studentAssessment: (id) => request(`/assessments/student/${id}`),
+  submitAssessment: (id, answers) => request(`/assessments/student/${id}/submit`, json("POST", { answers })),
+  studentResult: (id) => request(`/assessments/student/${id}/result`)
 };
 
 export function unwrap(result) {

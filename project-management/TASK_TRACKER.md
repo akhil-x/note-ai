@@ -1,4 +1,4 @@
-﻿
+
 # Note AI â€” Task Tracker
 
 **Project:** AI-Powered Smart Learning and Automated Assessment System
@@ -138,10 +138,10 @@ Legend:
 - [x] Create responsive application layout.
 - [x] Develop authentication screens.
 - [x] Develop student dashboard.
-- [ ] Develop teacher dashboard.
+- [x] Develop teacher assessment-management interface (teacher dashboard functionality for assessment workflows).
 - [ ] Develop admin interface.
 - [x] Develop document upload interface.
-- [ ] Develop learning and assessment interfaces.
+- [x] Develop learning and assessment interfaces for the implemented workflows.
 
 ## 2.3 Backend Development
 - [x] Configure Express server.
@@ -149,8 +149,8 @@ Legend:
 - [x] Create database schemas and models.
 - [x] Implement user management.
 - [x] Implement document management.
-- [ ] Implement assessment management.
-- [ ] Develop required REST APIs.
+- [x] Implement assessment management for the current single-question assessment workflow.
+- [~] Implement and integrate the required REST APIs for the current learning and assessment workflows; review remaining reporting/API requirements.
 
 ## 2.4 AI Service Development
 - [x] Configure Python AI service.
@@ -161,15 +161,15 @@ Legend:
 - [x] Implement document retrieval.
 - [ ] Implement RAG-based question answering.
 - [ ] Implement semantic similarity.
-- [ ] Develop AI-assisted answer evaluation.
+- [~] Implement provisional reference-term coverage estimation; semantic evaluation and validation remain pending.
 
 ## 2.5 Integration
 - [x] Integrate frontend and backend for implemented learning workflows.
 - [x] Integrate backend and database.
 - [x] Integrate backend and AI service.
 - [x] Integrate implemented learning modules.
-- [ ] Integrate assessment modules.
-- [ ] Verify complete application workflows.
+- [x] Integrate assessment creation, assignment, submission, review and result-release modules.
+- [~] Verify the learning and assessment workflows; broader integration and security verification remain pending.
 
 ---
 
@@ -183,9 +183,9 @@ Legend:
 - [x] Test question generation.
 - [x] Test practice-question regeneration and saved-set retrieval after revisiting a document.
 - [x] Test document-grounded Q&A.
-- [ ] Test assessment creation and submission.
-- [ ] Test answer evaluation.
-- [ ] Test teacher review and mark adjustment.
+- [x] Test assessment creation, assignment, publication and student submission.
+- [~] Test provisional reference-term coverage estimation; semantic evaluation accuracy remains unverified.
+- [x] Test teacher review, final-mark adjustment, saving and result release.
 
 ## 3.2 AI Evaluation
 - [ ] Evaluate summary quality.
@@ -199,6 +199,7 @@ Legend:
 - [ ] Perform integration testing.
 - [ ] Perform usability testing.
 - [ ] Perform security checks.
+- [x] Test assessment access isolation with a second student account, including unassigned assessment access, submission attempts and released-result access; five direct API checks passed.
 - [ ] Fix identified bugs.
 - [ ] Conduct final system validation.
 

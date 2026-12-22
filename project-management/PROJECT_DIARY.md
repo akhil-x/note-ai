@@ -772,3 +772,91 @@ This document records actual project activities, decisions, challenges, and prog
 - Continue implementation of the assessment and evaluation workflows required by the approved project scope.
 - Integrate assessment submission and answer evaluation with the existing application.
 - Proceed with results and performance reporting after evaluation functionality is implemented.
+
+## Entry 021 — 22 December 2026
+
+### Work Completed
+- Implemented the assessment-management workflow in the Note AI application.
+- Added teacher-facing assessment creation with title, instructions, a descriptive question, maximum marks, reference answer, optional rubric and student assignment.
+- Implemented assessment publication and student-facing retrieval of assigned assessments.
+- Implemented student answer submission and submission-status display.
+- Implemented teacher access to submitted answers and provisional evaluation generation.
+- Implemented teacher editing and saving of final marks separately from the provisional estimate.
+- Implemented teacher-controlled result release.
+- Verified that students can view released final marks and teacher feedback.
+- Provisioned a dedicated active teacher test account (teacher@gmail.com) using a one-time local script; public registration continues to create student accounts only.
+- Verified the backend health endpoint and confirmed the protected assessment route returns HTTP 401 when requested without authentication.
+- Ran the frontend production build successfully.
+- Completed an end-to-end manual test using one teacher account and one student account:
+  - Created and published "Data Structures – Assessment 1".
+  - Confirmed the assessment appeared in the assigned student's assessment list.
+  - Submitted the student's answer.
+  - Confirmed the teacher could review the submitted answer.
+  - Generated a provisional estimate of 7/10 with 61% reference-term coverage.
+  - Changed and saved the teacher-finalised mark as 9/10.
+  - Released the result and confirmed the student could view 9/10 and the teacher feedback.
+
+### Design Decisions
+- Kept reference answers and marking guidance as teacher-side assessment data rather than exposing them in the student assessment view.
+- Kept the provisional estimate separate from the teacher-finalised mark.
+- Required teacher review and explicit result release before the student could view the final result.
+- Retained student-only public registration; teacher access is provisioned through an authorised account-creation process.
+- Described the current estimate accurately as a reference-term coverage heuristic. It is not semantic similarity and has not been validated as an AI grading model.
+
+### Limitations and Outstanding Verification
+- The current frontend assessment form supports one descriptive question per assessment; a multi-question builder remains to be implemented.
+- Semantic similarity and a validated AI-assisted answer-evaluation method remain outstanding.
+- Cross-student submission isolation and access to unassigned assessments have not yet been tested with a second student account.
+- Broader security, integration and usability testing remain outstanding.
+- The SRS and design documents remain drafts pending supervisor review and approval.
+
+### Current Status
+- Core assessment creation, assignment, publication, student submission, teacher review, final-mark saving and result release have passed the documented manual end-to-end test.
+- Student visibility of the released final mark and feedback has been verified.
+- Process 4.0 functional implementation is in place, but the remaining limitations and security checks must be addressed before declaring the full assessment requirements complete.
+- The implementation milestone is ready for review and Git commit after the remaining checks and project changes are inspected.
+
+### Next Activities
+- Implement the multi-question assessment builder if required by the project scope.
+- Implement and validate semantic answer evaluation rather than treating reference-term coverage as semantic grading.
+- Test access isolation using a second student account, including unassigned assessments and another student's submission.
+- Perform broader integration and security checks.
+- Update the task tracker as each remaining requirement is completed.
+- Commit and push the verified assessment implementation milestone after review.
+
+## Entry 022 — 22 December 2026
+
+### Work Completed
+- Registered a second student test account (`student2@gmail.com`) using the normal student registration workflow.
+- Verified that the second student did not see the assessment assigned to the first student in the My Assessments interface.
+- Ran authenticated API access-control tests using the second student's account against the first student's existing assessment and released submission.
+- Verified that direct access to the unassigned assessment returned HTTP 404.
+- Verified that attempting to submit to the unassigned assessment returned HTTP 404.
+- Verified that attempting to view the first student's released result returned HTTP 404.
+- Verified that the second student was denied access to the teacher-only submission-list endpoint with HTTP 403.
+- Verified that the second student was denied access to the teacher-only assessment-list endpoint with HTTP 403.
+- Confirmed that all five tested API access-control checks returned the expected rejection status.
+
+### Verification Evidence
+- Assessment tested: `Data Structures – Assessment 1`.
+- Assessment ID: `6b2a20fcdf26e53e6ee057e7`.
+- Existing released submission ID: `6b2a2390482e5b0f21f561d1`.
+- Student 2 account: `student2@gmail.com`.
+- Direct assessment, submission attempt and result requests returned HTTP 404.
+- Teacher-only submission and assessment endpoints returned HTTP 403.
+- No passwords, access tokens or refresh tokens were recorded in project documentation.
+
+### Decisions
+- Retained dynamic account and assignment checks based on the authenticated user identity; new student registrations do not require source-code changes.
+- Kept broader security testing separate from the five access-control checks completed in this test.
+- Did not treat the successful endpoint checks as a complete security audit.
+
+### Current Status
+- Student-to-student assessment visibility isolation passed for the tested accounts.
+- The five direct API access-control checks passed.
+- Broader security, integration and usability testing remain outstanding.
+- Assessment implementation limitations recorded in Entry 021 remain applicable, including the single-question assessment interface and provisional reference-term coverage evaluation.
+
+### Next Activities
+- Continue the remaining assessment and system integration checks.
+- Review the Process 4.0 implementation and its documented limitations before committing the milestone.
