@@ -275,3 +275,42 @@ Legend:
 - [ ] Test Gemini quota exhaustion, temporary service failures and retry behaviour.
 - [ ] Complete broader assessment security and access-control testing.
 - [ ] Review student-data privacy implications before using Gemini with real submissions.
+
+## Process 6.0 — Results and Performance Reporting Implementation
+
+### Backend
+
+- [x] Implement the student released-results reporting endpoint.
+- [x] Implement the teacher performance overview endpoint.
+- [x] Implement teacher assessment-level reporting.
+- [x] Implement teacher student-level performance reporting.
+- [x] Enforce authenticated access and role-based route restrictions.
+- [x] Scope reporting data using the authenticated user identity.
+- [x] Restrict student result reports to released submissions.
+- [x] Restrict teacher reports to assessments and students managed by the authenticated teacher.
+
+### Frontend
+
+- [x] Add role-aware reporting navigation.
+- [x] Implement the student My Results page with released marks and teacher feedback.
+- [x] Implement the teacher Performance overview.
+- [x] Display assessment-level submission and result summaries.
+- [x] Display individual student performance and released results.
+- [x] Preserve the existing assessment workflows and routes.
+- [x] Verify the frontend production build.
+
+### Verification
+
+- [x] Verify unauthenticated reporting requests are rejected with HTTP 401.
+- [x] Verify student access to teacher reporting endpoints is rejected with HTTP 403.
+- [x] Verify teacher access to the student results endpoint is rejected with HTTP 403.
+- [x] Verify authenticated student and teacher reporting responses.
+- [x] Manually test teacher overview, assessment report and student performance interfaces.
+- [x] Verify role-aware reporting navigation and displayed reporting data.
+- [ ] Test teacher-to-teacher reporting isolation using two distinct teacher accounts.
+- [ ] Complete broader reporting security, integration and usability testing.
+
+### Historical Status Clarification
+
+- Earlier reporting/API items marked pending are superseded only to the extent explicitly verified in this Process 6.0 implementation and verification entry.
+- Process 5.0 Gemini evaluation remains provisional and subject to teacher review.

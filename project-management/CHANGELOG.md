@@ -337,3 +337,35 @@ All notable project changes will be recorded here.
 - No paid model fallback is configured.
 - Free-tier Gemini privacy restrictions must be considered before processing real student information.
 - Broader evaluation-quality and security testing remains necessary.
+
+## Process 6.0 — Results and Performance Reporting
+
+### Added
+
+- Added a reporting service for student results and teacher performance data.
+- Added authenticated reporting routes under `/api/v1/reports`.
+- Added the student released-results endpoint.
+- Added the teacher performance overview endpoint.
+- Added teacher assessment-level reporting.
+- Added teacher student-level performance reporting.
+- Added role-based access restrictions and authenticated-user data scoping.
+- Added a student My Results interface showing released marks and teacher feedback.
+- Added a teacher Performance interface showing overview metrics and assessment summaries.
+- Added assessment-level submission reporting and individual student performance views.
+- Added role-aware reporting navigation while preserving the existing assessment workflows.
+
+### Verification
+
+- Confirmed unauthenticated requests to all four reporting endpoints returned HTTP 401.
+- Confirmed student access to teacher reporting returned HTTP 403.
+- Confirmed teacher access to the student results endpoint returned HTTP 403.
+- Verified authenticated responses for student results, teacher overview, assessment reports and student performance.
+- Manually tested the teacher reporting interfaces and verified the displayed summary metrics, assessment details, student results and feedback.
+- Confirmed role-aware navigation for teacher and student accounts.
+- Confirmed the frontend production build completed successfully.
+
+### Limitations and Remaining Work
+
+- Cross-teacher ownership isolation has not yet been verified using two distinct teacher accounts.
+- Broader reporting security, integration and usability testing remains necessary.
+- Reporting test results are based on the available test accounts and dataset; they do not establish production-scale performance or a complete security audit.

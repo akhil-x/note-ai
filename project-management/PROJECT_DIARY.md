@@ -894,3 +894,60 @@ This document records actual project activities, decisions, challenges, and prog
 - Process 5.0 AI evaluation integration and teacher review interface implemented and functionally tested.
 - Teacher-controlled finalisation and result release verified.
 - Further evaluation-quality, reliability and security testing remains pending.
+
+## Entry 024 — 25 December 2026
+
+### Work Completed — Results and Performance Reporting
+
+- Implemented the backend reporting service, controller and routes for Process 6.0.
+- Mounted the reporting routes under `/api/v1/reports`.
+- Implemented the student results endpoint, returning released results belonging to the authenticated student.
+- Implemented the teacher performance overview, assessment-level report and individual student performance endpoints.
+- Applied authentication and role-based authorisation to the reporting routes.
+- Scoped report retrieval using the authenticated user identity rather than accepting a user identity from the frontend.
+- Restricted student-facing results to released submissions and kept teacher-final marks distinct from provisional AI estimates.
+
+### Frontend Integration
+
+- Added role-aware reporting navigation.
+- Implemented the student My Results interface with released marks, assessment details and teacher feedback.
+- Implemented the teacher Performance interface with overview metrics and assessment summaries.
+- Added assessment-level submission reporting and individual student performance views.
+- Preserved the existing assessment components and routes.
+
+### Verification
+
+- Confirmed the backend health endpoint returned a healthy response.
+- Confirmed all four reporting endpoints rejected unauthenticated requests with HTTP 401.
+- Confirmed a student was denied access to teacher reporting with HTTP 403.
+- Confirmed a teacher was denied access to the student results endpoint with HTTP 403.
+- Verified authenticated student results, teacher overview, assessment report and student performance responses.
+- Verified the teacher overview returned two assessments, two assigned students, three submissions and two released results in the test dataset.
+- Verified the teacher overview displayed average marks of 8.75 and an average percentage of 87.5% for the returned data.
+- Verified the Data Structures assessment report displayed one submission, one released result and an average of 9 marks.
+- Verified the tested student performance report displayed two assigned assessments, one released result and an average of 9/10.
+- Manually tested the teacher reporting interfaces and confirmed that the overview, assessment details, student performance and released feedback displayed as expected.
+- Confirmed the student and teacher reporting navigation was role-aware.
+- Ran the frontend production build successfully using Vite.
+
+### Decisions and Outstanding Verification
+
+- Student reports expose released results only; unreleased teacher evaluations are not presented as official student results.
+- Teacher reporting is scoped to the authenticated teacher's permitted assessment and student records.
+- AI-generated estimates remain separate from teacher-final marks.
+- The attempted cross-teacher ownership test was not completed because both login attempts used the same teacher account. This test remains pending.
+- Broader reporting security, integration and usability testing remains outstanding.
+- The reporting implementation has passed the documented endpoint checks and manual interface tests, but this does not constitute a complete security audit.
+
+### Current Status
+
+- Process 6.0 backend reporting endpoints and frontend reporting interfaces are implemented.
+- Authenticated role restrictions and the tested reporting workflows passed.
+- The frontend production build succeeded.
+- Cross-teacher ownership isolation and broader security testing remain pending.
+
+### Next Activities
+
+- Repeat the teacher ownership test using two distinct teacher accounts.
+- Complete broader reporting and assessment security checks.
+- Review the implementation and documentation changes before committing the reporting milestone.

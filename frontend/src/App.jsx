@@ -8,7 +8,8 @@ import {
   Search, Plus, Trash2, BookOpen, Sparkles, KeyRound,
   Lightbulb, ClipboardList, MessageSquare, Menu, X,
   LoaderCircle, ChevronRight, ArrowLeft, Send,
-  File, CheckCircle2, AlertCircle, Clock3, GraduationCap
+  File, CheckCircle2, AlertCircle, Clock3, GraduationCap,
+  BarChart3, Users, Award, RefreshCw
 } from "lucide-react";
 import { useAuth } from "./context/AuthContext";
 import { api, getErrorMessage, unwrap } from "./services/api";
@@ -206,7 +207,12 @@ function AppLayout({ children }) {
   const links = [
     { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
     { to: "/documents", label: "My documents", icon: FileText },
-    { to: "/assessments", label: "Assessments", icon: ClipboardList }
+    { to: "/assessments", label: "Assessments", icon: ClipboardList },
+    ...(user?.role === "teacher"
+      ? [{ to: "/reports", label: "Performance", icon: BarChart3 }]
+      : user?.role === "student"
+        ? [{ to: "/reports", label: "My Results", icon: GraduationCap }]
+        : [])
   ];
 
   return (
@@ -1577,6 +1583,624 @@ function StudentAssessments() {
   </div>;
 }
 
+function formatReportDate(value) {
+  if (!value) return "Not available";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "Not available";
+  }
+
+  return date.toLocaleDateString(undefined, {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  });
+}
+
+function ReportMetric({ label, value, detail }) {
+  return (
+    <Panel className="p-5">
+      <p className="text-xs font-medium text-slate-400">{label}</p>
+      <p className="mt-2 text-2xl font-bold text-white">
+        {value ?? "—"}
+      </p>
+      {detail && (
+        <p className="mt-1 text-xs text-slate-500">{detail}</p>
+      )}
+    </Panel>
+  );
+}
+
+function StudentResultsReport() {
+  const [results, setResults] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [selected, setSelected] = useState(null);
+
+  async function loadResults() {
+    setLoading(true);
+    setError("");
+
+    try {
+      const response = unwrap(await api.studentResultsReport());
+      setResults(Array.isArray(response.results) ? response.results : []);
+    } catch (err) {
+      setError(getErrorMessage(err));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    loadResults();
+  }, []);
+
+  const averagePercentage = results.length
+    ? (
+        results.reduce((sum, item) => {
+          const total = Number(item.totalMarks);
+          const marks = Number(item.finalMarks);
+
+          return sum + (total > 0 ? (marks / total) * 100 : 0);
+        }, 0) / results.length
+      ).toFixed(1)
+    : null;
+
+  return (
+    <div>
+      <PageHeading
+        eyebrow="Results and reporting"
+        title="My Results"
+        description="Review your released assessment results and feedback from teachers."
+        action={
+          <Button
+            variant="secondary"
+            onClick={loadResults}
+            disabled={loading}
+          >
+            <RefreshCw size={16} />
+            Refresh
+          </Button>
+        }
+      />
+
+      <ErrorMessage>{error}</ErrorMessage>
+
+      {!loading && (
+        <div className="mb-6 grid gap-4 sm:grid-cols-2">
+          <ReportMetric
+            label="Released results"
+            value={results.length}
+            detail="Assessments with teacher-released marks"
+          />
+          <ReportMetric
+            label="Average percentage"
+            value={averagePercentage === null
+              ? "—"
+              : `${averagePercentage}%`}
+            detail="Average across released assessments"
+          />
+        </div>
+      )}
+
+      {loading ? (
+        <Panel className="p-8">
+          <Spinner label="Loading your results..." />
+        </Panel>
+      ) : results.length === 0 ? (
+        <Panel className="p-10 text-center">
+          <Award size={36} className="mx-auto mb-4 text-slate-600" />
+          <h2 className="font-semibold text-white">
+            No released results yet
+          </h2>
+          <p className="mt-2 text-sm text-slate-400">
+            Your results will appear here after your teacher reviews and releases them.
+          </p>
+        </Panel>
+      ) : (
+        <div className="space-y-3">
+          {results.map((item) => {
+            const percentage = Number(item.totalMarks) > 0
+              ? (
+                  Number(item.finalMarks) /
+                  Number(item.totalMarks)
+                ) * 100
+              : null;
+
+            return (
+              <Panel key={String(item.assessmentId)} className="p-5">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="min-w-0">
+                    <h2 className="font-semibold text-white">
+                      {item.title}
+                    </h2>
+                    <p className="mt-1 text-xs text-slate-500">
+                      Released {formatReportDate(item.releasedAt)}
+                    </p>
+                  </div>
+
+                  <div className="text-right">
+                    <p className="text-2xl font-bold text-emerald-400">
+                      {item.finalMarks} / {item.totalMarks}
+                    </p>
+                    {percentage !== null && (
+                      <p className="mt-1 text-xs text-slate-400">
+                        {percentage.toFixed(1)}%
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
+                  <p className="text-xs text-slate-500">
+                    Submitted {formatReportDate(item.submittedAt)}
+                  </p>
+
+                  <Button
+                    variant="secondary"
+                    onClick={() => setSelected(
+                      selected?.assessmentId === item.assessmentId
+                        ? null
+                        : item
+                    )}
+                  >
+                    {selected?.assessmentId === item.assessmentId
+                      ? "Hide feedback"
+                      : "View feedback"}
+                  </Button>
+                </div>
+
+                {selected?.assessmentId === item.assessmentId && (
+                  <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+                    <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                      Teacher feedback
+                    </h3>
+                    <p className="whitespace-pre-wrap text-sm leading-6 text-slate-300">
+                      {item.teacherFeedback || "No additional feedback was provided."}
+                    </p>
+                  </div>
+                )}
+              </Panel>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function TeacherPerformanceReport() {
+  const [overview, setOverview] = useState(null);
+  const [assessmentReport, setAssessmentReport] = useState(null);
+  const [studentReport, setStudentReport] = useState(null);
+
+  const [loading, setLoading] = useState(true);
+  const [detailLoading, setDetailLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  async function loadOverview() {
+    setLoading(true);
+    setError("");
+    setAssessmentReport(null);
+    setStudentReport(null);
+
+    try {
+      const response = unwrap(await api.teacherReportOverview());
+      setOverview(response);
+    } catch (err) {
+      setError(getErrorMessage(err));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    loadOverview();
+  }, []);
+
+  async function openAssessment(assessmentId) {
+    setDetailLoading(true);
+    setError("");
+    setStudentReport(null);
+
+    try {
+      const response = unwrap(
+        await api.teacherAssessmentReport(assessmentId)
+      );
+      setAssessmentReport(response);
+    } catch (err) {
+      setError(getErrorMessage(err));
+    } finally {
+      setDetailLoading(false);
+    }
+  }
+
+  async function openStudent(studentId) {
+    if (!studentId) return;
+
+    setDetailLoading(true);
+    setError("");
+
+    try {
+      const response = unwrap(
+        await api.teacherStudentPerformance(studentId)
+      );
+      setStudentReport(response);
+    } catch (err) {
+      setError(getErrorMessage(err));
+    } finally {
+      setDetailLoading(false);
+    }
+  }
+
+  const summary = overview?.summary;
+
+  return (
+    <div>
+      <PageHeading
+        eyebrow="Results and reporting"
+        title="Performance"
+        description="Monitor assessment activity and review released student results."
+        action={
+          <Button
+            variant="secondary"
+            onClick={loadOverview}
+            disabled={loading}
+          >
+            <RefreshCw size={16} />
+            Refresh
+          </Button>
+        }
+      />
+
+      <ErrorMessage>{error}</ErrorMessage>
+
+      {loading ? (
+        <Panel className="p-8">
+          <Spinner label="Loading performance overview..." />
+        </Panel>
+      ) : (
+        <>
+          <div className="mb-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <ReportMetric
+              label="Assessments"
+              value={summary?.assessmentCount ?? 0}
+              detail="Assessments created by you"
+            />
+            <ReportMetric
+              label="Assigned students"
+              value={summary?.assignedStudentCount ?? 0}
+              detail="Unique students across your assessments"
+            />
+            <ReportMetric
+              label="Submissions"
+              value={summary?.submissionCount ?? 0}
+              detail="All recorded submissions"
+            />
+            <ReportMetric
+              label="Released results"
+              value={summary?.releasedCount ?? 0}
+              detail="Teacher-finalised results released to students"
+            />
+            <ReportMetric
+              label="Average marks"
+              value={summary?.averageMarks == null
+                ? "—"
+                : Number(summary.averageMarks).toFixed(2)}
+              detail="Across released submissions"
+            />
+            <ReportMetric
+              label="Average percentage"
+              value={summary?.averagePercentage == null
+                ? "—"
+                : `${Number(summary.averagePercentage).toFixed(1)}%`}
+              detail="Normalised against assessment maximum marks"
+            />
+          </div>
+
+          <Panel className="overflow-hidden">
+            <div className="border-b border-slate-800 p-5">
+              <h2 className="font-semibold text-white">
+                Assessment performance
+              </h2>
+              <p className="mt-1 text-xs text-slate-500">
+                Select an assessment to inspect its submissions and released results.
+              </p>
+            </div>
+
+            {!overview?.assessments?.length ? (
+              <div className="p-8 text-center text-sm text-slate-400">
+                You have not created any assessments yet.
+              </div>
+            ) : (
+              <div className="divide-y divide-slate-800">
+                {overview.assessments.map((assessment) => (
+                  <div
+                    key={String(assessment.assessmentId)}
+                    className="flex flex-wrap items-center justify-between gap-4 p-5"
+                  >
+                    <div className="min-w-0">
+                      <h3 className="font-medium text-white">
+                        {assessment.title}
+                      </h3>
+                      <p className="mt-1 text-xs text-slate-500">
+                        {assessment.assignedStudentCount} assigned
+                        {" · "}
+                        {assessment.submissionCount} submissions
+                        {" · "}
+                        {assessment.releasedCount} released
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500">
+                        {assessment.status}
+                        {" · "}
+                        {assessment.totalMarks} maximum marks
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      <div className="hidden text-right sm:block">
+                        <p className="text-sm font-semibold text-white">
+                          {assessment.averageMarks == null
+                            ? "—"
+                            : `${assessment.averageMarks} avg.`}
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          Released results
+                        </p>
+                      </div>
+
+                      <Button
+                        variant="secondary"
+                        disabled={detailLoading}
+                        onClick={() => openAssessment(
+                          assessment.assessmentId
+                        )}
+                      >
+                        View report
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </Panel>
+        </>
+      )}
+
+      {detailLoading && (
+        <Panel className="mt-6 p-5">
+          <Spinner label="Loading report details..." />
+        </Panel>
+      )}
+
+      {assessmentReport && !detailLoading && (
+        <Panel className="mt-7 overflow-hidden">
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 p-5">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-indigo-400">
+                Assessment report
+              </p>
+              <h2 className="mt-1 text-lg font-semibold text-white">
+                {assessmentReport.assessment?.title}
+              </h2>
+              <p className="mt-1 text-xs text-slate-500">
+                {assessmentReport.assessment?.status}
+                {" · "}
+                {assessmentReport.assessment?.totalMarks} maximum marks
+              </p>
+            </div>
+
+            <Button
+              variant="ghost"
+              onClick={() => {
+                setAssessmentReport(null);
+                setStudentReport(null);
+              }}
+            >
+              Close
+            </Button>
+          </div>
+
+          <div className="grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-4">
+            <ReportMetric
+              label="Submissions"
+              value={assessmentReport.summary?.submissionCount ?? 0}
+            />
+            <ReportMetric
+              label="Evaluated"
+              value={assessmentReport.summary?.evaluatedCount ?? 0}
+            />
+            <ReportMetric
+              label="Released"
+              value={assessmentReport.summary?.releasedCount ?? 0}
+            />
+            <ReportMetric
+              label="Average released marks"
+              value={assessmentReport.summary?.averageMarks ?? "—"}
+            />
+          </div>
+
+          <div className="border-t border-slate-800 p-5">
+            <h3 className="mb-4 font-semibold text-white">
+              Student submissions
+            </h3>
+
+            {!assessmentReport.submissions?.length ? (
+              <p className="text-sm text-slate-400">
+                No submissions have been recorded for this assessment.
+              </p>
+            ) : (
+              <div className="space-y-3">
+                {assessmentReport.submissions.map((submission) => (
+                  <div
+                    key={String(submission.submissionId)}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/50 p-4"
+                  >
+                    <div className="min-w-0">
+                      <p className="font-medium text-white">
+                        {submission.student?.name || "Student account unavailable"}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500">
+                        {submission.student?.email || ""}
+                        {" · "}
+                        {submission.status}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500">
+                        Submitted {formatReportDate(submission.submittedAt)}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      {submission.status === "released" && (
+                        <span className="text-sm font-semibold text-emerald-400">
+                          {submission.finalMarks} / {assessmentReport.assessment?.totalMarks}
+                        </span>
+                      )}
+
+                      {submission.student?.id && (
+                        <Button
+                          variant="secondary"
+                          disabled={detailLoading}
+                          onClick={() => openStudent(submission.student.id)}
+                        >
+                          <Users size={15} />
+                          Student performance
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </Panel>
+      )}
+
+      {studentReport && !detailLoading && (
+        <Panel className="mt-7 overflow-hidden">
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 p-5">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-indigo-400">
+                Student performance
+              </p>
+              <h2 className="mt-1 text-lg font-semibold text-white">
+                {studentReport.student?.name}
+              </h2>
+              <p className="mt-1 text-xs text-slate-500">
+                {studentReport.student?.email}
+              </p>
+            </div>
+
+            <Button
+              variant="ghost"
+              onClick={() => setStudentReport(null)}
+            >
+              Close
+            </Button>
+          </div>
+
+          <div className="grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-4">
+            <ReportMetric
+              label="Assigned assessments"
+              value={studentReport.summary?.assignedAssessmentCount ?? 0}
+            />
+            <ReportMetric
+              label="Released results"
+              value={studentReport.summary?.releasedResultCount ?? 0}
+            />
+            <ReportMetric
+              label="Average marks"
+              value={studentReport.summary?.averageMarks ?? "—"}
+            />
+            <ReportMetric
+              label="Average percentage"
+              value={studentReport.summary?.averagePercentage == null
+                ? "—"
+                : `${studentReport.summary.averagePercentage}%`}
+            />
+          </div>
+
+          <div className="border-t border-slate-800 p-5">
+            <h3 className="mb-4 font-semibold text-white">
+              Released assessment results
+            </h3>
+
+            {!studentReport.results?.length ? (
+              <p className="text-sm text-slate-400">
+                No released results are available for this student.
+              </p>
+            ) : (
+              <div className="space-y-3">
+                {studentReport.results.map((result) => (
+                  <div
+                    key={String(result.assessmentId)}
+                    className="rounded-xl border border-slate-800 bg-slate-950/50 p-4"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <h4 className="font-medium text-white">
+                          {result.title}
+                        </h4>
+                        <p className="mt-1 text-xs text-slate-500">
+                          Released {formatReportDate(result.releasedAt)}
+                        </p>
+                      </div>
+                      <p className="text-lg font-bold text-emerald-400">
+                        {result.finalMarks} / {result.totalMarks}
+                      </p>
+                    </div>
+
+                    {result.percentage != null && (
+                      <p className="mt-2 text-xs text-slate-400">
+                        {result.percentage}% of available marks
+                      </p>
+                    )}
+
+                    {result.teacherFeedback && (
+                      <div className="mt-3 rounded-lg border border-slate-800 p-3">
+                        <p className="mb-1 text-xs font-semibold text-slate-400">
+                          Teacher feedback
+                        </p>
+                        <p className="whitespace-pre-wrap text-sm leading-6 text-slate-300">
+                          {result.teacherFeedback}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </Panel>
+      )}
+    </div>
+  );
+}
+
+function ReportsPage() {
+  const { user } = useAuth();
+
+  if (user?.role === "teacher") {
+    return <TeacherPerformanceReport />;
+  }
+
+  if (user?.role === "student") {
+    return <StudentResultsReport />;
+  }
+
+  return (
+    <Panel className="p-8 text-center">
+      <h2 className="font-semibold text-white">
+        Reporting access unavailable
+      </h2>
+      <p className="mt-2 text-sm text-slate-400">
+        Your account does not have access to these reports.
+      </p>
+    </Panel>
+  );
+}
 function NotFound() {
   return (
     <div className="py-20 text-center">
@@ -1640,6 +2264,15 @@ export default function App() {
       <Route
         path="/assessments"
         element={<ProtectedRoute><AppLayout><AssessmentsPage /></AppLayout></ProtectedRoute>}
+      />
+
+      <Route
+        path="/reports"
+        element={
+          <ProtectedRoute>
+            <AppLayout><ReportsPage /></AppLayout>
+          </ProtectedRoute>
+        }
       />
 
       <Route path="*" element={<NotFound />} />

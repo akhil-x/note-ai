@@ -207,7 +207,15 @@ export const api = {
   studentAssessments: () => request("/assessments/student"),
   studentAssessment: (id) => request(`/assessments/student/${id}`),
   submitAssessment: (id, answers) => request(`/assessments/student/${id}/submit`, json("POST", { answers })),
-  studentResult: (id) => request(`/assessments/student/${id}/result`)
+  studentResult: (id) => request(`/assessments/student/${id}/result`),
+
+  // Process 6.0 - Results and Performance Reporting
+  studentResultsReport: () => request("/reports/student"),
+  teacherReportOverview: () => request("/reports/teacher/overview"),
+  teacherAssessmentReport: (id) =>
+    request(`/reports/teacher/assessments/${id}`),
+  teacherStudentPerformance: (id) =>
+    request(`/reports/teacher/students/${id}`)
 };
 
 export function unwrap(result) {
