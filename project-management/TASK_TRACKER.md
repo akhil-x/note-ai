@@ -139,7 +139,7 @@ Legend:
 - [x] Develop authentication screens.
 - [x] Develop student dashboard.
 - [x] Develop teacher assessment-management interface (teacher dashboard functionality for assessment workflows).
-- [ ] Develop admin interface.
+- [x] Develop admin interface (administrator user management, role-aware navigation and account controls).
 - [x] Develop document upload interface.
 - [x] Develop learning and assessment interfaces for the implemented workflows.
 
@@ -178,6 +178,7 @@ Legend:
 ## 3.1 Functional Testing
 - [x] Test user authentication.
 - [x] Test role-based access.
+- [x] Test administrator login, role-based routing, user listing, search and filters.
 - [x] Test document uploads and extraction.
 - [x] Test summarisation.
 - [x] Test question generation.

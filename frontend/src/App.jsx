@@ -16,6 +16,9 @@ import { api, getErrorMessage, unwrap } from "./services/api";
 
 const cn = (...values) => values.filter(Boolean).join(" ");
 
+const getHomePath = (role) =>
+  role === "admin" ? "/admin/users" : "/dashboard";
+
 function Button({
   children, variant = "primary", className = "", disabled, ...props
 }) {
@@ -89,12 +92,11 @@ function AuthPage({ mode }) {
     setBusy(true);
 
     try {
-      if (isRegister) {
-        await register({ name, email, password });
-      } else {
-        await login({ email, password });
-      }
-      navigate("/dashboard", { replace: true });
+      const currentUser = isRegister
+        ? await register({ name, email, password })
+        : await login({ email, password });
+
+      navigate(getHomePath(currentUser?.role), { replace: true });
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
@@ -185,11 +187,15 @@ function AuthPage({ mode }) {
   );
 }
 
-function ProtectedRoute({ children }) {
+function ProtectedRoute({ children, roles }) {
   const { user, loading } = useAuth();
 
   if (loading) return <Spinner label="Restoring your session..." />;
   if (!user) return <Navigate to="/login" replace />;
+
+  if (roles && !roles.includes(user.role)) {
+    return <Navigate to={getHomePath(user.role)} replace />;
+  }
 
   return children;
 }
@@ -204,16 +210,24 @@ function AppLayout({ children }) {
     navigate("/login", { replace: true });
   }
 
-  const links = [
-    { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { to: "/documents", label: "My documents", icon: FileText },
-    { to: "/assessments", label: "Assessments", icon: ClipboardList },
-    ...(user?.role === "teacher"
-      ? [{ to: "/reports", label: "Performance", icon: BarChart3 }]
-      : user?.role === "student"
-        ? [{ to: "/reports", label: "My Results", icon: GraduationCap }]
-        : [])
-  ];
+  const links = user?.role === "admin"
+    ? [
+        { to: "/admin/users", label: "User management", icon: Users }
+      ]
+    : [
+        { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+        { to: "/documents", label: "My documents", icon: FileText },
+        { to: "/assessments", label: "Assessments", icon: ClipboardList },
+        ...(user?.role === "teacher"
+          ? [{ to: "/reports", label: "Performance", icon: BarChart3 }]
+          : user?.role === "student"
+            ? [{ to: "/reports", label: "My Results", icon: GraduationCap }]
+            : [])
+      ];
+
+  const workspaceLabel = user?.role === "admin"
+    ? "Administration"
+    : "Workspace";
 
   return (
     <div className="min-h-screen bg-[#080d19] text-slate-200">
@@ -238,6 +252,7 @@ function AppLayout({ children }) {
             <div className="text-xs text-slate-500">Smart Learning</div>
           </div>
           <button
+            aria-label="Close navigation"
             className="ml-auto text-slate-400 lg:hidden"
             onClick={() => setMobileOpen(false)}
           >
@@ -247,7 +262,7 @@ function AppLayout({ children }) {
 
         <div className="px-4 pt-7">
           <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
-            Workspace
+            {workspaceLabel}
           </p>
 
           <nav className="space-y-1">
@@ -277,9 +292,12 @@ function AppLayout({ children }) {
             </div>
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-white">
-                {user?.name || "Student"}
+                {user?.name || "User"}
               </p>
               <p className="truncate text-xs text-slate-500">{user?.email}</p>
+              <p className="mt-1 text-[10px] capitalize text-indigo-300">
+                {user?.role}
+              </p>
             </div>
           </div>
 
@@ -293,12 +311,15 @@ function AppLayout({ children }) {
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-800 bg-[#080d19]/90 px-5 backdrop-blur md:px-8">
           <div className="flex items-center gap-3">
             <button
+              aria-label="Open navigation"
               className="text-slate-400 lg:hidden"
               onClick={() => setMobileOpen(true)}
             >
               <Menu size={22} />
             </button>
-            <span className="text-sm text-slate-400">Learning workspace</span>
+            <span className="text-sm text-slate-400">
+              {user?.role === "admin" ? "Administration workspace" : "Learning workspace"}
+            </span>
           </div>
           <div className="flex items-center gap-2 text-xs text-emerald-400">
             <span className="size-2 rounded-full bg-emerald-400" />
@@ -313,7 +334,6 @@ function AppLayout({ children }) {
     </div>
   );
 }
-
 function PageHeading({ eyebrow, title, description, action }) {
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -2201,43 +2221,467 @@ function ReportsPage() {
     </Panel>
   );
 }
+function AdminUsersPage() {
+  const { user: currentUser } = useAuth();
+
+  const [users, setUsers] = useState([]);
+  const [pagination, setPagination] = useState({
+    page: 1,
+    limit: 20,
+    total: 0,
+    totalPages: 1
+  });
+
+  const [page, setPage] = useState(1);
+  const [searchInput, setSearchInput] = useState("");
+  const [appliedSearch, setAppliedSearch] = useState("");
+  const [roleFilter, setRoleFilter] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [updatingId, setUpdatingId] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadUsers() {
+      setLoading(true);
+      setError("");
+
+      try {
+        const result = unwrap(await api.adminUsers({
+          page,
+          limit: 20,
+          search: appliedSearch,
+          role: roleFilter,
+          status: statusFilter
+        }));
+
+        if (!active) return;
+
+        setUsers(Array.isArray(result.users) ? result.users : []);
+        setPagination(result.pagination || {
+          page,
+          limit: 20,
+          total: 0,
+          totalPages: 1
+        });
+      } catch (err) {
+        if (active) setError(getErrorMessage(err));
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    loadUsers();
+
+    return () => {
+      active = false;
+    };
+  }, [page, appliedSearch, roleFilter, statusFilter]);
+
+  function submitSearch(event) {
+    event.preventDefault();
+    setPage(1);
+    setAppliedSearch(searchInput.trim());
+    setNotice("");
+  }
+
+  async function updateAccount(account, field, value) {
+    const currentUserId = currentUser?._id || currentUser?.id;
+
+    if (String(account._id) === String(currentUserId)) {
+      setError("You cannot change your own administrator account.");
+      return;
+    }
+
+    const fieldLabel = field === "role" ? "role" : "account status";
+
+    if (!window.confirm(
+      `Change ${account.name}'s ${fieldLabel} to "${value}"?`
+    )) {
+      return;
+    }
+
+    setUpdatingId(account._id);
+    setError("");
+    setNotice("");
+
+    try {
+      const result = unwrap(
+        field === "role"
+          ? await api.adminUpdateUserRole(account._id, value)
+          : await api.adminUpdateUserStatus(account._id, value)
+      );
+
+      const updatedUser = result.user || result;
+
+      setUsers((current) => current.map((item) =>
+        item._id === account._id
+          ? { ...item, ...updatedUser }
+          : item
+      ));
+
+      setNotice(
+        `${updatedUser.name || account.name}'s ${fieldLabel} was updated successfully.`
+      );
+    } catch (err) {
+      setError(getErrorMessage(err));
+    } finally {
+      setUpdatingId("");
+    }
+  }
+
+  const total = Number(pagination.total) || 0;
+  const totalPages = Math.max(
+    1,
+    Number(pagination.totalPages) ||
+      Math.ceil(total / (Number(pagination.limit) || 20))
+  );
+
+  function formatDate(value) {
+    if (!value) return "Never";
+
+    const date = new Date(value);
+
+    return Number.isNaN(date.getTime())
+      ? "—"
+      : date.toLocaleString();
+  }
+
+  function statusClass(status) {
+    if (status === "active") {
+      return "border-emerald-500/20 bg-emerald-500/10 text-emerald-300";
+    }
+
+    if (status === "suspended") {
+      return "border-red-500/20 bg-red-500/10 text-red-300";
+    }
+
+    return "border-amber-500/20 bg-amber-500/10 text-amber-300";
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-indigo-400">
+            Administration
+          </p>
+          <h1 className="text-2xl font-bold text-white md:text-3xl">
+            User management
+          </h1>
+          <p className="mt-2 text-sm text-slate-400">
+            View registered accounts and manage user roles and account status.
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-slate-800 bg-slate-900 px-4 py-3">
+          <p className="text-xs text-slate-500">Registered accounts</p>
+          <p className="mt-1 text-xl font-bold text-white">{total}</p>
+        </div>
+      </div>
+
+      <Panel className="p-4 md:p-5">
+        <form
+          onSubmit={submitSearch}
+          className="flex flex-col gap-3 lg:flex-row"
+        >
+          <div className="relative min-w-0 flex-1">
+            <Search
+              size={18}
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"
+            />
+            <input
+              type="search"
+              value={searchInput}
+              onChange={(event) => setSearchInput(event.target.value)}
+              placeholder="Search by name or email..."
+              maxLength={100}
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 py-3 pl-10 pr-4 text-sm text-white outline-none focus:border-indigo-500"
+            />
+          </div>
+
+          <Button type="submit">
+            <Search size={16} />
+            Search
+          </Button>
+
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={() => {
+              setSearchInput("");
+              setAppliedSearch("");
+              setRoleFilter("");
+              setStatusFilter("");
+              setPage(1);
+              setNotice("");
+            }}
+          >
+            <RefreshCw size={16} />
+            Reset
+          </Button>
+        </form>
+
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <label className="text-xs font-medium text-slate-400">
+            Filter by role
+            <select
+              value={roleFilter}
+              onChange={(event) => {
+                setRoleFilter(event.target.value);
+                setPage(1);
+                setNotice("");
+              }}
+              className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-3 text-sm text-white"
+            >
+              <option value="">All roles</option>
+              <option value="student">Student</option>
+              <option value="teacher">Teacher</option>
+              <option value="admin">Administrator</option>
+            </select>
+          </label>
+
+          <label className="text-xs font-medium text-slate-400">
+            Filter by status
+            <select
+              value={statusFilter}
+              onChange={(event) => {
+                setStatusFilter(event.target.value);
+                setPage(1);
+                setNotice("");
+              }}
+              className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-3 text-sm text-white"
+            >
+              <option value="">All statuses</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+              <option value="suspended">Suspended</option>
+            </select>
+          </label>
+        </div>
+      </Panel>
+
+      {error && <ErrorMessage>{error}</ErrorMessage>}
+
+      {notice && (
+        <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-300">
+          {notice}
+        </div>
+      )}
+
+      <Panel className="overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 px-5 py-4">
+          <div>
+            <h2 className="font-semibold text-white">Registered users</h2>
+            <p className="mt-1 text-xs text-slate-500">
+              Showing {users.length} of {total} accounts on this page.
+            </p>
+          </div>
+          <span className="text-xs text-slate-500">
+            Page {page} of {totalPages}
+          </span>
+        </div>
+
+        {loading ? (
+          <Spinner label="Loading user accounts..." />
+        ) : users.length === 0 ? (
+          <div className="px-5 py-16 text-center">
+            <Users size={30} className="mx-auto text-slate-600" />
+            <h3 className="mt-4 font-semibold text-white">No users found</h3>
+            <p className="mt-2 text-sm text-slate-500">
+              Try changing your search or filters.
+            </p>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[900px] text-left text-sm">
+              <thead className="bg-slate-950/70 text-xs uppercase tracking-wider text-slate-500">
+                <tr>
+                  <th className="px-5 py-4 font-semibold">User</th>
+                  <th className="px-5 py-4 font-semibold">Role</th>
+                  <th className="px-5 py-4 font-semibold">Status</th>
+                  <th className="px-5 py-4 font-semibold">Registered</th>
+                  <th className="px-5 py-4 font-semibold">Last login</th>
+                </tr>
+              </thead>
+
+              <tbody className="divide-y divide-slate-800">
+                {users.map((account) => {
+                  const isSelf = String(account._id) === String(
+                    currentUser?._id || currentUser?.id
+                  );
+                  const isUpdating = updatingId === account._id;
+
+                  return (
+                    <tr key={account._id} className="align-top">
+                      <td className="px-5 py-4">
+                        <p className="font-semibold text-white">
+                          {account.name}
+                          {isSelf && (
+                            <span className="ml-2 text-[10px] font-medium text-indigo-300">
+                              YOU
+                            </span>
+                          )}
+                        </p>
+                        <p className="mt-1 text-xs text-slate-500">
+                          {account.email}
+                        </p>
+                      </td>
+
+                      <td className="px-5 py-4">
+                        <select
+                          aria-label={`Change role for ${account.name}`}
+                          value={account.role}
+                          disabled={isSelf || isUpdating}
+                          onChange={(event) =>
+                            updateAccount(account, "role", event.target.value)
+                          }
+                          className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-200 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          <option value="student">Student</option>
+                          <option value="teacher">Teacher</option>
+                          <option value="admin">Administrator</option>
+                        </select>
+                      </td>
+
+                      <td className="px-5 py-4">
+                        <div className="space-y-2">
+                          <span className={cn(
+                            "inline-flex rounded-full border px-2.5 py-1 text-[11px] font-semibold capitalize",
+                            statusClass(account.status)
+                          )}>
+                            {account.status}
+                          </span>
+
+                          <select
+                            aria-label={`Change status for ${account.name}`}
+                            value={account.status}
+                            disabled={isSelf || isUpdating}
+                            onChange={(event) =>
+                              updateAccount(account, "status", event.target.value)
+                            }
+                            className="block rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-200 disabled:cursor-not-allowed disabled:opacity-50"
+                          >
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="suspended">Suspended</option>
+                          </select>
+                        </div>
+                      </td>
+
+                      <td className="px-5 py-4 text-xs text-slate-400">
+                        {formatDate(account.createdAt)}
+                      </td>
+
+                      <td className="px-5 py-4 text-xs text-slate-400">
+                        {formatDate(account.lastLoginAt)}
+                        {isUpdating && (
+                          <p className="mt-2 text-indigo-300">Updating...</p>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        <div className="flex items-center justify-between gap-3 border-t border-slate-800 px-5 py-4">
+          <p className="text-xs text-slate-500">
+            {total} total account{total === 1 ? "" : "s"}
+          </p>
+
+          <div className="flex gap-2">
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={loading || page <= 1}
+              onClick={() => setPage((current) => Math.max(1, current - 1))}
+            >
+              Previous
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={loading || page >= totalPages}
+              onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
+            >
+              Next
+              <ChevronRight size={15} />
+            </Button>
+          </div>
+        </div>
+      </Panel>
+    </div>
+  );
+}
 function NotFound() {
+  const { user } = useAuth();
+
   return (
     <div className="py-20 text-center">
       <h1 className="text-3xl font-bold text-white">Page not found</h1>
       <p className="mt-2 text-slate-400">The page you're looking for doesn't exist.</p>
-      <NavLink to="/dashboard" className="mt-5 inline-block text-indigo-400">
-        Return to dashboard
+      <NavLink
+        to={user ? getHomePath(user.role) : "/login"}
+        className="mt-5 inline-block text-indigo-400"
+      >
+        Return to your workspace
       </NavLink>
     </div>
   );
 }
-
 export default function App() {
   const { user, loading } = useAuth();
 
   if (loading) return <Spinner label="Loading Note AI..." />;
 
+  const learningRoles = ["student", "teacher"];
+
   return (
     <Routes>
       <Route
         path="/login"
-        element={user ? <Navigate to="/dashboard" replace /> : <AuthPage mode="login" />}
+        element={user
+          ? <Navigate to={getHomePath(user.role)} replace />
+          : <AuthPage mode="login" />}
       />
+
       <Route
         path="/register"
-        element={user ? <Navigate to="/dashboard" replace /> : <AuthPage mode="register" />}
+        element={user
+          ? <Navigate to={getHomePath(user.role)} replace />
+          : <AuthPage mode="register" />}
       />
 
       <Route
         path="/"
-        element={<Navigate to={user ? "/dashboard" : "/login"} replace />}
+        element={
+          <Navigate
+            to={user ? getHomePath(user.role) : "/login"}
+            replace
+          />
+        }
+      />
+
+      <Route
+        path="/admin/users"
+        element={
+          <ProtectedRoute roles={["admin"]}>
+            <AppLayout><AdminUsersPage /></AppLayout>
+          </ProtectedRoute>
+        }
       />
 
       <Route
         path="/dashboard"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute roles={learningRoles}>
             <AppLayout><Dashboard /></AppLayout>
           </ProtectedRoute>
         }
@@ -2246,7 +2690,7 @@ export default function App() {
       <Route
         path="/documents"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute roles={learningRoles}>
             <AppLayout><DocumentsPage /></AppLayout>
           </ProtectedRoute>
         }
@@ -2255,7 +2699,7 @@ export default function App() {
       <Route
         path="/documents/:id"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute roles={learningRoles}>
             <AppLayout><DocumentWorkspace /></AppLayout>
           </ProtectedRoute>
         }
@@ -2263,13 +2707,17 @@ export default function App() {
 
       <Route
         path="/assessments"
-        element={<ProtectedRoute><AppLayout><AssessmentsPage /></AppLayout></ProtectedRoute>}
+        element={
+          <ProtectedRoute roles={learningRoles}>
+            <AppLayout><AssessmentsPage /></AppLayout>
+          </ProtectedRoute>
+        }
       />
 
       <Route
         path="/reports"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute roles={learningRoles}>
             <AppLayout><ReportsPage /></AppLayout>
           </ProtectedRoute>
         }
@@ -2279,5 +2727,3 @@ export default function App() {
     </Routes>
   );
 }
-
-

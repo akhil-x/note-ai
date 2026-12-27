@@ -209,6 +209,24 @@ export const api = {
   submitAssessment: (id, answers) => request(`/assessments/student/${id}/submit`, json("POST", { answers })),
   studentResult: (id) => request(`/assessments/student/${id}/result`),
 
+  // Administrator - User Management
+  adminUsers: ({ page = 1, limit = 20, search = "", role = "", status = "" } = {}) => {
+    const params = new URLSearchParams();
+    params.set("page", String(page));
+    params.set("limit", String(limit));
+
+    if (search) params.set("search", search);
+    if (role) params.set("role", role);
+    if (status) params.set("status", status);
+
+    return request(`/admin/users?${params.toString()}`);
+  },
+
+  adminUpdateUserRole: (id, role) =>
+    request(`/admin/users/${encodeURIComponent(id)}/role`, json("PATCH", { role })),
+
+  adminUpdateUserStatus: (id, status) =>
+    request(`/admin/users/${encodeURIComponent(id)}/status`, json("PATCH", { status })),
   // Process 6.0 - Results and Performance Reporting
   studentResultsReport: () => request("/reports/student"),
   teacherReportOverview: () => request("/reports/teacher/overview"),

@@ -951,3 +951,53 @@ This document records actual project activities, decisions, challenges, and prog
 - Repeat the teacher ownership test using two distinct teacher accounts.
 - Complete broader reporting and assessment security checks.
 - Review the implementation and documentation changes before committing the reporting milestone.
+## Entry 025 - 27 December 2026
+
+### Work Completed - Administrator User Management
+
+- Implemented the administrator user-management backend service, controller and routes.
+- Mounted the administrator API under `/api/v1/admin`.
+- Restricted administrator routes to authenticated users with the administrator role.
+- Implemented paginated user listing with search by name or email and role/status filters.
+- Implemented administrator operations for changing account roles and statuses.
+- Added protection against changing the currently authenticated administrator's own account.
+- Added protection against removing or deactivating the last active administrator.
+- Added session revocation when an account's role or status is changed.
+- Added a shared account-management guard for coordinating account-management transactions.
+- Integrated administrator API methods into the frontend.
+- Implemented the administrator User Management interface.
+- Added role-aware login redirects and application home routing.
+- Restricted the administrator interface to administrator accounts and the learning workspace to student and teacher accounts.
+- Added administrator-only navigation.
+
+### Verification
+
+- Confirmed all new administrator backend files passed Node.js syntax validation.
+- Confirmed the backend connected successfully to MongoDB Atlas and started on port 5000.
+- Confirmed the frontend production build completed successfully using Vite, with 2,238 modules transformed.
+- Signed in using the existing administrator account.
+- Confirmed successful redirection to `/admin/users`.
+- Confirmed the user-management interface retrieved and displayed four registered accounts.
+- Manually verified administrator role filtering, search, role/status filters and the current administrator account restrictions.
+- Confirmed the administrator interface was integrated with the running backend.
+
+### Limitations and Outstanding Verification
+
+- Account role/status mutation workflows have not yet been exercised against a test account.
+- Session revocation following account changes has not yet been independently verified.
+- The last-active-administrator protection and concurrent account-management transaction behaviour require dedicated tests.
+- Direct API denial tests for non-administrator accounts remain necessary.
+- Broader integration, security and usability testing remains outstanding.
+
+### Current Status
+
+- Administrator user-management backend and frontend are implemented.
+- Administrator login, role-aware routing, user listing and the manually tested interface workflows are working.
+- The frontend production build and backend syntax checks passed.
+- Account mutation, session revocation and broader security tests remain pending.
+
+### Next Activities
+
+- Test administrator API access restrictions using non-administrator accounts.
+- Verify account role/status changes, last-active-administrator protection and session revocation.
+- Review all Phase 2 implementation changes before committing the milestone.

@@ -9,6 +9,7 @@ const authRoutes = require("./routes/auth.routes");
 const documentRoutes = require("./routes/document.routes");
 const assessmentRoutes = require("./routes/assessment.routes");
 const reportRoutes = require("./routes/report.routes");
+const adminRoutes = require("./routes/admin.routes");
 
 const {
   notFound,
@@ -44,6 +45,7 @@ app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/documents", documentRoutes);
 app.use("/api/v1/assessments", assessmentRoutes);
 app.use("/api/v1/reports", reportRoutes);
+app.use("/api/v1/admin", adminRoutes);
 
 // Error handling
 app.use(notFound);

@@ -369,3 +369,34 @@ All notable project changes will be recorded here.
 - Cross-teacher ownership isolation has not yet been verified using two distinct teacher accounts.
 - Broader reporting security, integration and usability testing remains necessary.
 - Reporting test results are based on the available test accounts and dataset; they do not establish production-scale performance or a complete security audit.
+## Administrator User Management - Implementation
+
+### Added
+
+- Added authenticated administrator API routes under `/api/v1/admin`.
+- Added paginated registered-user listing.
+- Added user search by name and email.
+- Added role and account-status filtering.
+- Added administrator controls for changing user roles and account statuses.
+- Added protection against changing the current administrator's own account.
+- Added last-active-administrator protection.
+- Added session revocation following actual account role/status changes.
+- Added role-aware login redirects and route protection.
+- Added the administrator User Management interface with account listing, filters and pagination.
+- Added administrator-only navigation while preserving student and teacher workspaces.
+
+### Verification
+
+- Confirmed all new administrator backend files passed Node.js syntax checks.
+- Confirmed successful MongoDB Atlas connection and backend startup.
+- Confirmed administrator login and redirection to the user-management page.
+- Confirmed the interface retrieved and displayed four registered accounts.
+- Manually verified administrator filtering, search, role/status filters and self-account restrictions.
+- Confirmed the frontend production build completed successfully using Vite (2,238 modules transformed).
+
+### Limitations and Remaining Work
+
+- Role/status mutation operations and session revocation have not yet been independently tested.
+- Last-active-administrator protection and concurrent transaction behaviour require dedicated tests.
+- Non-administrator direct API access-denial tests remain pending.
+- Broader integration, security and usability testing remains necessary.
