@@ -400,3 +400,23 @@ All notable project changes will be recorded here.
 - Last-active-administrator protection and concurrent transaction behaviour require dedicated tests.
 - Non-administrator direct API access-denial tests remain pending.
 - Broader integration, security and usability testing remains necessary.
+
+## Administrator Account Security Verification
+
+### Verification
+- Verified that student and teacher accounts cannot access administrator user-management APIs (HTTP 403).
+- Verified that the administrator cannot change their own role or account status (HTTP 403).
+- Successfully changed a disposable student account to the teacher role.
+- Verified that the previous access and refresh tokens were rejected after the role change (HTTP 401).
+- Confirmed that a fresh login returned the updated teacher role.
+- Suspended the disposable account and verified that its previous access session was rejected (HTTP 401).
+- Confirmed that login was rejected while the account was suspended (HTTP 403).
+- Reactivated the account and confirmed that a fresh login succeeded.
+- Restored the disposable account to the student role and verified through the administrator API that its final status was active.
+- Confirmed that the administrator user-list endpoint returned five accounts during verification.
+
+### Limitations and Remaining Work
+- Last-active-administrator protection has not been independently tested.
+- Concurrent account-management transaction behaviour has not been stress-tested.
+- Refresh-token revocation following account-status changes has not been independently verified.
+- Broader integration, security and usability testing remains necessary; these targeted checks do not constitute a complete security audit.

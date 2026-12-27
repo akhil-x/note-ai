@@ -1001,3 +1001,49 @@ This document records actual project activities, decisions, challenges, and prog
 - Test administrator API access restrictions using non-administrator accounts.
 - Verify account role/status changes, last-active-administrator protection and session revocation.
 - Review all Phase 2 implementation changes before committing the milestone.
+
+## Entry 026 - 27 December 2026
+
+### Work Completed - Administrator Account Security Verification
+- Conducted targeted security verification of the administrator user-management API using the existing administrator account and separate student and teacher test sessions.
+- Used a disposable student account for role-change, session-revocation, suspension and reactivation tests.
+- Verified that student and teacher accounts were denied access to the administrator user-list endpoint with HTTP 403.
+- Verified that the administrator could retrieve the registered-user list successfully; five accounts were returned during this test.
+- Verified that an administrator could not change their own role or account status; both requests returned HTTP 403.
+- Changed the disposable account from student to teacher and confirmed that the operation succeeded.
+- Verified that the account's previous access token and refresh token were rejected with HTTP 401 after the role change.
+- Confirmed that a fresh login reflected the updated teacher role.
+- Suspended the disposable account and verified that its previous access token was rejected with HTTP 401.
+- Verified that login was rejected with HTTP 403 while the account was suspended.
+- Reactivated the account and confirmed that a fresh login succeeded.
+- Restored the disposable account to the student role.
+- Performed a final administrator API lookup and confirmed that the disposable account had the student role and active status.
+
+### Verification Results
+- Student access to administrator APIs: denied as expected (HTTP 403).
+- Teacher access to administrator APIs: denied as expected (HTTP 403).
+- Administrator self-role and self-status changes: denied as expected (HTTP 403).
+- Role-change session revocation: previous access and refresh tokens rejected (HTTP 401).
+- Fresh login after role change: successful and returned the updated teacher role.
+- Account suspension: previous access session rejected (HTTP 401), and login denied (HTTP 403).
+- Account reactivation: fresh login succeeded.
+- Test-account restoration: final administrator API response confirmed student role and active status.
+- No existing administrator, teacher or student account was intentionally modified by the test; the disposable test account was restored to its original role and active status.
+
+### Limitations and Outstanding Verification
+- The last-active-administrator protection was not independently exercised, to avoid risking the existing administrator account.
+- Concurrent account-management transaction behaviour was not stress-tested.
+- Refresh-token revocation following an account-status change was not independently tested.
+- The successful targeted checks do not constitute a complete security audit.
+- Broader integration, security and usability testing remains outstanding.
+
+### Current Status
+- The targeted administrator access-control, self-change protection, role-change, session-revocation, suspension, reactivation and test-account restoration checks passed.
+- The disposable security-test account was confirmed to be active with the student role.
+- Last-active-administrator protection, concurrent transaction behaviour and broader security testing remain pending.
+
+### Next Activities
+- Plan a safe, isolated test for last-active-administrator protection.
+- Test concurrent account-management operations in a controlled environment.
+- Verify refresh-token behaviour following account-status changes.
+- Continue broader integration, security and usability testing.

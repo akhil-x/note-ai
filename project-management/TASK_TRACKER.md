@@ -179,6 +179,11 @@ Legend:
 - [x] Test user authentication.
 - [x] Test role-based access.
 - [x] Test administrator login, role-based routing, user listing, search and filters.
+- [x] Verify student and teacher accounts are denied direct access to administrator API endpoints (HTTP 403).
+- [x] Verify administrators cannot change their own role or account status (HTTP 403).
+- [x] Verify administrator role changes revoke existing access and refresh sessions (HTTP 401).
+- [x] Verify account suspension revokes existing access sessions and blocks login; verify reactivation permits login.
+- [x] Verify the disposable security-test account was restored to active student status.
 - [x] Test document uploads and extraction.
 - [x] Test summarisation.
 - [x] Test question generation.
@@ -200,6 +205,7 @@ Legend:
 - [ ] Perform integration testing.
 - [ ] Perform usability testing.
 - [ ] Perform security checks.
+- [ ] Independently test last-active-administrator protection and concurrent account-management transaction behaviour.
 - [x] Test assessment access isolation with a second student account, including unassigned assessment access, submission attempts and released-result access; five direct API checks passed.
 - [ ] Fix identified bugs.
 - [ ] Conduct final system validation.
