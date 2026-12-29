@@ -11,7 +11,6 @@ const {
 
 const {
   generateDocumentSummary,
-  generateDocumentKeywords,
   generateDocumentPracticeQuestions,
   answerDocumentQuestionController,
   getDocumentMaterials,
@@ -46,12 +45,6 @@ router.get("/", getDocuments);
 router.post(
   "/:documentId/summaries",
   generateDocumentSummary
-);
-
-// Generate document keywords and concepts.
-router.post(
-  "/:documentId/keywords",
-  generateDocumentKeywords
 );
 
 // Generate document practice questions.

@@ -11,7 +11,6 @@ const {
 
 const {
   generateSummary,
-  extractKeywords,
   generatePracticeQuestions,
   answerDocumentQuestion,
 } = require("../services/ai.service");
@@ -232,164 +231,6 @@ const generateDocumentSummary = async (req, res) => {
   }
 };
 
-
-// --------------------------------------------------
-// GENERATE KEYWORDS AND CONCEPTS
-// --------------------------------------------------
-
-const generateDocumentKeywords = async (req, res) => {
-  let keywordMaterial = null;
-  let conceptMaterial = null;
-
-  try {
-    const { documentId } = req.params;
-
-    const ownership = await getOwnedDocument(
-      documentId,
-      req.user._id
-    );
-
-    if (ownership.error) {
-      return res.status(ownership.error.status).json({
-        success: false,
-        message: ownership.error.message,
-      });
-    }
-
-    const textResult = await getProcessedDocumentText(
-      ownership.document
-    );
-
-    if (textResult.error) {
-      return res.status(textResult.error.status).json({
-        success: false,
-        message: textResult.error.message,
-      });
-    }
-
-    const extractedText = textResult.extractedText;
-
-    // Create both pending records before AI generation.
-    [keywordMaterial, conceptMaterial] =
-      await GeneratedMaterial.create([
-        {
-          documentId: ownership.document._id,
-          userId: req.user._id,
-          materialType: "keywords",
-          generationStatus: "pending",
-          content: null,
-          modelMetadata: {
-            provider: "YAKE",
-          },
-        },
-        {
-          documentId: ownership.document._id,
-          userId: req.user._id,
-          materialType: "concepts",
-          generationStatus: "pending",
-          content: null,
-          modelMetadata: {
-            provider: "YAKE",
-          },
-        },
-      ]);
-
-    try {
-      const result = await extractKeywords({
-        text: extractedText,
-      });
-
-      const metadata = {
-        provider: result.provider,
-        device: result.device,
-        inputCharacters: result.inputCharacters,
-      };
-
-      keywordMaterial.content = {
-        keywords: result.keywords,
-      };
-
-      keywordMaterial.generationStatus = "completed";
-
-      keywordMaterial.modelMetadata = {
-        ...metadata,
-        keywordCount: result.keywordCount,
-      };
-
-      conceptMaterial.content = {
-        concepts: result.concepts,
-      };
-
-      conceptMaterial.generationStatus = "completed";
-
-      conceptMaterial.modelMetadata = {
-        ...metadata,
-        conceptCount: result.conceptCount,
-      };
-
-      await Promise.all([
-        keywordMaterial.save(),
-        conceptMaterial.save(),
-      ]);
-
-      return res.status(201).json({
-        success: true,
-        message:
-          "Document keywords and concepts generated successfully.",
-        data: {
-          keywords: {
-            id: keywordMaterial._id,
-            materialType: keywordMaterial.materialType,
-            content: keywordMaterial.content,
-            generationStatus:
-              keywordMaterial.generationStatus,
-            modelMetadata: keywordMaterial.modelMetadata,
-          },
-          concepts: {
-            id: conceptMaterial._id,
-            materialType: conceptMaterial.materialType,
-            content: conceptMaterial.content,
-            generationStatus:
-              conceptMaterial.generationStatus,
-            modelMetadata: conceptMaterial.modelMetadata,
-          },
-        },
-      });
-
-    } catch (aiError) {
-      const failureMetadata = {
-        provider: "YAKE",
-        error: aiError.message,
-      };
-
-      keywordMaterial.generationStatus = "failed";
-      conceptMaterial.generationStatus = "failed";
-
-      keywordMaterial.modelMetadata = failureMetadata;
-      conceptMaterial.modelMetadata = failureMetadata;
-
-      await Promise.all([
-        keywordMaterial.save(),
-        conceptMaterial.save(),
-      ]);
-
-      throw aiError;
-    }
-
-  } catch (error) {
-    console.error(
-      "Document keyword extraction error:",
-      error.message
-    );
-
-    return res.status(error.statusCode || 500).json({
-      success: false,
-      message: error.statusCode
-        ? error.message
-        : "Unable to generate document keywords and concepts.",
-    });
-  }
-};
 
 // --------------------------------------------------
 // GENERATE DOCUMENT PRACTICE QUESTIONS
@@ -703,7 +544,6 @@ const getDocumentMaterials = async (req, res) => {
 
 module.exports = {
   generateDocumentSummary,
-  generateDocumentKeywords,
   generateDocumentPracticeQuestions,
   answerDocumentQuestionController,
   getDocumentMaterials,

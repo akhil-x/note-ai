@@ -474,3 +474,33 @@ All notable project changes will be recorded here.
 - The automated suite uses mocked Gemini responses and does not establish live-provider reliability or semantic grading accuracy.
 - Live Gemini retry behaviour, backend persistence integration, teacher-review integration and broader security testing remain pending.
 - AI-generated marks still require teacher review and approval.
+
+## Learning Workflow Scope Alignment - 29 December 2026
+
+### Changed
+
+- Removed dedicated keyword and concept extraction from the active learning workflow.
+- Removed the dedicated Python extraction function and API endpoint.
+- Removed the corresponding backend service, controller and route integration.
+- Removed dedicated keyword-extraction interface references from the frontend.
+- Renamed the Python text request model to `TextRequest`.
+- Retained YAKE candidate extraction within practice-question generation.
+- Retained assessment keyword/concept coverage and missing-concept feedback.
+- Preserved the `keywords` and `concepts` generated-material types for compatibility with existing saved records.
+- Updated the project task tracker to clarify the revised feature scope.
+
+### Verification
+
+- Python syntax compilation passed.
+- Backend JavaScript syntax checks passed.
+- Frontend Vite production build passed.
+- Git whitespace validation passed.
+- Confirmed the dedicated keyword-extraction endpoint and related function references are absent from the active source search.
+- Confirmed YAKE remains used in practice-question generation.
+
+### Limitations and Remaining Work
+
+- These changes do not establish semantic assessment evaluation accuracy.
+- Teacher review and approval of estimated marks remain required.
+- Process 3.0 DFD scope alignment is pending a separate visually approved diagram revision.
+- Broader integration, security, privacy and usability validation remain outstanding.

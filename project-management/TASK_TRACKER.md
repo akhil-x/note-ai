@@ -163,6 +163,11 @@ Legend:
 - [ ] Implement semantic similarity.
 - [~] Implement provisional reference-term coverage estimation; semantic evaluation and validation remain pending.
 
+### Current Scope Clarification (29 December 2026)
+- Dedicated keyword and concept extraction has been removed from the active learning-feature scope.
+- The historical completed extraction task above is retained as a record of earlier implementation.
+- Assessment keyword/concept coverage and missing-concept feedback remain in scope.
+- Existing saved `keywords` and `concepts` generated-material records remain supported for legacy compatibility.
 ## 2.5 Integration
 - [x] Integrate frontend and backend for implemented learning workflows.
 - [x] Integrate backend and database.

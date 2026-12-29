@@ -1146,3 +1146,53 @@ This document records actual project activities, decisions, challenges, and prog
 - Evaluate answer-scoring quality across different question types and answer styles.
 - Compare AI-generated estimates with independently reviewed teacher marks.
 - Continue broader integration, security, privacy and usability testing.
+
+## Entry 029 - 29 December 2026
+
+### Work Completed - Learning Workflow Scope Alignment
+
+- Removed dedicated keyword and concept extraction from the active learning-feature scope.
+- Removed the dedicated keyword-extraction function and API endpoint from the Python AI service.
+- Removed the corresponding backend service, controller and route references.
+- Removed the dedicated keyword-extraction interface references from the frontend.
+- Renamed the shared Python request model from `KeywordRequest` to `TextRequest` to reflect its general text-input purpose.
+- Retained YAKE-based candidate extraction within practice-question generation.
+- Retained assessment keyword and concept coverage analysis and missing-concept feedback.
+- Preserved the existing `keywords` and `concepts` generated-material types for compatibility with previously saved records.
+- Added a scope clarification to the project task tracker.
+- Prepared Process 4.0 implementation notes documenting its initial assessment-management implementation and provisional evaluation limitation.
+
+### Verification Results
+
+- Python syntax compilation: passed.
+- Backend JavaScript syntax checks: passed.
+- Frontend production build: passed.
+- Frontend build completed successfully with Vite.
+- Git whitespace validation: passed.
+- Confirmed no remaining dedicated keyword-extraction endpoint or function references in the active Python, backend and frontend source search.
+- Confirmed YAKE remains used within practice-question generation.
+
+### Limitations and Outstanding Work
+
+- Assessment semantic evaluation accuracy has not been established by these changes.
+- The provisional reference-term coverage estimate must not be represented as semantic AI evaluation.
+- Teacher review and approval of estimated assessment marks remain required.
+- Existing saved keyword and concept records are retained for compatibility; their historical data has not been migrated or deleted.
+- The Process 3.0 DFD requires a separate scope-alignment revision following the visually approved PNG-first diagram workflow.
+- Broader integration, security, privacy and usability testing remain outstanding.
+
+### Current Status
+
+- Dedicated keyword and concept extraction is no longer part of the active learning workflow.
+- Practice-question generation continues to use YAKE internally.
+- Assessment keyword/concept coverage and missing-concept feedback remain in scope.
+- Legacy generated-material compatibility is preserved.
+- Process 5.0 evaluation-quality validation and broader Phase 3 verification remain in progress.
+
+### Next Activities
+
+- Review and validate the complete learning workflow after removal of the dedicated extraction feature.
+- Verify assessment coverage and missing-concept feedback.
+- Continue Process 5.0 evaluation-quality and backend integration testing.
+- Revise the Process 3.0 DFD after preparing and approving its updated PNG.
+- Continue broader Phase 3 integration and system validation.

@@ -5,8 +5,7 @@ import {
 } from "react-router-dom";
 import {
   Brain, LayoutDashboard, FileText, LogOut, Upload,
-  Search, Plus, Trash2, BookOpen, Sparkles, KeyRound,
-  Lightbulb, ClipboardList, MessageSquare, Menu, X,
+  Search, Plus, Trash2, BookOpen, Sparkles, ClipboardList, MessageSquare, Menu, X,
   LoaderCircle, ChevronRight, ArrowLeft, Send,
   File, CheckCircle2, AlertCircle, Clock3, GraduationCap,
   BarChart3, Users, Award, RefreshCw
@@ -557,8 +556,7 @@ function Dashboard() {
               Turn your documents into learning materials.
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate-400">
-              Generate summaries, discover key concepts, practise questions
-              and ask questions grounded in your documents.
+              Generate summaries, practise questions and ask questions grounded in your documents.
             </p>
           </div>
           <BookOpen size={54} className="text-indigo-400/70" />
@@ -1076,8 +1074,6 @@ if (!Array.isArray(questions) || questions.length === 0) {
 
 const toolDefinitions = [
   { id: "summary", label: "Summary", icon: BookOpen, description: "Understand the main ideas in your document." },
-  { id: "keywords", label: "Keywords", icon: KeyRound, description: "Identify important terms and concepts." },
-  { id: "concepts", label: "Concepts", icon: Lightbulb, description: "Explore the key concepts in the document." },
   { id: "questions", label: "Practice questions", icon: ClipboardList, description: "Test your understanding with practice questions." },
   { id: "ask", label: "Ask AI", icon: MessageSquare, description: "Ask questions using information from this document." }
 ];
@@ -1159,10 +1155,7 @@ function DocumentWorkspace() {
     try {
       let result;
 
-      if (tool === "summary") result = await api.summary(id);
-      else if (tool === "keywords" || tool === "concepts") {
-        result = await api.keywords(id);
-      } else if (tool === "questions") {
+      if (tool === "summary") result = await api.summary(id); else if (tool === "questions") {
         result = await api.questions(id);
       } else {
         setBusy(false);
@@ -1458,13 +1451,7 @@ function DocumentWorkspace() {
                     {activeTool === "questions" ? (
                       <PracticeQuestions value={output.questions || output} />
                     ) : (
-                      <OutputContent value={
-                        activeTool === "concepts"
-                          ? output.concepts || output.keywords || output
-                          : activeTool === "keywords"
-                            ? output.keywords || output
-                            : output.summary || output
-                      } />
+                      <OutputContent value={output.summary || output} />
                     )}
                   </div>
                 )}

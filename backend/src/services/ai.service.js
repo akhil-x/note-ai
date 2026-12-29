@@ -118,33 +118,6 @@ const generateSummary = async ({
 };
 
 
-// --------------------------------------------------
-// KEYWORD AND CONCEPT EXTRACTION
-// --------------------------------------------------
-
-const extractKeywords = async ({ text }) => {
-  const result = await sendAIRequest({
-    endpoint: "/api/v1/extract-keywords",
-    body: { text },
-    timeout: 60000,
-    operation: "keyword extraction",
-  });
-
-  if (
-    !Array.isArray(result?.keywords) ||
-    !Array.isArray(result?.concepts)
-  ) {
-    const serviceError = new Error(
-      "AI service returned invalid keyword or concept data."
-    );
-
-    serviceError.statusCode = 502;
-    throw serviceError;
-  }
-
-  return result;
-};
-
 
 // --------------------------------------------------
 // PRACTICE QUESTION GENERATION
@@ -211,7 +184,6 @@ const answerDocumentQuestion = async ({
 
 module.exports = {
   generateSummary,
-  extractKeywords,
   generatePracticeQuestions,
   answerDocumentQuestion,
 };

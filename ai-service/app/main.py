@@ -1,4 +1,4 @@
-﻿import re
+import re
 import os
 import hmac
 import logging
@@ -173,7 +173,7 @@ class SummaryRequest(BaseModel):
     ] = "medium"
 
 
-class KeywordRequest(BaseModel):
+class TextRequest(BaseModel):
     text: str = Field(
         min_length=100,
         max_length=100000
@@ -350,74 +350,6 @@ def summarize_document(
         max_new_tokens
     ) if len(summaries) > 1 else summaries[0]
 
-
-# --------------------------------------------------
-# KEYWORD AND CONCEPT EXTRACTION
-# --------------------------------------------------
-
-def extract_document_keywords(text: str):
-
-    # Extract individual keywords.
-    keyword_extractor = yake.KeywordExtractor(
-        lan="en",
-        n=1,
-        dedupLim=0.9,
-        dedupFunc="seqm",
-        windowsSize=1,
-        top=15
-    )
-
-    # Extract multi-word concepts and key phrases.
-    concept_extractor = yake.KeywordExtractor(
-        lan="en",
-        n=3,
-        dedupLim=0.9,
-        dedupFunc="seqm",
-        windowsSize=1,
-        top=30
-    )
-
-    raw_keywords = keyword_extractor.extract_keywords(text)
-    raw_concepts = concept_extractor.extract_keywords(text)
-
-    keywords = [
-        {
-            "term": phrase.strip(),
-            "score": round(float(score), 6)
-        }
-        for phrase, score in raw_keywords
-        if phrase.strip()
-    ]
-
-    concepts = []
-    seen_concepts = set()
-
-    for phrase, score in raw_concepts:
-
-        phrase = phrase.strip()
-        normalized = phrase.casefold()
-
-        if not phrase:
-            continue
-
-        # Concepts must contain at least two words.
-        if len(phrase.split()) < 2:
-            continue
-
-        if normalized in seen_concepts:
-            continue
-
-        seen_concepts.add(normalized)
-
-        concepts.append({
-            "phrase": phrase,
-            "score": round(float(score), 6)
-        })
-
-    return {
-        "keywords": keywords,
-        "concepts": concepts
-    }
 
 # --------------------------------------------------
 # PRACTICE QUESTION GENERATION
@@ -1503,70 +1435,12 @@ def summarize(
 
 
 # --------------------------------------------------
-# KEYWORD AND CONCEPT EXTRACTION API
-# --------------------------------------------------
-
-@app.post("/api/v1/extract-keywords")
-def extract_keywords(
-    request: KeywordRequest,
-    _: None = Depends(verify_service_key)
-):
-
-    if not request.text.strip():
-        raise HTTPException(
-            status_code=400,
-            detail="Document text cannot be empty."
-        )
-
-    if len(request.text) > MAX_INPUT_CHARACTERS:
-        raise HTTPException(
-            status_code=413,
-            detail="Document text exceeds the allowed limit."
-        )
-
-    try:
-        result = extract_document_keywords(request.text)
-
-        if not result["keywords"] and not result["concepts"]:
-            raise HTTPException(
-                status_code=422,
-                detail="Unable to extract keywords or concepts from the document."
-            )
-
-        return {
-            "success": True,
-            "message": "Keywords and concepts extracted successfully.",
-            "data": {
-                "keywords": result["keywords"],
-                "concepts": result["concepts"],
-                "provider": "YAKE",
-                "device": "cpu",
-                "inputCharacters": len(request.text),
-                "keywordCount": len(result["keywords"]),
-                "conceptCount": len(result["concepts"])
-            }
-        }
-
-    except HTTPException:
-        raise
-
-    except Exception:
-        logger.exception(
-            "Keyword and concept extraction failed."
-        )
-
-        raise HTTPException(
-            status_code=500,
-            detail="Keyword and concept extraction failed."
-        )
-
-# --------------------------------------------------
 # PRACTICE QUESTION GENERATION API
 # --------------------------------------------------
 
 @app.post("/api/v1/generate-questions")
 def generate_questions(
-    request: KeywordRequest,
+    request: TextRequest,
     _: None = Depends(verify_service_key)
 ):
 
