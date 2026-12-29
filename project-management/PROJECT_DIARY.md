@@ -1095,3 +1095,54 @@ This document records actual project activities, decisions, challenges, and prog
 - Test Gemini quota exhaustion, temporary failures and error classification.
 - Verify backend persistence and teacher-controlled evaluation workflows.
 - Compare AI-generated estimates with independently reviewed reference marks.
+
+## Entry 028 - 29 December 2026
+
+### Work Completed - Automated AI-Service Assessment Tests
+
+- Created an automated pytest suite for the Python AI-service assessment evaluation endpoint.
+- Added FastAPI TestClient coverage for service-key authentication and request validation.
+- Tested missing and invalid request fields, including question, answer, reference answer, rubric and maximum marks.
+- Tested structured Gemini evaluation responses and default model selection.
+- Tested handling of missing Gemini API configuration and empty structured responses.
+- Tested estimated-mark range validation and criterion-level mark validation.
+- Tested consistency between the estimated total and the sum of criterion marks.
+- Tested provider-error classification for quota exhaustion, rate limiting, timeouts, service unavailability and unexpected provider failures using mocked Gemini responses.
+- Confirmed that the Gemini client is not initialized when the API key is missing.
+- Added a regression test for the score-rounding inconsistency discovered during testing.
+- Corrected the evaluation endpoint so the returned estimated score retains its original precision and remains consistent with the criterion total.
+- Restored the production source file's original encoding and verified that the production diff contains only the intended scoring change.
+
+### Verification Results
+
+- Automated assessment tests: 29 passed.
+- Request validation and service-key checks: passed.
+- Structured evaluation response checks: passed.
+- Estimated-mark and criterion consistency checks: passed.
+- Provider-error mapping tests with mocked responses: passed.
+- Score-rounding regression test: passed.
+- Git whitespace check: passed.
+- No live Gemini evaluation was performed as part of this automated test suite.
+
+### Limitations and Outstanding Work
+
+- Real-world semantic evaluation accuracy has not yet been established.
+- Gemini quota, timeout and service-failure tests use mocked provider responses; live-provider behaviour and retry behaviour remain to be verified.
+- Backend integration tests for evaluation persistence and teacher review remain pending.
+- Comparison of AI-generated marks with teacher-assigned marks remains pending.
+- Broader assessment security, privacy, integration and usability verification remains outstanding.
+
+### Current Status
+
+- The automated Python AI-service assessment endpoint test suite is implemented and passing.
+- The score and criterion-total consistency issue is corrected and covered by a regression test.
+- The test suite verifies endpoint behaviour without making live Gemini API calls.
+- Process 5.0 evaluation-quality validation and broader Phase 3 testing remain in progress.
+
+### Next Activities
+
+- Add backend integration tests for evaluation persistence and teacher review.
+- Test live Gemini behaviour and retry handling in a controlled environment.
+- Evaluate answer-scoring quality across different question types and answer styles.
+- Compare AI-generated estimates with independently reviewed teacher marks.
+- Continue broader integration, security, privacy and usability testing.

@@ -1810,7 +1810,7 @@ Rules:
         if criteria and abs(criterion_total - estimated) > 0.05:
             raise ValueError("Criterion marks do not match the estimated total.")
 
-        result["estimated_marks"] = round(estimated * 2) / 2
+        result["estimated_marks"] = estimated
         result["max_marks"] = maximum
         result["provider"] = "Google Gemini"
         result["model"] = gemini_model

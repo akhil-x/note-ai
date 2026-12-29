@@ -443,3 +443,34 @@ All notable project changes will be recorded here.
 - Automated AI evaluation tests have not yet been implemented.
 - Gemini failure handling, evaluation accuracy and backend integration testing remain pending.
 - Establishing the testing environment does not constitute complete system validation.
+
+## Process 5.0 - Automated AI-Service Assessment Testing
+
+### Added
+
+- Added an automated pytest suite for the Python AI-service assessment evaluation endpoint.
+- Added FastAPI TestClient coverage for authentication, request validation and structured evaluation responses.
+- Added mocked Gemini provider-error tests covering quota exhaustion, rate limiting, timeouts, service unavailability and unexpected failures.
+- Added validation tests for estimated marks, criterion marks and criterion-total consistency.
+- Added a regression test for the score-rounding inconsistency.
+
+### Changed
+
+- Removed independent half-mark rounding of the estimated total so it remains consistent with the criterion-level marks.
+- Preserved the original precision of the AI-generated estimated score.
+
+### Verification
+
+- Executed the AI-service assessment test suite: 29 passed.
+- Verified service-key authentication and request validation.
+- Verified structured response handling and missing Gemini configuration behaviour.
+- Verified score-range and criterion-total validation.
+- Verified provider-error classification using mocked Gemini responses.
+- Verified the score-rounding regression test.
+- Confirmed the production source diff contains only the intended scoring change.
+
+### Limitations and Remaining Work
+
+- The automated suite uses mocked Gemini responses and does not establish live-provider reliability or semantic grading accuracy.
+- Live Gemini retry behaviour, backend persistence integration, teacher-review integration and broader security testing remain pending.
+- AI-generated marks still require teacher review and approval.

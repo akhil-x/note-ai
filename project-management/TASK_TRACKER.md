@@ -203,7 +203,7 @@ Legend:
 
 ## 3.3 Quality Assurance
 - [x] Establish the automated Python testing environment for the AI service.
-- [ ] Implement and execute automated AI-service unit and API tests.
+- [x] Implement and execute automated AI-service unit and API tests; 29 pytest cases passed for the assessment evaluation endpoint.
 - [ ] Implement backend integration tests for assessment evaluation and reporting.
 - [ ] Perform integration testing.
 - [ ] Perform usability testing.
@@ -287,8 +287,8 @@ Legend:
 - [ ] Review student-data privacy implications before using Gemini with real submissions.
 - [x] Establish the AI-service automated testing environment using pytest and FastAPI TestClient.
 - [x] Declare the Google GenAI SDK and pin the development testing dependencies.
-- [ ] Implement automated AI-service evaluation endpoint tests.
-- [ ] Test Gemini response validation, scoring consistency and provider failure handling.
+- [x] Implement automated AI-service evaluation endpoint tests; 29 pytest cases passed.
+- [x] Test Gemini response validation, scoring consistency and provider failure handling using mocked provider responses.
 - [ ] Implement backend integration tests for evaluation persistence and teacher review.
 
 ## Process 6.0 — Results and Performance Reporting Implementation
