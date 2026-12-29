@@ -420,3 +420,26 @@ All notable project changes will be recorded here.
 - Concurrent account-management transaction behaviour has not been stress-tested.
 - Refresh-token revocation following account-status changes has not been independently verified.
 - Broader integration, security and usability testing remains necessary; these targeted checks do not constitute a complete security audit.
+
+## Process 5.0 — Automated Testing Environment Setup
+
+### Added
+
+- Declared the pinned Google GenAI SDK dependency in the AI-service production requirements.
+- Added a separate AI-service development requirements file.
+- Added pytest for automated Python testing.
+- Added HTTPX for FastAPI TestClient support.
+
+### Verification
+
+- Verified successful import of the Note AI AI-service application.
+- Verified FastAPI TestClient successfully retrieved the OpenAPI schema (HTTP 200).
+- Confirmed six API paths were registered.
+- Verified pytest 9.2.0, HTTPX 0.29.0 and Google GenAI SDK 3.12.0.
+- Confirmed the installed Python environment reported no broken requirements.
+
+### Limitations and Remaining Work
+
+- Automated AI evaluation tests have not yet been implemented.
+- Gemini failure handling, evaluation accuracy and backend integration testing remain pending.
+- Establishing the testing environment does not constitute complete system validation.

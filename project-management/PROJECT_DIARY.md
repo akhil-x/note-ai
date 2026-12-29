@@ -1047,3 +1047,51 @@ This document records actual project activities, decisions, challenges, and prog
 - Test concurrent account-management operations in a controlled environment.
 - Verify refresh-token behaviour following account-status changes.
 - Continue broader integration, security and usability testing.
+
+## Entry 027 - 29 December 2026
+
+### Work Completed - Automated Testing Environment Setup
+
+- Inspected the existing AI-service Python environment and production dependency declarations.
+- Identified that the Google GenAI SDK was installed locally but missing from the production requirements file.
+- Added the pinned Google GenAI SDK dependency to the AI-service production requirements.
+- Installed and verified pytest 9.2.0 for automated Python testing.
+- Installed and verified HTTPX 0.29.0 for FastAPI TestClient support.
+- Created a separate development requirements file for test dependencies.
+- Imported the Note AI AI-service application successfully using the project virtual environment.
+- Verified FastAPI TestClient compatibility by requesting the OpenAPI schema.
+- Confirmed that the OpenAPI endpoint returned HTTP 200 and exposed six registered API paths.
+- Confirmed that the installed Python dependencies passed pip consistency checks.
+
+### Verification Results
+
+- AI-service application import: successful.
+- FastAPI TestClient request: HTTP 200.
+- OpenAPI schema retrieval: successful.
+- Registered API paths: six.
+- pytest installation: successful (9.2.0).
+- HTTPX installation: successful (0.29.0).
+- Google GenAI SDK: verified installed (3.12.0).
+- Python dependency consistency: no broken requirements reported.
+
+### Limitations and Outstanding Work
+
+- Automated evaluation endpoint tests have not yet been implemented.
+- Gemini responses and provider failures have not yet been tested using mocked responses.
+- Backend integration tests and evaluation-quality comparisons remain pending.
+- This milestone establishes the testing environment; it does not establish assessment accuracy or complete system validation.
+
+### Current Status
+
+- The AI-service automated testing environment is established.
+- Production and development dependency declarations have been prepared.
+- The existing AI evaluation implementation remains unchanged.
+- Process 5.0 automated test implementation and broader Phase 3 validation remain outstanding.
+
+### Next Activities
+
+- Create automated tests for AI evaluation request validation and response handling.
+- Test rubric scoring, criterion consistency and invalid model responses.
+- Test Gemini quota exhaustion, temporary failures and error classification.
+- Verify backend persistence and teacher-controlled evaluation workflows.
+- Compare AI-generated estimates with independently reviewed reference marks.
