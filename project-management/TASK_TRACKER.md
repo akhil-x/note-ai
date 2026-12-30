@@ -168,6 +168,9 @@ Legend:
 - The historical completed extraction task above is retained as a record of earlier implementation.
 - Assessment keyword/concept coverage and missing-concept feedback remain in scope.
 - Existing saved `keywords` and `concepts` generated-material records remain supported for legacy compatibility.
+- The Process 3.0 DOT and PlantUML sources have been updated to reflect the revised eight-process workflow.
+- The regenerated Process 3.0 SVG and PNG passed technical generation checks; the PNG layout is not visually approved.
+- No further Process 3.0 diagram redesign is planned as part of this scope-alignment activity.
 ## 2.5 Integration
 - [x] Integrate frontend and backend for implemented learning workflows.
 - [x] Integrate backend and database.

@@ -1178,7 +1178,7 @@ This document records actual project activities, decisions, challenges, and prog
 - The provisional reference-term coverage estimate must not be represented as semantic AI evaluation.
 - Teacher review and approval of estimated assessment marks remain required.
 - Existing saved keyword and concept records are retained for compatibility; their historical data has not been migrated or deleted.
-- The Process 3.0 DFD requires a separate scope-alignment revision following the visually approved PNG-first diagram workflow.
+- The Process 3.0 DOT and PlantUML sources have been updated to reflect the revised eight-process workflow; the regenerated PNG is technically valid but its layout has not received visual approval.
 - Broader integration, security, privacy and usability testing remain outstanding.
 
 ### Current Status
@@ -1194,5 +1194,55 @@ This document records actual project activities, decisions, challenges, and prog
 - Review and validate the complete learning workflow after removal of the dedicated extraction feature.
 - Verify assessment coverage and missing-concept feedback.
 - Continue Process 5.0 evaluation-quality and backend integration testing.
-- Revise the Process 3.0 DFD after preparing and approving its updated PNG.
+- Retain the updated Process 3.0 source files and address visual refinement only if required during the overall diagram review.
 - Continue broader Phase 3 integration and system validation.
+
+---
+
+## Entry 030 - 30 December 2026
+
+### Work Completed - Process 3.0 DFD Scope Alignment
+
+- Inspected and updated the existing Process 3.0 Graphviz DOT and PlantUML sources together.
+- Removed the dedicated keyword and concept extraction subprocess and its related data flows.
+- Retained the eight-process learning workflow:
+  - 3.1 Receive Learning Request.
+  - 3.2 Validate Request and Permissions.
+  - 3.3 Retrieve Processed Document Content.
+  - 3.4 Generate Document Summary.
+  - 3.5 Generate Practice Questions.
+  - 3.6 Retrieve Relevant Passages.
+  - 3.7 Generate Document-Grounded Answer.
+  - 3.8 Store and Deliver Learning Outputs.
+- Retained D1 - User Accounts and Roles, D2 - Documents and Processed Content, and D3 - Generated Learning Materials.
+- Retained document summarisation, practice-question generation, document-grounded Q&A and relevant exception/status flows.
+- Regenerated the Process 3.0 SVG and PNG from the updated DOT source.
+
+### Verification Results
+
+- Graphviz DOT validation and SVG generation: passed.
+- PNG generation: passed.
+- Confirmed obsolete keyword-extraction references are absent from the updated DOT and PlantUML sources.
+- Git whitespace validation: passed.
+- Confirmed the four Process 3.0 diagram files exist.
+
+### Limitations and Decisions
+
+- The regenerated PNG is technically valid but its layout has not received visual approval.
+- The generated layout differs from the preferred visual reference.
+- No further diagram redesign is planned as part of this scope-alignment activity.
+- The updated DOT and PlantUML files are retained as the current source versions.
+- Final diagram review and supervisor approval remain outstanding.
+
+### Current Status
+
+- Process 3.0 source files reflect the revised eight-process learning workflow.
+- Dedicated keyword and concept extraction is excluded from the active learning workflow.
+- YAKE-based candidate extraction remains internal to practice-question generation.
+- Assessment keyword/concept coverage and missing-concept feedback remain in scope.
+
+### Next Activities
+
+- Continue remaining project documentation and implementation work.
+- Include Process 3.0 in the overall DFD review for supervisor feedback.
+- Continue Process 5.0 evaluation-quality and integration testing.

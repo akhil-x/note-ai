@@ -502,5 +502,30 @@ All notable project changes will be recorded here.
 
 - These changes do not establish semantic assessment evaluation accuracy.
 - Teacher review and approval of estimated marks remain required.
-- Process 3.0 DFD scope alignment is pending a separate visually approved diagram revision.
+- Process 3.0 DOT and PlantUML sources have been aligned with the revised eight-process workflow; the regenerated PNG is technically valid but not visually approved.
 - Broader integration, security, privacy and usability validation remain outstanding.
+
+## Process 3.0 DFD Scope Alignment - 30 December 2026
+
+### Changed
+
+- Updated the Process 3.0 Graphviz DOT and PlantUML sources together.
+- Removed the dedicated keyword and concept extraction subprocess.
+- Retained the eight-process learning workflow, including summarisation, practice-question generation and document-grounded Q&A.
+- Retained D1, D2 and D3 and the relevant exception/status flows.
+- Preserved assessment keyword/concept coverage and missing-concept feedback as separate assessment functionality.
+- Retained YAKE as an internal part of practice-question generation.
+
+### Verification
+
+- Graphviz DOT validation passed.
+- SVG generation passed.
+- PNG generation passed.
+- Obsolete keyword-extraction references are absent from both updated source files.
+- Git whitespace validation passed.
+
+### Limitations and Remaining Work
+
+- The regenerated PNG is technically valid but its layout is not visually approved.
+- No additional diagram redesign is planned for this scope-alignment activity.
+- Final diagram review and supervisor approval remain outstanding.

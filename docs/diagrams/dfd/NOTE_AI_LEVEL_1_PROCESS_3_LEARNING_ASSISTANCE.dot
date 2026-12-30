@@ -1,4 +1,3 @@
-
 digraph NOTE_AI_LEVEL_1_PROCESS_3 {
     graph [
         label="LEVEL 1 DFD - PROCESS 3.0\nAI LEARNING ASSISTANCE & DOCUMENT Q&A",
@@ -7,9 +6,9 @@ digraph NOTE_AI_LEVEL_1_PROCESS_3 {
         fontname="Arial",
         rankdir=LR,
         splines=polyline,
-        nodesep=0.65,
-        ranksep=1.0,
-        pad=0.35,
+        nodesep=0.85,
+        ranksep=1.15,
+        pad=0.45,
         bgcolor="white"
     ];
 
@@ -87,31 +86,25 @@ digraph NOTE_AI_LEVEL_1_PROCESS_3 {
     P35 [
         shape=ellipse,
         fillcolor="#dbeafe",
-        label="3.5\nExtract Keywords\n& Concepts"
+        label="3.5\nGenerate Practice\nQuestions"
     ];
 
     P36 [
         shape=ellipse,
         fillcolor="#dbeafe",
-        label="3.6\nGenerate Practice\nQuestions"
+        label="3.6\nRetrieve Relevant\nPassages"
     ];
 
     P37 [
         shape=ellipse,
         fillcolor="#dbeafe",
-        label="3.7\nRetrieve Relevant\nPassages"
+        label="3.7\nGenerate Document-\nGrounded Answer"
     ];
 
     P38 [
         shape=ellipse,
         fillcolor="#dbeafe",
-        label="3.8\nGenerate Document-\nGrounded Answer"
-    ];
-
-    P39 [
-        shape=ellipse,
-        fillcolor="#dbeafe",
-        label="3.9\nStore & Deliver\nLearning Outputs"
+        label="3.8\nStore & Deliver\nLearning Outputs"
     ];
 
     // Learning Request
@@ -140,11 +133,11 @@ digraph NOTE_AI_LEVEL_1_PROCESS_3 {
         label="Authorised learning request /\nselected document / operation parameters"
     ];
 
-    P32 -> P37 [
+    P32 -> P36 [
         label="Authorised Q&A request /\nselected document / user question"
     ];
 
-    P32 -> P39 [
+    P32 -> P38 [
         label="Validation / permission failure status"
     ];
 
@@ -162,68 +155,63 @@ digraph NOTE_AI_LEVEL_1_PROCESS_3 {
     ];
 
     P33 -> P35 [
-        label="Document text for keyword / concept extraction"
+        label="Document text for practice-question generation"
     ];
 
     P33 -> P36 [
-        label="Document text for question generation"
+        label="Relevant passage search request"
     ];
 
-    P33 -> P39 [
-        label="Missing / insufficient processed content"
+    P33 -> P38 [
+        label="Missing / unavailable processed content status"
     ];
 
     // Summary Generation
-    P34 -> P39 [
+    P34 -> P38 [
         label="Generated summary"
     ];
 
-    // Keyword and Concept Extraction
-    P35 -> P39 [
-        label="Extracted keywords / concepts"
-    ];
-
     // Practice Question Generation
-    P36 -> P39 [
+    P35 -> P38 [
         label="MCQs / short-answer / long-answer questions /\noptions / expected answers where supported"
     ];
 
     // Document-Grounded Question Answering
-    P37 -> D2 [
+    P36 -> D2 [
         label="Relevant passage search request"
     ];
 
-    D2 -> P37 [
+    D2 -> P36 [
         label="Relevant authorised passages /\nsource references"
     ];
 
-    P37 -> P38 [
+    P36 -> P37 [
         label="Relevant passages / source references /\noriginal user question"
     ];
 
-    P37 -> P39 [
-        label="No relevant passages found"
+    P36 -> P38 [
+        label="No relevant passages found / retrieval status"
     ];
 
-    P38 -> P39 [
+    P37 -> P38 [
         label="Grounded answer / source references /\nuncertainty information where supported"
     ];
 
     // Store and Deliver Learning Outputs
-    P39 -> D3 [
-        label="Generated summaries / concepts /\npractice questions / source document /\nrequesting user / AI-generated status"
+    P38 -> D3 [
+        label="Generated summaries / practice questions /\ngrounded answers / source references /\nrequesting user / AI-generated status"
     ];
 
-    D3 -> P39 [
-        label="Saved learning material"
+    D3 -> P38 [
+        label="Saved learning material / storage status"
     ];
 
-    P39 -> Student [
+    P38 -> Student [
         label="Learning outputs / grounded answer /\nsource references / status"
     ];
 
-    P39 -> Teacher [
-        label="Generated material / grounded answer /\nsource references / status"
+    P38 -> Teacher [
+        label="Generated learning outputs / grounded answer /\nsource references / status"
     ];
 
     // Layout Guidance
